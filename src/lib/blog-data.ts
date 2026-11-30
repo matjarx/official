@@ -75,6 +75,12 @@ export type BlogPost = {
    *  renderer does not know, means the standard one -- which is what all 29
    *  posts use today, and why adding this changed nothing. */
   layout?: string
+  /** Topic cluster for the "Keep reading" widget (src/lib/clusters.ts),
+   *  set directly in the admin. Undefined/null means that file's own
+   *  slug-keyed fallback map decides the cluster instead -- every post
+   *  from the original internal-links campaign (Nov/Dec 2026) is in that
+   *  position, since the column did not exist yet when they were written. */
+  cluster?: string | null
 }
 
 /**

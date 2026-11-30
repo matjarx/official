@@ -467,6 +467,9 @@ type BlogPostRow = {
   author?: BlogAuthor | null
   /** Points at marketing_blog_authors.slug. */
   author_slug?: string | null
+  /** Added later still; a row written before that migration has it as
+   *  null, which is exactly the "use clusters.ts's fallback" signal. */
+  cluster?: string | null
 }
 
 function rowToBlogPost(row: BlogPostRow): BlogPost {
@@ -484,6 +487,7 @@ function rowToBlogPost(row: BlogPostRow): BlogPost {
     coverImage: row.cover_image || undefined,
     author: row.author || undefined,
     authorSlug: row.author_slug || undefined,
+    cluster: row.cluster ?? null,
   }
 }
 
@@ -557,11 +561,14 @@ export function withAuthors(posts: BlogPost[], authors: BlogAuthor[]): BlogPost[
 // look like it was working. Retrying without the column keeps the two
 // independent of each other in either order.
 const BLOG_COLUMNS_BASE = 'slug, title, category, excerpt, date, read_time, tint, body, related_slugs, cover_image'
-const BLOG_COLUMNS = `${BLOG_COLUMNS_BASE}, author, author_slug, layout`
-// Without `layout`, for an environment where that column has not been added
-// yet. Naming a column PostgREST does not know fails the ENTIRE select and
-// returns zero rows -- which on this site means silently falling back to the
-// hardcoded post array, looking exactly like a database with no posts in it.
+const BLOG_COLUMNS = `${BLOG_COLUMNS_BASE}, author, author_slug, layout, cluster`
+// Without `cluster`, for an environment where that (newest) column has not
+// been added yet. Naming a column PostgREST does not know fails the ENTIRE
+// select and returns zero rows -- which on this site means silently
+// falling back to the hardcoded post array, looking exactly like a
+// database with no posts in it.
+const BLOG_COLUMNS_NO_CLUSTER = `${BLOG_COLUMNS_BASE}, author, author_slug, layout`
+// Without `layout` either, for an environment where that one is also missing.
 const BLOG_COLUMNS_NO_LAYOUT = `${BLOG_COLUMNS_BASE}, author, author_slug`
 // Spelled out rather than derived by stripping: String.replace takes only the
 // first match, so removing ', author' from a list containing both would have
@@ -583,6 +590,15 @@ function isMissingLayoutColumn(error: { message?: string; code?: string } | null
   return error.code === '42703' && /layout/i.test(error.message || '')
 }
 
+/** True when it rejected because `cluster` is not there yet. Checked BEFORE
+ *  the layout fallback -- `cluster` is the newer of the two, so a database
+ *  missing both must drop it first, or the error is mistaken for a missing
+ *  `layout` and the retry still asks for a column that is not there. */
+function isMissingClusterColumn(error: { message?: string; code?: string } | null): boolean {
+  if (!error) return false
+  return error.code === '42703' && /cluster/i.test(error.message || '')
+}
+
 export async function getBlogPosts(): Promise<BlogPost[]> {
   try {
     // Ordered by created_at, not the `date` column — `date` is a
@@ -601,6 +617,7 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
         .order('created_at', { ascending: false })
 
     let { data, error } = await query(BLOG_COLUMNS)
+    if (isMissingClusterColumn(error)) ({ data, error } = await query(BLOG_COLUMNS_NO_CLUSTER))
     if (isMissingLayoutColumn(error)) ({ data, error } = await query(BLOG_COLUMNS_NO_LAYOUT))
     if (isMissingAuthorColumn(error)) ({ data, error } = await query(BLOG_COLUMNS_LEGACY))
     if (error || !data || data.length === 0) return BLOG_POSTS
@@ -647,6 +664,7 @@ export const getBlogPost = cache(async (slug: string): Promise<BlogPost | null> 
         .maybeSingle()
 
     let { data, error } = await query(BLOG_COLUMNS)
+    if (isMissingClusterColumn(error)) ({ data, error } = await query(BLOG_COLUMNS_NO_CLUSTER))
     if (isMissingLayoutColumn(error)) ({ data, error } = await query(BLOG_COLUMNS_NO_LAYOUT))
     if (isMissingAuthorColumn(error)) ({ data, error } = await query(BLOG_COLUMNS_LEGACY))
     if (error || !data) return BLOG_POSTS.find((p) => p.slug === slug) || null
