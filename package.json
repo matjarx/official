@@ -28,5 +28,9 @@
     "eslint-config-next": "16.3.1",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "flatted": "^3.5.0",
+    "minimatch": "^11.0.1"
   }
 }
