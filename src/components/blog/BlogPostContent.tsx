@@ -11,6 +11,7 @@ import SiteChrome from '@/components/SiteChrome'
 import AmbientOrbs from '@/components/AmbientOrbs'
 import PillarCta from '@/components/PillarCta'
 import { PILLAR_CTA, pillarOf, relatedInPillar } from '@/lib/pillars'
+import { clusterOf, clusterHub } from '@/lib/clusters'
 import ArticleToc from './ArticleToc'
 import AuthorCard, { AuthorByline } from './AuthorCard'
 import NewsletterSignup from './NewsletterSignup'
@@ -254,20 +255,45 @@ export default function BlogPostContent({ post, allPosts, h1 }: { post: BlogPost
     .map((b, i) => ({ ...b, index: i }))
     .filter((b): b is typeof b & { t: 'h' } => b.t === 'h')
   const author = post.author ?? AUTHOR
-  // Three posts from the same pillar, and that pillar's CTA (spec group
-  // 5). This replaced a rail that rotated through unrelated cities and
-  // industries -- the GEO guide linked Abbottabad and Attock. The post's
-  // own relatedSlugs still lead, where they are in the same pillar.
-  // A post not yet in the pillar map keeps its relatedSlugs and gets the
-  // website-development CTA.
+  // Three posts from the same internal-links CLUSTER where one applies --
+  // a finer grouping than the pillar below (pillar P3 alone spans local
+  // SEO, AI search, reviews and on-page basics as one pool; a cluster is
+  // tight enough that a JazzCash post's "Keep reading" is other payment
+  // posts, not a GA4 tutorial). A post's cluster is its own `cluster`
+  // column when set, falling back to clusters.ts's slug-keyed map for a
+  // post written before that column existed. The cluster's hub is always
+  // forced into the list first (dropping the lowest-priority pick if it
+  // would not otherwise make the cut), so every spoke keeps sending
+  // readers back to its hub. A post with no cluster at all falls back to
+  // the older, broader pillar grouping below, so nothing on the rest of
+  // the site regresses.
+  //
+  // The pillar CTA (spec group 5) still applies either way -- clusters
+  // have no CTA copy of their own, just a tighter "Keep reading" list.
   const pillar = pillarOf(post.slug)
   const live = new Set(allPosts.map((p) => p.slug))
-  const relatedSlugs = pillar
-    ? [...new Set([
-        ...post.relatedSlugs.filter((s) => s !== post.slug && live.has(s) && pillarOf(s) === pillar),
-        ...relatedInPillar(pillar, live, { exclude: post.slug }),
-      ])].slice(0, 3)
-    : post.relatedSlugs
+  const effectiveCluster = post.cluster ?? clusterOf(post.slug)
+  let relatedSlugs: string[]
+  if (effectiveCluster) {
+    const clusterOfPost = (p: BlogPost) => p.cluster ?? clusterOf(p.slug)
+    const members = allPosts.filter((p) => p.slug !== post.slug && clusterOfPost(p) === effectiveCluster).map((p) => p.slug)
+    const hub = clusterHub(effectiveCluster)
+    relatedSlugs = hub && hub !== post.slug && members.includes(hub)
+      ? [hub, ...members.filter((s) => s !== hub)].slice(0, 3)
+      : members.slice(0, 3)
+  } else if (pillar) {
+    // This replaced a rail that rotated through unrelated cities and
+    // industries -- the GEO guide linked Abbottabad and Attock. The post's
+    // own relatedSlugs still lead, where they are in the same pillar.
+    // A post not yet in the pillar map keeps its relatedSlugs and gets the
+    // website-development CTA.
+    relatedSlugs = [...new Set([
+      ...post.relatedSlugs.filter((s) => s !== post.slug && live.has(s) && pillarOf(s) === pillar),
+      ...relatedInPillar(pillar, live, { exclude: post.slug }),
+    ])].slice(0, 3)
+  } else {
+    relatedSlugs = post.relatedSlugs
+  }
   const related = relatedSlugs
     .map((slug) => allPosts.find((p) => p.slug === slug))
     .filter((p): p is BlogPost => !!p)
