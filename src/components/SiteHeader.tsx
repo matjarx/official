@@ -41,11 +41,18 @@ export default function SiteHeader({ active, dark = false }: { active: NavKey; d
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    let last = window.scrollY, raf = 0, hover = false, forced = false
+    let last = window.scrollY, raf = 0, hover = false, forced = false, scrolled = window.scrollY > 24
     const tick = () => {
       raf = 0
       const y = window.scrollY
-      el.toggleAttribute('data-scrolled', y > 24)
+      // Hysteresis, not a single threshold: on phones, momentum/rubber-band
+      // scroll makes y hover and bounce right around any one cutoff, which
+      // flipped data-scrolled on and off every frame and retriggered the
+      // background/height transitions below -- that's the flicker. A gap
+      // between the enter and exit points means one bounce can't cross both.
+      if (!scrolled && y > 32) scrolled = true
+      else if (scrolled && y < 12) scrolled = false
+      el.toggleAttribute('data-scrolled', scrolled)
       const down = y > last + 2, up = y < last - 2
       if (up) forced = false
       if (down && y > 700 && !hover && !forced) el.setAttribute('data-folded', '')
