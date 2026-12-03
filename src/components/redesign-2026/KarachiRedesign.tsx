@@ -73,7 +73,7 @@ export default function KarachiRedesign() {
       <FaqSchema faqs={FAQS} />
       <SiteChrome active="services">
 
-        <section className={s.hero} data-hero data-tone="#00264d">
+        <section className={`${s.hero} ${shared.heroMotion}`} data-hero data-tone="#00264d">
           <Image className={s['hero-photo']} src="/redesign-2026/karachi-sunset-skyline.webp" alt="Karachi skyline at sunset with Mazar-e-Quaid" fill sizes="100vw" style={{ objectFit: 'cover' }} priority />
           <div className={s['hero-overlay']}></div>
           <div className={s.in}>

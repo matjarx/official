@@ -40,7 +40,7 @@ export default function SeoRedesign() {
       <FaqSchema faqs={FAQS} />
       <SiteChrome active="services">
 
-        <section className={s.hero} data-hero data-tone="#FCFAF3">
+        <section className={`${s.hero} ${shared.heroMotion}`} data-hero data-tone="#FCFAF3">
           <div className={s.in}>
             <div>
               <span className={s.kicker} data-rise="kicker">SEO services</span>

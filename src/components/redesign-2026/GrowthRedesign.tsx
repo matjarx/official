@@ -61,7 +61,7 @@ export default function GrowthRedesign() {
       <FaqSchema faqs={FAQS} />
       <SiteChrome active="services">
 
-        <section className={s.hero} data-hero data-tone="#2a1410">
+        <section className={`${s.hero} ${shared.heroMotion}`} data-hero data-tone="#2a1410">
           <div className={s.in}>
             <div>
               <span className={s.kicker} data-rise="kicker">Growth marketing</span>
