@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import ServicesContent, { type ServicesContentShape } from '@/components/services/ServicesContent'
-import { getMergedContent, getSeoOverride, pageSeo } from '@/lib/marketing-content'
+import SeoRedesign from '@/components/redesign-2026/SeoRedesign'
+import { getSeoOverride, pageSeo } from '@/lib/marketing-content'
 import { SERVICE_DATA } from '@/lib/services-data'
 
 const service = SERVICE_DATA.seo
@@ -16,6 +16,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export const revalidate = 60
 
 export default async function Page() {
-  const content = await getMergedContent<ServicesContentShape>('services/seo')
-  return <ServicesContent serviceKey="seo" content={content} />
+  return <SeoRedesign />
 }
