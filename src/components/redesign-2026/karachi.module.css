@@ -12,7 +12,10 @@
 .kr h1, .kr h2, .kr h3, .kr h4 { text-wrap: balance; margin: 0; }
 .kr p { margin: 0; line-height: 1.6; }
 .kr img { max-width: 100%; }
-.kr a { color: inherit; text-decoration: none; }
+/* :where() keeps this matching the same anchors but contributes zero
+   specificity, so a single-class button color always wins over this
+   reset instead of losing to it. */
+:where(.kr a) { color: inherit; text-decoration: none; }
 
 .kr section:not(.marq):not(.hero) { padding: 0 0 58px; }
 

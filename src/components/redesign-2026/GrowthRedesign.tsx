@@ -56,10 +56,10 @@ function Collage() {
 
 export default function GrowthRedesign() {
   return (
-    <div className={s.growth} id={ROOT_ID}>
+    <SiteChrome active="services">
+      <div className={s.growth} id={ROOT_ID}>
       <RedesignMotion rootId={ROOT_ID} />
       <FaqSchema faqs={FAQS} />
-      <SiteChrome active="services">
 
         <section className={`${s.hero} ${shared.heroMotion}`} data-hero data-tone="#2a1410">
           <div className={s.in}>
@@ -277,7 +277,7 @@ export default function GrowthRedesign() {
           </div>
         </section>
 
-      </SiteChrome>
-    </div>
+      </div>
+    </SiteChrome>
   )
 }

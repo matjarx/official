@@ -62,7 +62,8 @@ const serviceJsonLd = {
 
 export default function KarachiRedesign() {
   return (
-    <div className={s.kr} id={ROOT_ID}>
+    <SiteChrome active="services">
+      <div className={s.kr} id={ROOT_ID}>
       <RedesignMotion rootId={ROOT_ID} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: escapeScriptHtml(JSON.stringify(breadcrumbJsonLd([
         ['Home', routes.home],
@@ -71,7 +72,6 @@ export default function KarachiRedesign() {
       ]))) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: escapeScriptHtml(JSON.stringify(serviceJsonLd)) }} />
       <FaqSchema faqs={FAQS} />
-      <SiteChrome active="services">
 
         <section className={`${s.hero} ${shared.heroMotion}`} data-hero data-tone="#00264d">
           <Image className={s['hero-photo']} src="/redesign-2026/karachi-sunset-skyline.webp" alt="Karachi skyline at sunset with Mazar-e-Quaid" fill sizes="100vw" style={{ objectFit: 'cover' }} priority />
@@ -238,7 +238,7 @@ export default function KarachiRedesign() {
           </div>
         </section>
 
-      </SiteChrome>
-    </div>
+      </div>
+    </SiteChrome>
   )
 }

@@ -13,7 +13,10 @@
 .growth h1, .growth h2, .growth h3 { font-family: var(--rdx-display); text-wrap: balance; margin: 0; }
 .growth p { margin: 0; line-height: 1.6; }
 .growth img { max-width: 100%; }
-.growth a { color: inherit; text-decoration: none; }
+/* :where() keeps this matching the same anchors but contributes zero
+   specificity, so a single-class button color (.btn-primary, .is-pale,
+   etc.) always wins over this reset instead of losing to it. */
+:where(.growth a) { color: inherit; text-decoration: none; }
 
 .growth section:not(.marq) { padding: 58px 0; }
 
