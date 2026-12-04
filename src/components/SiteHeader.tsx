@@ -15,7 +15,8 @@
 // inbound links to pages that were only reachable from click-mounted menus.
 // The drawer is likewise always in the HTML (inert while closed).
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import Image from 'next/image'
 import { NAV_ITEMS, type NavKey } from '@/lib/nav'
@@ -29,6 +30,8 @@ const Chevron = () => (
 const Arrow = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 )
+
+const subscribeNever = () => () => {}
 
 export default function SiteHeader({ active, dark = false }: { active: NavKey; dark?: boolean }) {
   const [open, setOpen] = useState(-1)       // desktop dropdown index
@@ -100,7 +103,56 @@ export default function SiteHeader({ active, dark = false }: { active: NavKey; d
 
   const close = () => { setDrawer(false); setOpen(-1) }
 
+  // .sh is `position: sticky` with `transform: translateZ(0)` (keeps the
+  // scroll-flicker fix below smooth), which makes it the containing block
+  // for any `position: fixed` descendant -- so .sh-drawer's inset:0 was
+  // resolving against the header's own small box instead of the viewport,
+  // and the "full-screen" menu opened squeezed into a 66px sliver instead
+  // of covering the page. Portalled to <body>, same fix as ThemeModal.tsx.
+  const mounted = useSyncExternalStore(subscribeNever, () => true, () => false)
+
+  const drawerEl = (
+    <div className={`sh-drawer${drawer ? ' is-open' : ''}`} id="sh-drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden={!drawer} inert={!drawer}>
+      <button type="button" className="sh-scrim" aria-label="Close menu" tabIndex={-1} onClick={close} />
+      <div className="sh-panel">
+        <div className="sh-top">
+          <span className="sh-k">Menu</span>
+          <button type="button" className="sh-x" aria-label="Close menu" onClick={close}>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <ol className="sh-list">
+          {NAV_ITEMS.map((item, i) => (
+            <li key={item.key} style={{ '--i': i } as React.CSSProperties} className={`${sub === i ? 'is-sub' : ''}${active === item.key ? ' is-on' : ''}`}>
+              <div className="row">
+                {item.href ? (
+                  <Link href={item.href} prefetch={false} onClick={close}><span className="n">{String(i + 1).padStart(2, '0')}</span>{item.label}</Link>
+                ) : (
+                  <button type="button" className="lbl" onClick={() => setSub(sub === i ? -1 : i)}><span className="n">{String(i + 1).padStart(2, '0')}</span>{item.label}</button>
+                )}
+                {item.menu && (
+                  <button type="button" className="tog" aria-expanded={sub === i} aria-label={`${item.label} pages`} onClick={() => setSub(sub === i ? -1 : i)}><Chevron /></button>
+                )}
+              </div>
+              {item.menu && (
+                <ul className="subs">
+                  {item.menu.map((m) => <li key={m.label}><Link href={m.href} prefetch={false} onClick={close}>{m.label}</Link></li>)}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ol>
+        <div className="sh-dcta">
+          <a className="sh-cta sh-cta--block" href={appSignup()} onClick={() => trackEvent('cta_click', { label: 'header_get_started' })}>Get started <Arrow /></a>
+          <a className="sh-wa" href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp</a>
+          <a className="sh-dlogin" href={appLogin}>Log in</a>
+        </div>
+      </div>
+    </div>
+  )
+
   return (
+    <>
     <header ref={ref} className={`sh${dark ? ' sh--dark' : ''}`}>
       <div className="sh-in">
         <Link href={routes.home} className="sh-logo" aria-label="MatjarX home">
@@ -147,43 +199,8 @@ export default function SiteHeader({ active, dark = false }: { active: NavKey; d
         </div>
       </div>
 
-      <div className={`sh-drawer${drawer ? ' is-open' : ''}`} id="sh-drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden={!drawer} inert={!drawer}>
-        <button type="button" className="sh-scrim" aria-label="Close menu" tabIndex={-1} onClick={close} />
-        <div className="sh-panel">
-          <div className="sh-top">
-            <span className="sh-k">Menu</span>
-            <button type="button" className="sh-x" aria-label="Close menu" onClick={close}>
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-            </button>
-          </div>
-          <ol className="sh-list">
-            {NAV_ITEMS.map((item, i) => (
-              <li key={item.key} style={{ '--i': i } as React.CSSProperties} className={`${sub === i ? 'is-sub' : ''}${active === item.key ? ' is-on' : ''}`}>
-                <div className="row">
-                  {item.href ? (
-                    <Link href={item.href} prefetch={false} onClick={close}><span className="n">{String(i + 1).padStart(2, '0')}</span>{item.label}</Link>
-                  ) : (
-                    <button type="button" className="lbl" onClick={() => setSub(sub === i ? -1 : i)}><span className="n">{String(i + 1).padStart(2, '0')}</span>{item.label}</button>
-                  )}
-                  {item.menu && (
-                    <button type="button" className="tog" aria-expanded={sub === i} aria-label={`${item.label} pages`} onClick={() => setSub(sub === i ? -1 : i)}><Chevron /></button>
-                  )}
-                </div>
-                {item.menu && (
-                  <ul className="subs">
-                    {item.menu.map((m) => <li key={m.label}><Link href={m.href} prefetch={false} onClick={close}>{m.label}</Link></li>)}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ol>
-          <div className="sh-dcta">
-            <a className="sh-cta sh-cta--block" href={appSignup()} onClick={() => trackEvent('cta_click', { label: 'header_get_started' })}>Get started <Arrow /></a>
-            <a className="sh-wa" href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp</a>
-            <a className="sh-dlogin" href={appLogin}>Log in</a>
-          </div>
-        </div>
-      </div>
     </header>
+    {mounted ? createPortal(drawerEl, document.body) : null}
+    </>
   )
 }

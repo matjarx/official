@@ -94,9 +94,6 @@ export default function KarachiRedesign() {
             </div>
             <p className={s['hero-note']} data-rise="report">Our office: B6, 4th Street, Zamzama, Clifton, Karachi · Mon–Sat, 10am–8pm · +92 303 372 0953. Prefer to meet in person? Our sales team comes to your shop or office anywhere in Karachi.</p>
           </div>
-          <div className={s['banner-img-slot']}>
-            <Image src="/redesign-2026/karachi-skyline-line-art.webp" alt="One-line illustrated Karachi skyline: clock tower, Mazar-e-Quaid, modern towers and a cable-stayed bridge" width={1600} height={160} />
-          </div>
         </section>
 
         <section className={shared.marq} aria-hidden="true" data-words="Karachi,Launch,Grow,Rank,Sell,Trust"></section>

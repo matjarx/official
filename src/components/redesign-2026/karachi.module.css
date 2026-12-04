@@ -19,8 +19,6 @@
 .hero { position: relative; background: linear-gradient(180deg, #00264d, #003366 55%, #004a8f); color: #fff; padding: 56px 0 min(28vw, 340px); overflow: hidden; }
 .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
 .hero-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0, 38, 77, .88), rgba(0, 51, 102, .68) 55%, rgba(0, 74, 143, .48)); }
-.banner-img-slot { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none; line-height: 0; z-index: 2; }
-.banner-img-slot img { width: 100%; height: auto; display: block; }
 .hero .in { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; padding: 0 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .pinline { width: 80px; height: 5px; border-radius: 3px; background: repeating-linear-gradient(90deg, #F2C14E 0 10px, #B5533C 10px 20px, #4B7F52 20px 30px, #F7EEDD 30px 40px); margin-bottom: 6px; }
 .badge-pill { display: inline-block; background: rgba(242, 193, 78, .16); color: #F2C14E; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px; }
