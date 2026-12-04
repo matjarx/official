@@ -12,7 +12,7 @@ import { CAREERS_FAQS } from '@/lib/page-faqs'
 import AmbientOrbs from '@/components/AmbientOrbs'
 import { CAREERS_PERKS, CAREERS_ROLES, CAREERS_CATEGORIES } from '@/lib/careers-data'
 import { seoH1 } from '@/lib/seo-h1'
-import { PAGE_ROOT } from '@/lib/page-styles'
+import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
 export type CareersContentShape = { perks: typeof CAREERS_PERKS; roles: typeof CAREERS_ROLES }
 const DEFAULT_CONTENT: CareersContentShape = { perks: CAREERS_PERKS, roles: CAREERS_ROLES }
@@ -36,7 +36,7 @@ export default function CareersContent({ content = DEFAULT_CONTENT }: { content?
 
       {/* Navy hero */}
       <section style={{ background: 'var(--navy)', padding: '60px 24px 52px' }}>
-        <div style={{ maxWidth: 900, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
+        <div style={{ maxWidth: CONTAINER_NARROW, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
           <span style={{ fontSize: 12, letterSpacing: '2.4px', textTransform: 'uppercase', color: 'var(--moss-light)', fontWeight: 600 }}>Careers at MatjarX</span>
           <h1 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(30px, 5.6vw, 50px)', lineHeight: 1.08, letterSpacing: '-1.7px', color: 'var(--ink-inverse)' }}>
             {seoH1(content) ?? (

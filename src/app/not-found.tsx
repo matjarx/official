@@ -11,6 +11,7 @@ import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
 import AmbientOrbs from '@/components/AmbientOrbs'
 import { routes } from '@/lib/routes'
+import { CONTAINER_WIDE } from '@/lib/page-styles'
 
 // noindex: a 404 has no content of its own worth ranking, and without
 // this Google can end up indexing whatever URL happened to 404 under
@@ -52,7 +53,7 @@ export default function NotFound() {
         <div className="page-content">
 
           {/* Quick links */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '54px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '54px 24px 0' }}>
             <h2 style={{ margin: '0 0 24px', textAlign: 'center', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 26, letterSpacing: '-0.9px', color: 'var(--ink-1)' }}>Or try one of these</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: 18 }}>
               {QUICK_LINKS.map((l) => (

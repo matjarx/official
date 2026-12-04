@@ -90,7 +90,7 @@ export default function ArticleToc({ items }: { items: TocItem[] }) {
   if (items.length === 0) return null
 
   return (
-    <nav className="glass-card" aria-label="In this article" style={{ padding: '22px 24px 24px', borderRadius: 20 }}>
+    <nav className="glass-card" aria-label="In this article" style={{ padding: '20px 24px 24px', borderRadius: 20 }}>
       <span style={{ display: 'block', fontSize: 11.5, letterSpacing: '1.6px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600, marginBottom: 14 }}>
         In this article
       </span>

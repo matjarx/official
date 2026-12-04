@@ -11,7 +11,7 @@ import { indexedCitiesByProvince } from '@/lib/location-geo'
 import { PILLAR_CTA } from '@/lib/pillars'
 import { breadcrumbJsonLd } from '@/lib/schema'
 import { escapeScriptHtml } from '@/lib/safe-script'
-import { PAGE_ROOT } from '@/lib/page-styles'
+import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
 const H1 = 'Website design and development in your city'
 
@@ -25,7 +25,7 @@ export default function LocationsContent() {
         ['Locations', routes.locations],
       ]))) }} />
       <SiteChrome active="services">
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '44px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '44px 24px 0' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 9, flexWrap: 'wrap', fontSize: 12.5, color: 'var(--ink-muted)' }}>
             <Link href={routes.home}>Home</Link>
             <span>/</span>
@@ -33,7 +33,7 @@ export default function LocationsContent() {
           </div>
         </section>
 
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '36px 24px 0', display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '36px 24px 0', display: 'flex', flexDirection: 'column', gap: 16 }}>
           <h1 style={{ margin: 0, maxWidth: 860, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(30px, 5vw, 50px)', lineHeight: 1.1, letterSpacing: '-1.6px', color: 'var(--ink-1)' }}>{H1}</h1>
           <p style={{ margin: 0, maxWidth: 720, fontSize: 17, lineHeight: 1.65, color: 'var(--ink-4)' }}>
             Find your city to see what we build for businesses there, the plans, and answers to the questions local owners ask us.
@@ -41,7 +41,7 @@ export default function LocationsContent() {
         </section>
 
         {groups.map((g) => (
-          <section key={g.province} style={{ maxWidth: 1400, margin: '0 auto', padding: '52px 24px 0' }}>
+          <section key={g.province} style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '52px 24px 0' }}>
             <h2 style={{ margin: '0 0 18px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(21px, 2.8vw, 27px)', letterSpacing: '-0.6px', color: 'var(--ink-1)' }}>{g.province}</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 230px), 1fr))', gap: 10 }}>
               {g.cities.map((k) => (
@@ -53,7 +53,7 @@ export default function LocationsContent() {
           </section>
         ))}
 
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '64px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '64px 24px 0' }}>
           <PillarCta cta={PILLAR_CTA.P1} />
         </section>
         <div style={{ height: 70 }} />

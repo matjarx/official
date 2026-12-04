@@ -18,6 +18,7 @@ import EditorShowcase from '@/components/EditorShowcase'
 import EditorShowcaseMobile from '@/components/EditorShowcaseMobile'
 import { routes, appSignup } from '@/lib/routes'
 import { RATING_BADGES, VOICES } from '@/lib/home-data'
+import { CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 import { ALL_PLANS } from '@/lib/plan-data'
 import type { HomeContentShape } from '@/lib/marketing-content'
 import { FaqList } from '@/components/FaqList'
@@ -216,7 +217,7 @@ export default function HomeContent({ content = DEFAULT_CONTENT }: { content?: H
 
         <main>
         {/* Hero */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '66px 24px 0', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22, textAlign: 'center' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22, textAlign: 'center' }}>
           <p style={{ margin: 0, fontSize: 'clamp(14px, 1.6vw, 17px)', color: ink4 }}>Having trouble launching the right website for your business?</p>
 
           <h1 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(32px, 5.6vw, 60px)', lineHeight: 1.08, letterSpacing: '-2px', color: ink1 }}>
@@ -270,7 +271,7 @@ export default function HomeContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* Editor Showcase #1 */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '62px 24px 66px' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '62px 24px 66px' }}>
           {/* The "No long-term contract" seal used to sit in a row of its
               own above the panel, right-aligned to the CONTENT box while
               the panel behind it extends 12px further out — so it was 16px
@@ -310,7 +311,7 @@ export default function HomeContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* Did you know */}
-        <section style={{ maxWidth: 1360, margin: '0 auto', padding: '82px 24px 20px' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '82px 24px 20px' }}>
           <div style={{ maxWidth: 860, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
             <span style={{ fontSize: 12, letterSpacing: '2.4px', textTransform: 'uppercase', color: dark ? 'var(--moss-light)' : 'var(--olive)', fontWeight: 600 }}>Did you know?</span>
             <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(27px, 4.6vw, 42px)', lineHeight: 1.14, letterSpacing: '-1.3px', color: ink1 }}>
@@ -341,7 +342,7 @@ export default function HomeContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* Three options */}
-        <section style={{ maxWidth: 1360, margin: '0 auto', padding: '72px 24px' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '72px 24px' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 20, alignItems: 'stretch' }}>
             <div className={dark ? 'glass-dark-inner' : undefined} style={{ padding: '30px 28px', borderRadius: 22, background: dark ? undefined : 'rgba(var(--cream-deep-rgb), 0.6)', border: dark ? undefined : '1px solid rgba(var(--ink-inverse-rgb), 0.7)', backdropFilter: dark ? undefined : 'blur(20px)', display: 'flex', flexDirection: 'column', gap: 12 }}>
               <span style={{ fontSize: 12, letterSpacing: '1.6px', textTransform: 'uppercase', color: dark ? 'rgba(var(--ink-on-dark-rgb), 0.5)' : '#7C6D54', fontWeight: 600 }}>Option one</span>
@@ -380,7 +381,7 @@ export default function HomeContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* The comparison: built with MatjarX vs without */}
-        <section style={{ maxWidth: 1360, margin: '0 auto', padding: '20px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '20px 24px 0' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center', marginBottom: 40 }}>
             <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: dark ? 'var(--moss-light)' : 'var(--olive)', fontWeight: 600 }}>The comparison</span>
             <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(27px, 4.6vw, 40px)', lineHeight: 1.14, letterSpacing: '-1.3px', color: ink1 }}>With MatjarX, or without it</h2>
@@ -412,7 +413,7 @@ export default function HomeContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* Mascot / urgency panel */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '30px 24px 60px' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '30px 24px 60px' }}>
           <div style={{ position: 'relative', borderRadius: 30, overflow: 'hidden', background: 'linear-gradient(120deg, var(--navy-deepest) 0%, #00243D 46%, #0A3A63 100%)', border: '1px solid rgba(var(--ink-inverse-rgb), 0.14)', boxShadow: '0 34px 76px rgba(var(--scrim-rgb), 0.32), inset 0 1px 0 rgba(var(--ink-inverse-rgb), 0.16)' }}>
             <div style={{ position: 'absolute', width: 620, height: 620, right: -160, bottom: -220, borderRadius: '50%', background: 'radial-gradient(circle, rgba(var(--moss-light-rgb), 0.34) 0%, rgba(var(--moss-light-rgb), 0) 68%)', pointerEvents: 'none' }} />
             <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', alignItems: 'center' }}>
@@ -437,8 +438,8 @@ export default function HomeContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* Editor features + second showcase */}
-        <section style={{ background: dark ? '#00121F' : 'var(--navy-deepest)', padding: '84px 24px' }}>
-          <div style={{ maxWidth: 1360, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: 50, alignItems: 'center' }}>
+        <section style={{ background: dark ? '#00121F' : 'var(--navy-deepest)', padding: '82px 24px' }}>
+          <div style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: 50, alignItems: 'center' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 22, minWidth: 0 }}>
               <span style={{ fontSize: 12, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--moss-light)', fontWeight: 600 }}>The editor</span>
               <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(28px, 4.8vw, 42px)', lineHeight: 1.12, letterSpacing: '-1.4px', color: 'var(--ink-inverse)' }}>Change a photo. Take a booking. Start selling.</h2>
@@ -468,7 +469,7 @@ export default function HomeContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* How it works */}
-        <section style={{ maxWidth: 1360, margin: '0 auto', padding: '82px 24px' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '82px 24px' }}>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: 24, flexWrap: 'wrap', marginBottom: 40 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginRight: 'auto', maxWidth: 560 }}>
               <span style={{ fontSize: 12, letterSpacing: '2px', textTransform: 'uppercase', color: dark ? 'var(--moss-light)' : 'var(--olive)', fontWeight: 600 }}>How it works</span>
@@ -489,7 +490,7 @@ export default function HomeContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* Why choose MatjarX */}
-        <section style={{ maxWidth: 1360, margin: '0 auto', padding: '82px 24px' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '82px 24px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center', marginBottom: 40 }}>
             <span style={{ fontSize: 12, letterSpacing: '2px', textTransform: 'uppercase', color: dark ? 'var(--moss-light)' : 'var(--olive)', fontWeight: 600 }}>Why choose MatjarX</span>
             <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(27px, 4.6vw, 40px)', lineHeight: 1.12, letterSpacing: '-1.2px', color: ink1 }}>Stop wasting time and money on DIY sites or costly agencies</h2>
@@ -511,7 +512,7 @@ export default function HomeContent({ content = DEFAULT_CONTENT }: { content?: H
 
         {/* Website examples */}
         <section id="examples" style={{ background: dark ? 'rgba(var(--ink-inverse-rgb), 0.03)' : 'var(--cream-deep)', padding: '82px 0' }}>
-          <div style={{ maxWidth: 1360, margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'flex-end', gap: 24, flexWrap: 'wrap' }}>
+          <div style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'flex-end', gap: 24, flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginRight: 'auto', maxWidth: 560 }}>
               <span style={{ fontSize: 12, letterSpacing: '2px', textTransform: 'uppercase', color: dark ? 'var(--moss-light)' : 'var(--olive)', fontWeight: 600 }}>Real sites, real businesses</span>
               <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(27px, 4.6vw, 40px)', lineHeight: 1.12, letterSpacing: '-1.2px', color: ink1 }}>Our team has 7+ years of experience and has built 70,000+ websites, first under our US brand and now in Pakistan.</h2>
@@ -523,18 +524,18 @@ export default function HomeContent({ content = DEFAULT_CONTENT }: { content?: H
               which is the question this heading actually provokes. The
               screenshots are one click away behind Browse all examples,
               on the page built for them. */}
-          <div style={{ maxWidth: 1360, margin: '40px auto 0', padding: '0 24px' }}>
+          <div style={{ maxWidth: CONTAINER_WIDE, margin: '40px auto 0', padding: '0 24px' }}>
             <IndustryRail dark={dark} />
           </div>
         </section>
 
         {/* Savings calculator */}
-        <section style={{ maxWidth: 1360, margin: '0 auto', padding: '82px 24px' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '82px 24px' }}>
           <SavingsCalculator />
         </section>
 
         {/* Pricing */}
-        <section id="pricing" style={{ maxWidth: 1360, margin: '0 auto', padding: '82px 24px' }}>
+        <section id="pricing" style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '82px 24px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'center', textAlign: 'center', maxWidth: 620, margin: '0 auto 44px' }}>
             <span style={{ fontSize: 12, letterSpacing: '2px', textTransform: 'uppercase', color: dark ? 'var(--moss-light)' : 'var(--olive)', fontWeight: 600 }}>Plans</span>
             <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(27px, 4.6vw, 40px)', lineHeight: 1.12, letterSpacing: '-1.2px', color: ink1 }}>One setup fee. One monthly fee. No surprises.</h2>
@@ -574,8 +575,8 @@ export default function HomeContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* Trust band */}
-        <section style={{ background: 'var(--navy)', padding: '78px 24px' }}>
-          <div style={{ maxWidth: 1360, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 44, alignItems: 'center' }}>
+        <section style={{ background: 'var(--navy)', padding: '82px 24px' }}>
+          <div style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 44, alignItems: 'center' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 20, minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <span style={{ fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 17, color: 'var(--butter)' }}>4.1 / 5</span>

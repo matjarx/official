@@ -17,7 +17,7 @@ import { INTEGRATION_ICONS, SOCIAL_FEED_ICONS, ENGAGEMENT_ICONS } from '@/lib/fe
 import type { FeaturesContentShape } from '@/lib/marketing-content'
 import { FaqList } from '@/components/FaqList'
 import { seoH1 } from '@/lib/seo-h1'
-import { PAGE_ROOT } from '@/lib/page-styles'
+import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
 const TAB_KEYS = Object.keys(FEATURE_GROUPS) as FeatureGroupKey[]
 const DEFAULT_CONTENT: FeaturesContentShape = { groups: FEATURE_GROUPS, alwaysOn: ALWAYS_ON, faqs: FEATURES_FAQ }
@@ -64,7 +64,7 @@ export default function FeaturesContent({ content = DEFAULT_CONTENT }: { content
         </section>
 
         {/* Tabs */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '44px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '44px 24px 0' }}>
           <div className="glass-nav-pill" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center', padding: 7, borderRadius: 999, width: 'fit-content', margin: '0 auto', boxShadow: '0 12px 30px rgba(var(--scrim-rgb), 0.07), inset 0 1px 0 rgba(var(--ink-inverse-rgb), 0.95)' }}>
             {TAB_KEYS.map((k) => {
               const on = tab === k
@@ -78,7 +78,7 @@ export default function FeaturesContent({ content = DEFAULT_CONTENT }: { content
         </section>
 
         {/* Feature cards */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '42px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '44px 24px 0' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, textAlign: 'center', marginBottom: 34 }}>
             <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 3.8vw, 34px)', lineHeight: 1.14, letterSpacing: '-1.2px', color: 'var(--ink-1)' }}>{g.title}</h2>
             <p style={{ margin: 0, maxWidth: '34em', fontSize: 15.5, lineHeight: 1.6, color: 'var(--ink-4)' }}>{g.body}</p>
@@ -102,7 +102,7 @@ export default function FeaturesContent({ content = DEFAULT_CONTENT }: { content
         </section>
 
         {/* Editor showcase */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '76px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <div className="glass-dark-panel" style={{ padding: 'clamp(26px, 3.6vw, 44px)', borderRadius: 30, display: 'flex', flexDirection: 'column', gap: 26 }}>
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: 20, flexWrap: 'wrap' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginRight: 'auto', minWidth: 0 }}>
@@ -110,7 +110,7 @@ export default function FeaturesContent({ content = DEFAULT_CONTENT }: { content
                 <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 3.6vw, 34px)', lineHeight: 1.14, letterSpacing: '-1.2px', color: 'var(--ink-inverse)' }}>Change a photo. Take a booking. Start selling.</h2>
                 <p style={{ margin: 0, maxWidth: '34em', fontSize: 15, lineHeight: 1.65, color: 'rgba(var(--ink-on-dark-rgb), 0.68)' }}>Switch between a product business and a service business and watch the buttons, panels and layout change with it. That&apos;s the same editor your site ships with.</p>
               </div>
-              <Link className="btn-trace" href={routes.pricing} style={{ padding: '15px 26px', borderRadius: 999, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 700, fontSize: 14, color: 'var(--ink-on-butter)', background: 'var(--butter)' }}>Get the editor</Link>
+              <Link className="btn-trace" href={routes.pricing} style={{ padding: '14px 24px', borderRadius: 999, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 700, fontSize: 14, color: 'var(--ink-on-butter)', background: 'var(--butter)' }}>Get the editor</Link>
             </div>
             <div className="showcase-desktop-only"><EditorShowcase /></div>
             <div className="showcase-mobile-only"><EditorShowcaseMobile /></div>
@@ -118,7 +118,7 @@ export default function FeaturesContent({ content = DEFAULT_CONTENT }: { content
         </section>
 
         {/* Always on */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '76px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center', marginBottom: 34 }}>
             <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Included on every plan</span>
             <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 3.8vw, 34px)', lineHeight: 1.14, letterSpacing: '-1.2px', color: 'var(--ink-1)' }}>The things other builders charge extra for</h2>
@@ -134,7 +134,7 @@ export default function FeaturesContent({ content = DEFAULT_CONTENT }: { content
         </section>
 
         {/* Feature & integration icon galleries */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '76px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center', marginBottom: 34 }}>
             <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Integrations</span>
             <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 3.8vw, 34px)', lineHeight: 1.14, letterSpacing: '-1.2px', color: 'var(--ink-1)' }}>Connects to the tools you already use</h2>
@@ -151,7 +151,7 @@ export default function FeaturesContent({ content = DEFAULT_CONTENT }: { content
           </div>
         </section>
 
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '76px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center', marginBottom: 34 }}>
             <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Social media</span>
             <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 3.8vw, 34px)', lineHeight: 1.14, letterSpacing: '-1.2px', color: 'var(--ink-1)' }}>Embed your social feeds, live</h2>
@@ -168,7 +168,7 @@ export default function FeaturesContent({ content = DEFAULT_CONTENT }: { content
           </div>
         </section>
 
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '76px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center', marginBottom: 34 }}>
             <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>More ways to engage customers</span>
             <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 3.8vw, 34px)', lineHeight: 1.14, letterSpacing: '-1.2px', color: 'var(--ink-1)' }}>Every widget, built in</h2>
@@ -186,7 +186,7 @@ export default function FeaturesContent({ content = DEFAULT_CONTENT }: { content
         </section>
 
         {/* FAQs */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '76px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 34, alignItems: 'start' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 }}>
               <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 3.6vw, 34px)', lineHeight: 1.14, letterSpacing: '-1.1px', color: 'var(--ink-1)' }}>Feature <span style={{ background: 'var(--butter)', padding: '0 8px', borderRadius: 3, color: 'var(--ink-on-butter)' }}>questions</span></h2>

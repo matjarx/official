@@ -14,7 +14,7 @@ import { FaqList } from '@/components/FaqList'
 import LeadForm from '@/components/LeadForm'
 import { WHATSAPP_HREF } from '@/lib/contact-details'
 import { seoH1 } from '@/lib/seo-h1'
-import { PAGE_ROOT } from '@/lib/page-styles'
+import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
 export type ContactContentShape = { channels: typeof CONTACT_CHANNELS; topics: typeof CONTACT_TOPICS; officeRows: typeof CONTACT_OFFICE_ROWS; faqs: typeof CONTACT_FAQS }
 const DEFAULT_CONTENT: ContactContentShape = { channels: CONTACT_CHANNELS, topics: CONTACT_TOPICS, officeRows: CONTACT_OFFICE_ROWS, faqs: CONTACT_FAQS }
@@ -32,7 +32,7 @@ export default function ContactContent({ content = DEFAULT_CONTENT }: { content?
 
       {/* Navy hero band */}
       <section style={{ background: 'var(--navy)', padding: '60px 24px 52px' }}>
-        <div style={{ maxWidth: 900, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
+        <div style={{ maxWidth: CONTAINER_NARROW, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
           <span style={{ fontSize: 12, letterSpacing: '2.4px', textTransform: 'uppercase', color: 'var(--moss-light)', fontWeight: 600 }}>Get in touch</span>
           <h1 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(30px, 5.6vw, 50px)', lineHeight: 1.08, letterSpacing: '-1.7px', color: 'var(--ink-inverse)' }}>
             {seoH1(content) ?? (
@@ -64,7 +64,7 @@ export default function ContactContent({ content = DEFAULT_CONTENT }: { content?
           </section>
 
           {/* Support categories */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '66px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center', marginBottom: 34 }}>
               <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>What type of support do you need?</span>
               <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(25px, 4vw, 36px)', lineHeight: 1.14, letterSpacing: '-1.1px', color: 'var(--ink-1)' }}>Support categories</h2>
@@ -138,7 +138,7 @@ export default function ContactContent({ content = DEFAULT_CONTENT }: { content?
           </section>
 
           {/* Getting support FAQ */}
-          <section style={{ maxWidth: 820, margin: '0 auto', padding: '66px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '66px 24px 0' }}>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center', marginBottom: 30 }}>
               <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Getting support</span>
               <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 3.6vw, 32px)', lineHeight: 1.16, letterSpacing: '-1px', color: 'var(--ink-1)' }}>Common questions about contacting us</h2>
@@ -149,7 +149,7 @@ export default function ContactContent({ content = DEFAULT_CONTENT }: { content?
           </section>
 
           {/* Before you contact us */}
-          <section style={{ maxWidth: 820, margin: '0 auto', padding: '66px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '66px 24px 0' }}>
             <div className="glass-card" style={{ padding: 'clamp(24px, 3.5vw, 34px)', borderRadius: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Help us help you faster</span>
@@ -169,11 +169,11 @@ export default function ContactContent({ content = DEFAULT_CONTENT }: { content?
           </section>
 
           {/* Preferred channel by topic */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '66px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>
             <span style={{ display: 'block', marginBottom: 22, fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Preferred communication channel, by topic</span>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: 16 }}>
               {CONTACT_PREFERRED_CHANNEL.map((g) => (
-                <div key={g.title} style={{ padding: '20px 22px 22px', borderRadius: 18, background: 'var(--surface)', border: '1px solid rgba(var(--ink-1-rgb), 0.08)', display: 'flex', flexDirection: 'column', gap: 9 }}>
+                <div key={g.title} style={{ padding: '20px 24px 24px', borderRadius: 20, background: 'var(--surface)', border: '1px solid rgba(var(--ink-1-rgb), 0.08)', display: 'flex', flexDirection: 'column', gap: 9 }}>
                   <span style={{ fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 800, fontSize: 15, color: 'var(--ink-1)' }}>{g.title}</span>
                   {g.items.map((it) => (
                     <span key={it} style={{ fontSize: 13, lineHeight: 1.5, color: 'var(--ink-5)' }}>{it}</span>
@@ -184,7 +184,7 @@ export default function ContactContent({ content = DEFAULT_CONTENT }: { content?
           </section>
 
           {/* Our commitment to support */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '66px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center', marginBottom: 34 }}>
               <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>What you can expect</span>
               <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(25px, 4vw, 36px)', lineHeight: 1.14, letterSpacing: '-1.1px', color: 'var(--ink-1)' }}>Our commitment to support</h2>

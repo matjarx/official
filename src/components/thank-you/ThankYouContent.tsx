@@ -8,7 +8,7 @@ import AmbientOrbs from '@/components/AmbientOrbs'
 import { THANK_YOU_STEPS, THANK_YOU_LINKS } from '@/lib/thank-you-data'
 import { BUSINESS_PHONE_DISPLAY, TEL_HREF, WHATSAPP_HREF } from '@/lib/contact-details'
 import { seoH1 } from '@/lib/seo-h1'
-import { PAGE_ROOT } from '@/lib/page-styles'
+import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
 export type ThankYouContentShape = { steps: typeof THANK_YOU_STEPS; links: typeof THANK_YOU_LINKS }
 const DEFAULT_CONTENT: ThankYouContentShape = { steps: THANK_YOU_STEPS, links: THANK_YOU_LINKS }
@@ -52,7 +52,7 @@ export default function ThankYouContent({ content = DEFAULT_CONTENT, source }: {
         <div className="page-content">
 
           {/* What happens next */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '48px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '48px 24px 0' }}>
             <h2 style={{ margin: '0 0 26px', textAlign: 'center', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 30, letterSpacing: '-1px', color: 'var(--ink-1)' }}>What happens next</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: 18 }}>
               {THANK_YOU_STEPS_ACTIVE.map((s) => (
@@ -66,7 +66,7 @@ export default function ThankYouContent({ content = DEFAULT_CONTENT, source }: {
           </section>
 
           {/* WhatsApp panel */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '54px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '54px 24px 0' }}>
             <div style={{ padding: 'clamp(24px, 3.5vw, 34px) clamp(20px, 3vw, 36px)', borderRadius: 24, background: 'linear-gradient(150deg, var(--butter), var(--moss-light))', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 30, alignItems: 'center' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 11, minWidth: 0 }}>
                 <span style={{ fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 26, lineHeight: 1.16, letterSpacing: '-0.9px', color: '#1F2A08' }}>Can&rsquo;t wait? Message us now.</span>
@@ -74,13 +74,13 @@ export default function ThankYouContent({ content = DEFAULT_CONTENT, source }: {
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
                 <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="btn-navy" style={{ textAlign: 'center' }}>Message on WhatsApp</a>
-                <a className="btn-trace" href={TEL_HREF} style={{ textAlign: 'center', padding: '15px 24px', borderRadius: 999, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 700, fontSize: 14.5, color: '#1F2A08', background: 'rgba(var(--ink-inverse-rgb), 0.62)', border: '1.5px solid rgba(31,42,8,0.2)' }}>Call {BUSINESS_PHONE_DISPLAY}</a>
+                <a className="btn-trace" href={TEL_HREF} style={{ textAlign: 'center', padding: '14px 24px', borderRadius: 999, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 700, fontSize: 14.5, color: '#1F2A08', background: 'rgba(var(--ink-inverse-rgb), 0.62)', border: '1.5px solid rgba(31,42,8,0.2)' }}>Call {BUSINESS_PHONE_DISPLAY}</a>
               </div>
             </div>
           </section>
 
           {/* While you wait */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '54px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '54px 24px 0' }}>
             <h2 style={{ margin: '0 0 24px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 26, letterSpacing: '-0.9px', color: 'var(--ink-1)' }}>While you wait</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: 18 }}>
               {THANK_YOU_LINKS_ACTIVE.map((l) => (

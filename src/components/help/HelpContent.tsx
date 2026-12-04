@@ -15,7 +15,7 @@ import { HELP_TOPICS, HELP_POPULAR, HELP_CHANNELS, HELP_SUBJECTS, HELP_CONTACT_R
 import { FaqList } from '@/components/FaqList'
 import LeadForm from '@/components/LeadForm'
 import { seoH1 } from '@/lib/seo-h1'
-import { PAGE_ROOT } from '@/lib/page-styles'
+import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
 function slugFor(topic: string) {
   return HELP_TOPICS.find((t) => t.title === topic)?.slug
@@ -53,7 +53,7 @@ export default function HelpContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* Topic cards */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '46px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '46px 24px 0' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 20 }}>
             {HELP_TOPICS_ACTIVE.map((t) => (
               <Link key={t.slug} href={routes.helpArticle(t.slug)} className="glass-card" style={{ display: 'flex', flexDirection: 'column', gap: 12, padding: '26px 26px 28px', borderRadius: 22 }}>
@@ -71,7 +71,7 @@ export default function HelpContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* Most read */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '76px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <span style={{ display: 'block', marginBottom: 22, fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Most read this month</span>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 14 }}>
             {HELP_POPULAR_ACTIVE.map((p) => {
@@ -90,7 +90,7 @@ export default function HelpContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* FAQ */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '76px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <span style={{ display: 'block', marginBottom: 22, fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Common questions answered</span>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <FaqList items={HELP_FAQS_ACTIVE.map(([q, a]) => ({ q, a }))} openIdx={openFaq} onToggle={setOpenFaq} itemKey={(_, i) => i} />
@@ -98,7 +98,7 @@ export default function HelpContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* Video tutorials */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '76px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <span style={{ display: 'block', marginBottom: 22, fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Learn by watching</span>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 20 }}>
             {HELP_VIDEOS.map((v) => (
@@ -118,7 +118,7 @@ export default function HelpContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* By plan */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '76px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <span style={{ display: 'block', marginBottom: 22, fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Help for your plan</span>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 18 }}>
             {HELP_BY_PLAN.map((p) => (
@@ -136,7 +136,7 @@ export default function HelpContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* Troubleshooting */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '76px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <span style={{ display: 'block', marginBottom: 22, fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Common issues &amp; solutions</span>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: 14 }}>
             {HELP_TROUBLESHOOTING.map((t) => {
@@ -152,7 +152,7 @@ export default function HelpContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* Knowledge base */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '76px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <span style={{ display: 'block', marginBottom: 22, fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Complete documentation</span>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: 18 }}>
             {HELP_KNOWLEDGE_BASE.map((k) => (
@@ -167,7 +167,7 @@ export default function HelpContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* Best practices */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '76px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <span style={{ display: 'block', marginBottom: 22, fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Tips for success</span>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 18 }}>
             {HELP_BEST_PRACTICES.map((b) => (
@@ -185,7 +185,7 @@ export default function HelpContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* Getting help with... quick links table */}
-        <section style={{ maxWidth: 900, margin: '0 auto', padding: '76px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_NARROW, margin: '0 auto', padding: '76px 24px 0' }}>
           <span style={{ display: 'block', marginBottom: 22, fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Quick links by topic</span>
           <div className="glass-card" style={{ borderRadius: 20, overflow: 'hidden' }}>
             {HELP_QUICK_LINKS.map((row, i) => {
@@ -201,7 +201,7 @@ export default function HelpContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* Talk to us channels */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '76px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center', marginBottom: 38 }}>
             <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Talk to us</span>
             <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(25px, 4vw, 38px)', lineHeight: 1.14, letterSpacing: '-1.2px', color: 'var(--ink-1)' }}>A real person, not a ticket queue</h2>
@@ -221,7 +221,7 @@ export default function HelpContent({ content = DEFAULT_CONTENT }: { content?: H
         </section>
 
         {/* Contact form + info */}
-        <section id="contact" style={{ maxWidth: 1400, margin: '0 auto', padding: '46px 24px 0' }}>
+        <section id="contact" style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '46px 24px 0' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 22, alignItems: 'start' }}>
 
               <LeadForm

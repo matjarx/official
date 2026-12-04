@@ -14,7 +14,7 @@ import { FAQ_GROUPS, FAQ_GROUP_NAMES, type FaqGroupName } from '@/lib/faqs-data'
 import FaqSchema, { fromPairs } from '@/components/FaqSchema'
 import { BUSINESS_PHONE_DISPLAY, TEL_HREF } from '@/lib/contact-details'
 import { seoH1 } from '@/lib/seo-h1'
-import { PAGE_ROOT } from '@/lib/page-styles'
+import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
 type FlatQ = { key: string; question: string; answer: string }
 
@@ -69,7 +69,7 @@ export default function FaqsContent({ content = DEFAULT_CONTENT }: { content?: F
 
       {/* Navy hero */}
       <section style={{ background: 'var(--navy)', padding: '60px 24px 52px' }}>
-        <div style={{ maxWidth: 900, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
+        <div style={{ maxWidth: CONTAINER_NARROW, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
           <span style={{ fontSize: 12, letterSpacing: '2.4px', textTransform: 'uppercase', color: 'var(--moss-light)', fontWeight: 600 }}>Help centre</span>
           <h1 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(30px, 5.6vw, 50px)', lineHeight: 1.08, letterSpacing: '-1.7px', color: 'var(--ink-inverse)' }}>
             {seoH1(content) ?? (
@@ -85,7 +85,7 @@ export default function FaqsContent({ content = DEFAULT_CONTENT }: { content?: F
         <div className="page-content">
 
           {/* Group filter chips */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '40px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '40px 24px 0' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
               {(['All', ...FAQ_GROUP_NAMES] as const).map((name) => {
                 const active = group === name
@@ -97,7 +97,7 @@ export default function FaqsContent({ content = DEFAULT_CONTENT }: { content?: F
           </section>
 
           {/* Two-column accordion */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '36px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '36px 24px 0' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 24, alignItems: 'start' }}>
               {renderCol(colA)}
               {renderCol(colB)}
@@ -105,7 +105,7 @@ export default function FaqsContent({ content = DEFAULT_CONTENT }: { content?: F
           </section>
 
           {/* Still have questions CTA */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '66px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>
             <div style={{ padding: 'clamp(26px, 4vw, 40px) clamp(22px, 3.5vw, 42px)', borderRadius: 26, background: 'var(--navy-deepest)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 34, alignItems: 'center' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12, minWidth: 0 }}>
                 <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(23px, 3.6vw, 30px)', lineHeight: 1.18, letterSpacing: '-1px', color: 'var(--ink-inverse)' }}>Still have questions?</h2>

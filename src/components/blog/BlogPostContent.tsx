@@ -23,7 +23,7 @@ import { AUTHOR, SHARE_LINKS, type BlogPost, type BodyBlock } from '@/lib/blog-d
 import { richText, plainText } from '@/lib/rich-text'
 import { slugifyCategory } from '@/lib/blog-categories'
 import { FAQ_HEADING } from '@/lib/blog-faq'
-import { PAGE_ROOT } from '@/lib/page-styles'
+import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
 // allPosts comes from the same getBlogPosts() call the page already made
 // for the listing — resolving relatedSlugs against the live table rather
@@ -310,7 +310,7 @@ export default function BlogPostContent({ post, allPosts, h1 }: { post: BlogPost
 
       {/* Navy hero */}
       <section style={{ background: 'var(--navy)', padding: '46px 24px 54px' }}>
-        <div style={{ maxWidth: 820, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <div style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 20 }}>
           {/* Breadcrumb: Home / Blog / Category / Post (BreadcrumbList on the page) */}
           <nav aria-label="Breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', fontSize: 13, minWidth: 0 }}>
             <Link href={routes.home} style={{ fontWeight: 600, color: 'var(--moss-light)' }}>Home</Link>
@@ -388,7 +388,7 @@ export default function BlogPostContent({ post, allPosts, h1 }: { post: BlogPost
                 and newsletter box beside a 680px column is noise rather
                 than navigation -- a short piece, or one carrying wide
                 imagery that the narrow measure crops the life out of. */}
-            <section style={{ maxWidth: 820, margin: '0 auto', padding: '52px 24px 0', display: 'flex', flexDirection: 'column', gap: 24 }}>
+            <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '52px 24px 0', display: 'flex', flexDirection: 'column', gap: 24 }}>
               {toc.length > 2 && (
                 <ArticleToc items={toc.map((t) => ({ id: headingId(plainText(t.text), t.index), text: plainText(t.text) }))} />
               )}
@@ -449,7 +449,7 @@ export default function BlogPostContent({ post, allPosts, h1 }: { post: BlogPost
 
           {/* Keep reading: same-pillar posts, skipped when there are none */}
           {related.length > 0 && (
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '74px 24px 20px' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '74px 24px 20px' }}>
             <h2 style={{ margin: '0 0 28px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 32, letterSpacing: '-1px', color: 'var(--ink-1)' }}>Keep reading</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 20 }}>
               {related.map((r) => (

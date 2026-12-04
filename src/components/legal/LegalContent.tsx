@@ -13,7 +13,7 @@ import { routes } from '@/lib/routes'
 import { LEGAL_DATA, LEGAL_DOC_KEYS, type LegalDoc, type LegalBlock, type LegalDocData } from '@/lib/legal-data'
 import { BUSINESS_PHONE_DISPLAY, TEL_HREF } from '@/lib/contact-details'
 import { seoH1 } from '@/lib/seo-h1'
-import { PAGE_ROOT } from '@/lib/page-styles'
+import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
 function renderInline(text: string): ReactNode {
   const parts = text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean)
@@ -80,7 +80,7 @@ export default function LegalContent({ doc, content }: { doc: LegalDoc; content?
 
       {/* Navy hero */}
       <section style={{ background: 'var(--navy)', padding: '54px 24px 46px' }}>
-        <div style={{ maxWidth: 900, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div style={{ maxWidth: CONTAINER_NARROW, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 14 }}>
           <span style={{ fontSize: 12, letterSpacing: '2.4px', textTransform: 'uppercase', color: 'var(--moss-light)', fontWeight: 600 }}>Legal</span>
           <h1 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(28px, 5vw, 44px)', lineHeight: 1.1, letterSpacing: '-1.5px', color: 'var(--ink-inverse)' }}>{seoH1(content) ?? <>{d.title}</>}</h1>
           <span style={{ fontSize: 14, color: 'rgba(var(--ink-inverse-rgb), 0.6)' }}>Last updated {d.updated}</span>
@@ -91,7 +91,7 @@ export default function LegalContent({ doc, content }: { doc: LegalDoc; content?
         <AmbientOrbs />
         <div className="page-content">
 
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '40px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '40px 24px 0' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 34, alignItems: 'start' }}>
 
               <aside style={{ minWidth: 0, maxWidth: 280, display: 'flex', flexDirection: 'column', gap: 18, position: 'sticky', top: 100 }}>

@@ -917,6 +917,7 @@ textarea.input {
 .sh-wa { display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 999px; border: 2px solid #0b6b38; background: #fff; color: #0b6b38; font-size: 16px; font-weight: 700; text-decoration: none; }
 .sh-dlogin { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px; text-align: center; color: #b7c6d3; font-size: 15px; font-weight: 700; text-decoration: none; }
 .sh-dlogin:hover { color: #fff; }
+.sh-wa:focus-visible, .sh-dlogin:focus-visible { outline: 2px solid #f4f2ae; outline-offset: 3px; border-radius: 8px; }
 
 @media (max-width: 1099px) {
   .sh-pill, .sh-login { display: none; }
@@ -927,7 +928,7 @@ textarea.input {
   .sh-in { height: 66px; padding: 0 20px; }
   .sh[data-scrolled] .sh-in { height: 60px; }
   .sh-logo img { width: 110px; }
-  .sh-cta { height: 42px; padding: 0 16px; font-size: 14px; }
+  .sh-cta { height: 44px; padding: 0 16px; font-size: 14px; }
 }
 @media (max-width: 359px) { .sh-r .sh-cta { display: none; } }
 @media (prefers-reduced-motion: reduce) { .sh-panel, .sh-list > li, .sh-scrim, .sh-item, .sh-fold, .sh-menu { transition: none !important; } }
