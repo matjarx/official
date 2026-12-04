@@ -17,7 +17,7 @@ import NewsletterSignup from './NewsletterSignup'
 import PostCard from './PostCard'
 import { routes } from '@/lib/routes'
 import { BLOG_CATEGORIES, FEATURED_SLUG, AUTHOR, type BlogCategory, type BlogPost } from '@/lib/blog-data'
-import { PAGE_ROOT } from '@/lib/page-styles'
+import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
 export default function BlogContent({ posts, h1 }: { posts: BlogPost[]; h1?: string }) {
   const [cat, setCat] = useState<(typeof BLOG_CATEGORIES)[number]>('All')
@@ -49,7 +49,7 @@ export default function BlogContent({ posts, h1 }: { posts: BlogPost[]; h1?: str
 
       {/* Navy hero */}
       <section style={{ background: 'var(--navy)', padding: '60px 24px 52px' }}>
-        <div style={{ maxWidth: 900, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
+        <div style={{ maxWidth: CONTAINER_NARROW, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
           <span style={{ fontSize: 12, letterSpacing: '2.4px', textTransform: 'uppercase', color: 'var(--moss-light)', fontWeight: 600 }}>MatjarX resources</span>
           <h1 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(30px, 5.6vw, 50px)', lineHeight: 1.08, letterSpacing: '-1.7px', color: 'var(--ink-inverse)' }}>
             {h1 || (
@@ -65,7 +65,7 @@ export default function BlogContent({ posts, h1 }: { posts: BlogPost[]; h1?: str
         <div className="page-content">
 
           {/* Featured + newsletter */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '46px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '46px 24px 0' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 400px), 1fr))', gap: 22, alignItems: 'stretch' }}>
               <Link href={routes.blogPost(featuredPost.slug)} style={{ display: 'flex', flexDirection: 'column', borderRadius: 24, overflow: 'hidden', background: 'var(--surface)', border: '1px solid rgba(var(--ink-1-rgb), 0.09)', boxShadow: '0 16px 40px rgba(var(--scrim-rgb), 0.07)' }}>
                 <div style={{ position: 'relative', height: 280, background: featuredPost.coverImage ? undefined : 'linear-gradient(150deg, #1B7A3D, #08361B)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: 26 }}>
@@ -102,7 +102,7 @@ export default function BlogContent({ posts, h1 }: { posts: BlogPost[]; h1?: str
           </section>
 
           {/* Category filter */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '46px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '46px 24px 0' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
               {BLOG_CATEGORIES.map((c) => {
                 const active = cat === c
@@ -114,7 +114,7 @@ export default function BlogContent({ posts, h1 }: { posts: BlogPost[]; h1?: str
           </section>
 
           {/* Post grid */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '28px 24px 20px' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '28px 24px 20px' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 22 }}>
               {filtered.map((p) => (
                 <PostCard key={p.slug} post={p} as="h3" />

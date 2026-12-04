@@ -16,7 +16,7 @@ import { ABOUT_STATS, ABOUT_VALUES, ABOUT_TEAM, ABOUT_FAQS } from '@/lib/about-d
 import { FaqList } from '@/components/FaqList'
 import { seoH1 } from '@/lib/seo-h1'
 import { CLAIM, showsClaimTile } from '@/lib/claim'
-import { PAGE_ROOT } from '@/lib/page-styles'
+import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
 export type AboutContentShape = { stats: typeof ABOUT_STATS; values: typeof ABOUT_VALUES; team: typeof ABOUT_TEAM; faqs: typeof ABOUT_FAQS }
 const DEFAULT_CONTENT: AboutContentShape = { stats: ABOUT_STATS, values: ABOUT_VALUES, team: ABOUT_TEAM, faqs: ABOUT_FAQS }
@@ -31,7 +31,7 @@ export default function AboutContent({ content = DEFAULT_CONTENT }: { content?: 
 
       {/* Navy hero */}
       <section style={{ background: 'var(--navy)', padding: '62px 24px 56px' }}>
-        <div style={{ maxWidth: 900, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
+        <div style={{ maxWidth: CONTAINER_NARROW, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
           <span style={{ fontSize: 12, letterSpacing: '2.4px', textTransform: 'uppercase', color: 'var(--moss-light)', fontWeight: 600 }}>About MatjarX</span>
           <h1 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(31px, 5.8vw, 52px)', lineHeight: 1.08, letterSpacing: '-1.8px', color: 'var(--ink-inverse)' }}>
             {seoH1(content) ?? (
@@ -62,7 +62,7 @@ export default function AboutContent({ content = DEFAULT_CONTENT }: { content?: 
           </section>
 
           {/* Our story */}
-          <section style={{ maxWidth: 1300, margin: '0 auto', padding: '74px 24px' }}>
+          <section style={{ maxWidth: 1300, margin: '0 auto', padding: '76px 24px' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 48, alignItems: 'start' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 20, minWidth: 0 }}>
                 <span style={{ fontSize: 12, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Our story</span>
@@ -153,7 +153,7 @@ export default function AboutContent({ content = DEFAULT_CONTENT }: { content?: 
           </section>
 
           {/* About FAQ */}
-          <section style={{ maxWidth: 820, margin: '0 auto', padding: '0 24px 76px' }}>
+          <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '0 24px 76px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center', marginBottom: 30 }}>
               <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Questions about our company</span>
               <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 3.6vw, 32px)', lineHeight: 1.16, letterSpacing: '-1px', color: 'var(--ink-1)' }}>About MatjarX</h2>

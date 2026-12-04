@@ -23,7 +23,7 @@ import {
 import { FaqList } from '@/components/FaqList'
 import { BUSINESS_PHONE_DISPLAY } from '@/lib/contact-details'
 import { seoH1 } from '@/lib/seo-h1'
-import { PAGE_ROOT } from '@/lib/page-styles'
+import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 import BodyLinks from '@/components/BodyLinks'
 
 function IconCardGrid({ items, cols = 4 }: { items: IconCard[]; cols?: number }) {
@@ -79,7 +79,7 @@ export default function TemplatesContent({
 
       {/* Hero */}
       <section style={{ background: 'var(--navy)', padding: '58px 24px 56px' }}>
-        <div style={{ maxWidth: 820, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, textAlign: 'center' }}>
+        <div style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, textAlign: 'center' }}>
           <span style={{ fontSize: 12, letterSpacing: '2.4px', textTransform: 'uppercase', color: 'var(--moss-light)', fontWeight: 600 }}>{TEMPLATE_COUNT} designs, ready to launch</span>
           <h1 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(28px, 5vw, 48px)', lineHeight: 1.1, letterSpacing: '-1.7px', color: 'var(--ink-inverse)' }}>{seoH1(content) ?? <>{HERO_ACTIVE.headline}</>}</h1>
           <p style={{ margin: 0, maxWidth: '32em', fontSize: 16.5, lineHeight: 1.62, color: 'rgba(var(--ink-inverse-rgb), 0.72)' }}>{HERO_ACTIVE.subhead}</p>
@@ -225,7 +225,7 @@ export default function TemplatesContent({
           <BodyLinks path="/templates" style={{ padding: '56px 0 0' }} />
 
           {/* FAQ */}
-          <section style={{ maxWidth: 820, margin: '0 auto', padding: '66px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '66px 24px 0' }}>
             <h2 style={{ margin: '0 0 26px', textAlign: 'center', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 3.6vw, 34px)', letterSpacing: '-1px', color: 'var(--ink-1)' }}>Frequently asked questions</h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <FaqList items={TEMPLATE_FAQS_ACTIVE.map(([q, a]) => ({ q, a }))} openIdx={openFaq} onToggle={setOpenFaq} />
@@ -233,13 +233,13 @@ export default function TemplatesContent({
           </section>
 
           {/* Support */}
-          <section style={{ maxWidth: 820, margin: '0 auto', padding: '66px 24px 0', textAlign: 'center' }}>
+          <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '66px 24px 0', textAlign: 'center' }}>
             <h2 style={{ margin: '0 0 8px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 800, fontSize: 'clamp(20px, 2.8vw, 26px)', color: 'var(--ink-1)' }}>Questions about templates?</h2>
             <p style={{ margin: 0, fontSize: 14.5, color: 'var(--ink-5)' }}>WhatsApp / phone {BUSINESS_PHONE_DISPLAY} · office@matjarx.com · Monday–Saturday, 11 AM–8 PM PKT</p>
           </section>
 
           {/* Closing CTA */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '46px 24px 0' }}>
+          <section style={{ maxWidth: 1360, margin: '0 auto', padding: '46px 24px 0' }}>
             <div style={{ padding: 'clamp(28px, 4vw, 44px)', borderRadius: 26, background: 'var(--navy-deepest)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
               <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 3.8vw, 32px)', lineHeight: 1.18, letterSpacing: '-1px', color: 'var(--ink-inverse)' }}>Browse templates now</h2>
               <p style={{ margin: 0, maxWidth: '30em', fontSize: 15, lineHeight: 1.6, color: 'rgba(var(--ink-inverse-rgb), 0.65)' }}>All templates are available in your MatjarX dashboard.</p>
@@ -251,7 +251,7 @@ export default function TemplatesContent({
           </section>
 
           {/* Related */}
-          <section style={{ maxWidth: 820, margin: '0 auto', padding: '46px 24px 0', display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
+          <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '46px 24px 0', display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
             {RELATED.map((r) => (
               <Link key={r.href} href={r.href} style={{ padding: '10px 18px', borderRadius: 999, fontSize: 13.5, fontWeight: 600, color: 'var(--olive)', background: 'rgba(var(--olive-rgb), 0.1)' }}>{r.label} →</Link>
             ))}

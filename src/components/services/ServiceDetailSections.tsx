@@ -13,6 +13,7 @@ import { DFY, SEO, CONCIERGE, GROWTH, type ServiceDetail } from '@/lib/service-d
 import { FaqList, bullet } from '@/components/FaqList'
 import { H2, BlockList, CompareTable, TestimonialGrid } from '@/components/DetailPrimitives'
 import { useCurrency } from '@/components/CurrencyProvider'
+import { CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
 const DETAIL: Record<ServiceKey, ServiceDetail> = { dfy: DFY, seo: SEO, concierge: CONCIERGE, growth: GROWTH }
 
@@ -25,19 +26,19 @@ export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
   return (
     <>
       {/* Challenge */}
-      <section style={{ maxWidth: 900, margin: '0 auto', padding: '76px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_NARROW, margin: '0 auto', padding: '76px 24px 0' }}>
         <h2 style={H2}>{d.challenge.title}</h2>
         {d.challenge.intro && <p style={{ margin: '-10px 0 16px', fontSize: 15, lineHeight: 1.62, color: 'var(--ink-4)' }}>{d.challenge.intro}</p>}
         <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>{d.challenge.points.map((it, i) => bullet(it, i))}</ul>
       </section>
 
       {/* Solution / how it works */}
-      <section style={{ maxWidth: 1260, margin: '0 auto', padding: '66px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
         <h2 style={H2}>{d.solution.title}</h2>
         {d.solution.intro && <p style={{ margin: '-10px 0 22px', fontSize: 15, lineHeight: 1.62, color: 'var(--ink-4)' }}>{d.solution.intro}</p>}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: 16 }}>
           {d.solution.steps.map((s, i) => (
-            <div key={s.title} className="glass-card" style={{ padding: '20px 22px 22px', borderRadius: 18 }}>
+            <div key={s.title} className="glass-card" style={{ padding: '20px 24px 24px', borderRadius: 20 }}>
               <span style={{ display: 'block', marginBottom: 8, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 24, color: 'var(--moss-light)' }}>{i + 1}</span>
               <h3 style={{ margin: '0 0 6px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 700, fontSize: 14.5, color: 'var(--ink-1)' }}>{s.title}</h3>
               <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: 'var(--ink-5)' }}>{inText(s.body)}</p>
@@ -48,7 +49,7 @@ export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
 
       {/* Who we serve */}
       {d.whoWeServe && (
-        <section style={{ maxWidth: 1260, margin: '0 auto', padding: '66px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
           <h2 style={H2}>{d.whoWeServe.title}</h2>
           <p style={{ margin: '-10px 0 20px', fontSize: 14.5, color: 'var(--ink-5)' }}>{d.whoWeServe.intro}</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -64,14 +65,14 @@ export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
 
       {/* Timeline */}
       {d.timeline && (
-        <section style={{ maxWidth: 820, margin: '0 auto', padding: '66px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '66px 24px 0' }}>
           <h2 style={H2}>{d.timeline.title}</h2>
           <CompareTable headers={['When', 'What Happens']} rows={d.timeline.rows} />
         </section>
       )}
 
       {/* Included */}
-      <section style={{ maxWidth: 1260, margin: '0 auto', padding: '66px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
         <h2 style={H2}>{d.included.title}</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 18 }}>
           {d.included.sections.map((s) => (
@@ -85,11 +86,11 @@ export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
 
       {/* Differentiator (DFY DIY/agency, Concierge "what counts") */}
       {d.differentiator && (
-        <section style={{ maxWidth: 1260, margin: '0 auto', padding: '66px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
           <h2 style={H2}>{d.differentiator.title}</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16 }}>
             {d.differentiator.groups.map((g) => (
-              <div key={g.title} className="glass-card" style={{ padding: '20px 22px 22px', borderRadius: 18, border: g.positive ? '1.5px solid var(--olive)' : undefined }}>
+              <div key={g.title} className="glass-card" style={{ padding: '20px 24px 24px', borderRadius: 20, border: g.positive ? '1.5px solid var(--olive)' : undefined }}>
                 <h3 style={{ margin: '0 0 10px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 700, fontSize: 15, color: g.positive ? 'var(--olive)' : 'var(--ink-1)' }}>{g.title}</h3>
                 <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 6 }}>{g.items.map((it, i) => bullet(it, i))}</ul>
               </div>
@@ -100,11 +101,11 @@ export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
 
       {/* Process (SEO) */}
       {d.process && (
-        <section style={{ maxWidth: 1260, margin: '0 auto', padding: '66px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
           <h2 style={H2}>{d.process.title}</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16 }}>
             {d.process.phases.map((ph) => (
-              <div key={ph.title} className="glass-card" style={{ padding: '20px 22px 22px', borderRadius: 18 }}>
+              <div key={ph.title} className="glass-card" style={{ padding: '20px 24px 24px', borderRadius: 20 }}>
                 <h3 style={{ margin: '0 0 10px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 700, fontSize: 14.5, color: 'var(--ink-1)' }}>{ph.title}</h3>
                 <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 5 }}>{ph.items.map((it, i) => bullet(it, i))}</ul>
               </div>
@@ -115,7 +116,7 @@ export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
 
       {/* Numbers / ROI (SEO) */}
       {d.numbers && (
-        <section style={{ maxWidth: 820, margin: '0 auto', padding: '66px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '66px 24px 0' }}>
           <h2 style={H2}>{d.numbers.title}</h2>
           <CompareTable headers={['Metric', 'Value']} rows={d.numbers.rows} />
           {d.numbers.footnote && <p style={{ margin: '16px 0 0', fontSize: 13, lineHeight: 1.6, color: 'var(--ink-5)' }}>{inText(d.numbers.footnote)}</p>}
@@ -124,7 +125,7 @@ export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
 
       {/* Plan table (SEO) */}
       {d.planTable && (
-        <section style={{ maxWidth: 900, margin: '0 auto', padding: '66px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_NARROW, margin: '0 auto', padding: '66px 24px 0' }}>
           <h2 style={H2}>{d.planTable.title}</h2>
           <CompareTable headers={d.planTable.table.headers} rows={d.planTable.table.rows} />
           {d.planTable.note && <p style={{ margin: '16px 0 0', fontSize: 13, color: 'var(--ink-5)' }}>{inText(d.planTable.note)}</p>}
@@ -133,7 +134,7 @@ export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
 
       {/* Marketing journey (Growth) */}
       {d.marketingJourney && (
-        <section style={{ maxWidth: 1260, margin: '0 auto', padding: '66px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
           <h2 style={H2}>{d.marketingJourney.title}</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             {d.marketingJourney.months.map((m) => (
@@ -159,7 +160,7 @@ export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
 
       {/* Case studies */}
       {d.caseStudies && d.caseStudies.items.length > 0 && (
-      <section style={{ maxWidth: 1260, margin: '0 auto', padding: '66px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
         <h2 style={H2}>{d.caseStudies.title}</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 18 }}>
           {d.caseStudies.items.map((c) => (
@@ -174,7 +175,7 @@ export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
 
       {/* More testimonials */}
       {d.testimonials && (
-        <section style={{ maxWidth: 1260, margin: '0 auto', padding: '66px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
           <h2 style={H2}>What Customers Say</h2>
           <TestimonialGrid items={d.testimonials.items} />
         </section>
@@ -182,7 +183,7 @@ export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
 
       {/* Slavi's story (Growth) */}
       {d.slaviStory && (
-        <section style={{ maxWidth: 900, margin: '0 auto', padding: '66px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_NARROW, margin: '0 auto', padding: '66px 24px 0' }}>
           <div className="glass-dark-panel" style={{ padding: 'clamp(26px, 3.6vw, 40px)', borderRadius: 26 }}>
             <h3 style={{ margin: '0 0 12px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 800, fontSize: 19, color: 'var(--ink-inverse)' }}>{d.slaviStory.title}</h3>
             <p style={{ margin: '0 0 14px', fontSize: 14.5, lineHeight: 1.65, color: 'rgba(var(--ink-on-dark-rgb), 0.82)' }}>&ldquo;{inText(d.slaviStory.quote)}&rdquo;</p>
@@ -196,7 +197,7 @@ export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
 
       {/* Pricing detail (DFY) */}
       {d.pricing && (
-        <section style={{ maxWidth: 1260, margin: '0 auto', padding: '66px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
           <h2 style={H2}>{d.pricing.title}</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 18 }}>
             {d.pricing.setup && (
@@ -217,11 +218,11 @@ export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
       )}
 
       {/* Why choose */}
-      <section style={{ maxWidth: 1260, margin: '0 auto', padding: '66px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
         <h2 style={H2}>{d.whyChoose.title}</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 16 }}>
           {d.whyChoose.items.map((it) => (
-            <div key={it.h} className="glass-card" style={{ padding: '20px 22px 22px', borderRadius: 18 }}>
+            <div key={it.h} className="glass-card" style={{ padding: '20px 24px 24px', borderRadius: 20 }}>
               <h3 style={{ margin: '0 0 8px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 700, fontSize: 14.5, color: 'var(--ink-1)' }}>{it.h}</h3>
               {it.body && <p style={{ margin: '0 0 8px', fontSize: 13.5, color: 'var(--ink-5)' }}>{inText(it.body)}</p>}
               {it.items && <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 5 }}>{it.items.map((x, i) => bullet(x, i))}</ul>}
@@ -232,14 +233,14 @@ export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
 
       {/* Access & communication (Concierge) */}
       {d.access && (
-        <section style={{ maxWidth: 820, margin: '0 auto', padding: '66px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '66px 24px 0' }}>
           <h2 style={H2}>{d.access.title}</h2>
           <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>{d.access.channels.map((it, i) => bullet(it, i))}</ul>
         </section>
       )}
 
       {/* FAQ */}
-      <section style={{ maxWidth: 820, margin: '0 auto', padding: '66px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '66px 24px 0' }}>
         {/* Rendered since launch, never declared. */}
         <FaqSchema faqs={d.faqs.items.map((f) => ({ question: f.q, answer: f.a }))} />
         <h2 style={{ ...H2, textAlign: 'center' }}>{d.faqs.title}</h2>
@@ -249,7 +250,7 @@ export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
       </section>
 
       {/* Closing + bottom line */}
-      <section style={{ maxWidth: 1400, margin: '0 auto', padding: '66px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>
         <div style={{ padding: 'clamp(28px, 4vw, 44px)', borderRadius: 26, background: 'var(--navy-deepest)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center' }}>
           <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 3.6vw, 32px)', color: 'var(--ink-inverse)' }}>{d.closing.title}</h2>
           {d.closing.body && <p style={{ margin: 0, maxWidth: '34em', fontSize: 14.5, color: 'rgba(var(--ink-inverse-rgb), 0.68)' }}>{inText(d.closing.body)}</p>}
@@ -271,7 +272,7 @@ export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
       </section>
 
       {d.bottomLine && (
-        <section style={{ maxWidth: 820, margin: '0 auto', padding: '46px 24px 0', textAlign: 'center' }}>
+        <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '46px 24px 0', textAlign: 'center' }}>
           <h3 style={{ margin: '0 0 8px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 800, fontSize: 'clamp(20px, 2.8vw, 26px)', color: 'var(--ink-1)' }}>{d.bottomLine.title}</h3>
           {d.bottomLine.body.map((p) => <p key={p} style={{ margin: '0 0 6px', fontSize: 14.5, color: 'var(--ink-5)' }}>{p}</p>)}
         </section>

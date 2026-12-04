@@ -841,8 +841,9 @@ textarea.input {
 /* ── Site header (src/components/SiteHeader.tsx), every page ─────────
    Desktop pill vs phone menu is decided here in CSS, never by JS state:
    a JS-driven swap after hydration once caused a 0.78 mobile CLS. */
-.sh { position: sticky; top: 0; z-index: 40; font-family: var(--font-lato), Lato, system-ui, sans-serif; transition: background-color .4s; transform: translateZ(0); }
-.sh[data-scrolled] { background: linear-gradient(to bottom, var(--hv-page, var(--cream)) 35%, rgba(var(--cream-rgb), 0)); }
+.sh { position: sticky; top: 0; z-index: 40; font-family: var(--font-lato), Lato, system-ui, sans-serif; transform: translateZ(0); }
+.sh::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, var(--hv-page, var(--cream)) 35%, rgba(var(--cream-rgb), 0)); opacity: 0; transition: opacity .4s; }
+.sh[data-scrolled]::before { opacity: 1; }
 .sh-in { max-width: 1360px; height: 74px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; transition: height .45s cubic-bezier(.2, .8, .2, 1); }
 .sh[data-scrolled] .sh-in { height: 64px; }
 .sh-logo { flex: none; display: inline-flex; margin-left: -10px; padding: 8px 10px; border-radius: 16px; transition: background-color .4s, box-shadow .4s; }
@@ -916,6 +917,7 @@ textarea.input {
 .sh-wa { display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 999px; border: 2px solid #0b6b38; background: #fff; color: #0b6b38; font-size: 16px; font-weight: 700; text-decoration: none; }
 .sh-dlogin { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px; text-align: center; color: #b7c6d3; font-size: 15px; font-weight: 700; text-decoration: none; }
 .sh-dlogin:hover { color: #fff; }
+.sh-wa:focus-visible, .sh-dlogin:focus-visible { outline: 2px solid #f4f2ae; outline-offset: 3px; border-radius: 8px; }
 
 @media (max-width: 1099px) {
   .sh-pill, .sh-login { display: none; }
@@ -926,7 +928,7 @@ textarea.input {
   .sh-in { height: 66px; padding: 0 20px; }
   .sh[data-scrolled] .sh-in { height: 60px; }
   .sh-logo img { width: 110px; }
-  .sh-cta { height: 42px; padding: 0 16px; font-size: 14px; }
+  .sh-cta { height: 44px; padding: 0 16px; font-size: 14px; }
 }
 @media (max-width: 359px) { .sh-r .sh-cta { display: none; } }
 @media (prefers-reduced-motion: reduce) { .sh-panel, .sh-list > li, .sh-scrim, .sh-item, .sh-fold, .sh-menu { transition: none !important; } }

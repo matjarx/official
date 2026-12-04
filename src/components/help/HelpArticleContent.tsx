@@ -19,7 +19,7 @@ import { FaqList } from '@/components/FaqList'
 import FaqSchema, { fromPairs } from '@/components/FaqSchema'
 import { seoH1 } from '@/lib/seo-h1'
 import { isSafeHref } from '@/lib/rich-text'
-import { PAGE_ROOT } from '@/lib/page-styles'
+import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
 // Turns the source markdown's inline **bold** and [text](url) into real
 // <strong>/<a> nodes, so the generated data can stay plain strings.
@@ -122,7 +122,7 @@ export default function HelpArticleContent({ slug, content }: { slug: HelpSlug; 
 
           {/* Hero image */}
           {d.heroImage && (
-            <section style={{ maxWidth: 820, margin: '0 auto', padding: '36px 24px 0' }}>
+            <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '36px 24px 0' }}>
               <div style={{ position: 'relative', width: '100%', height: 260, borderRadius: 22, overflow: 'hidden', boxShadow: '0 20px 44px rgba(var(--scrim-rgb), 0.14)' }}>
                 <Image src={d.heroImage.src} alt={d.heroImage.alt} title={d.title} fill sizes="(max-width: 860px) 100vw, 820px" style={{ objectFit: 'cover' }} />
               </div>
@@ -130,7 +130,7 @@ export default function HelpArticleContent({ slug, content }: { slug: HelpSlug; 
           )}
 
           {/* Sections */}
-          <section style={{ maxWidth: 820, margin: '0 auto', padding: '44px 24px 0', display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '46px 24px 0', display: 'flex', flexDirection: 'column', gap: 18 }}>
             {d.sections.map((s, i) => (
               <div key={i} className="glass-card" style={{ padding: '26px 28px 28px', borderRadius: 22, display: 'flex', flexDirection: 'column', gap: 14 }}>
                 <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 21, letterSpacing: '-0.5px', color: 'var(--ink-1)' }}>{s.heading}</h2>
@@ -141,7 +141,7 @@ export default function HelpArticleContent({ slug, content }: { slug: HelpSlug; 
 
           {/* FAQ */}
           {d.faqs.length > 0 && (
-            <section style={{ maxWidth: 820, margin: '0 auto', padding: '46px 24px 0' }}>
+            <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '46px 24px 0' }}>
               <span style={{ display: 'block', marginBottom: 18, fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Frequently asked</span>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <FaqList items={d.faqs.map(([q, a]) => ({ q, a }))} openIdx={openFaq} onToggle={setOpenFaq} itemKey={(_, i) => i} />
@@ -151,7 +151,7 @@ export default function HelpArticleContent({ slug, content }: { slug: HelpSlug; 
 
           {/* Related guides */}
           {d.related.length > 0 && (
-            <section style={{ maxWidth: 820, margin: '0 auto', padding: '46px 24px 0' }}>
+            <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '46px 24px 0' }}>
               <span style={{ display: 'block', marginBottom: 16, fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Keep exploring</span>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                 {d.related.map(([label, href], i) => (
@@ -164,7 +164,7 @@ export default function HelpArticleContent({ slug, content }: { slug: HelpSlug; 
           )}
 
           {/* Talk to us */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '66px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: 18 }}>
               {HELP_CHANNELS.slice(0, 3).map((c) => (
                 <div key={c.title} style={{ display: 'flex', flexDirection: 'column', gap: 11, padding: '24px 24px 26px', borderRadius: 22, background: c.bg, border: `1.5px solid ${c.line}`, backdropFilter: 'blur(22px)', boxShadow: c.shadow }}>
@@ -179,7 +179,7 @@ export default function HelpArticleContent({ slug, content }: { slug: HelpSlug; 
             </div>
           </section>
 
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '38px 24px 0', textAlign: 'center' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '38px 24px 0', textAlign: 'center' }}>
             <Link href={routes.help} style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--olive)' }}>← Back to the Help centre</Link>
           </section>
 

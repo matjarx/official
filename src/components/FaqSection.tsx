@@ -25,6 +25,7 @@ import { useState } from 'react'
 import { FaqList } from '@/components/FaqList'
 import FaqSchema from '@/components/FaqSchema'
 import { BUSINESS_PHONE_DISPLAY, TEL_HREF } from '@/lib/contact-details'
+import { CONTAINER_MED } from '@/lib/page-styles'
 
 /** Shared with FaqSchema, which is where `fromPairs` lives. */
 export type Faq = { question: string; answer: string }
@@ -49,7 +50,7 @@ export default function FaqSection({
 
 
   return (
-    <section style={{ maxWidth: 1260, margin: '0 auto', padding: '66px 24px 0' }}>
+    <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
       <FaqSchema faqs={faqs} />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 40, alignItems: 'start' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, minWidth: 0 }}>

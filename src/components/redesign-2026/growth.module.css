@@ -13,7 +13,10 @@
 .growth h1, .growth h2, .growth h3 { font-family: var(--rdx-display); text-wrap: balance; margin: 0; }
 .growth p { margin: 0; line-height: 1.6; }
 .growth img { max-width: 100%; }
-.growth a { color: inherit; text-decoration: none; }
+/* :where() keeps this matching the same anchors but contributes zero
+   specificity, so a single-class button color (.btn-primary, .is-pale,
+   etc.) always wins over this reset instead of losing to it. */
+:where(.growth a) { color: inherit; text-decoration: none; }
 
 .growth section:not(.marq) { padding: 58px 0; }
 
@@ -49,7 +52,7 @@
 }
 
 .eyebrow { font: 800 12px var(--rdx-display); letter-spacing: 1.6px; text-transform: uppercase; color: var(--acc); margin-bottom: 8px; display: block; }
-.sec-head { max-width: 620px; margin-bottom: 30px; }
+.sec-head { max-width: 620px; margin-bottom: 32px; }
 .sec-head h2 { font-size: clamp(25px, 3.2vw, 34px); letter-spacing: -0.9px; color: var(--rdx-ink); }
 
 .agent-panel { display: grid; grid-template-columns: 220px 1fr; gap: 44px; align-items: center; background: var(--rdx-ink); border-radius: 22px; padding: clamp(28px, 4vw, 44px); color: #fff; }
@@ -94,7 +97,7 @@
 .steps .s p { font-size: 12.5px; color: var(--rdx-ink-soft); }
 @media (max-width: 760px) { .steps { flex-direction: column; } .steps .s { padding-top: 40px; } }
 .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-@media (max-width: 700px) { .vs { grid-template-columns: 1fr; } }
+@media (max-width: 699px) { .vs { grid-template-columns: 1fr; } }
 
 .channel-list { display: flex; flex-direction: column; border: 1px solid var(--rdx-line); border-radius: 16px; overflow: hidden; background: #fff; }
 .channel-row { display: grid; grid-template-columns: 40px 160px 1fr; gap: 16px; padding: 16px 18px; border-top: 1px solid var(--rdx-line); align-items: center; }

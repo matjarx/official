@@ -35,10 +35,10 @@ const FAQS = [
 
 export default function SeoRedesign() {
   return (
-    <div className={s.seo} id={ROOT_ID}>
+    <SiteChrome active="services">
+      <div className={s.seo} id={ROOT_ID}>
       <RedesignMotion rootId={ROOT_ID} />
       <FaqSchema faqs={FAQS} />
-      <SiteChrome active="services">
 
         <section className={`${s.hero} ${shared.heroMotion}`} data-hero data-tone="#FCFAF3">
           <div className={s.in}>
@@ -272,7 +272,7 @@ export default function SeoRedesign() {
           </div>
         </section>
 
-      </SiteChrome>
-    </div>
+      </div>
+    </SiteChrome>
   )
 }

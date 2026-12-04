@@ -9,6 +9,11 @@
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left, 0px)) 0 max(20px, env(safe-area-inset-right, 0px)); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; font-weight: 700; font-size: 14px; padding: 13px 24px; cursor: pointer; border: none; text-decoration: none; white-space: nowrap; color: inherit; }
+/* currentColor alone isn't enough here: .btn is used with both light (navy
+   text on cream) and dark (white text on navy) variants, and a same-colour
+   ring disappears against a same-toned surrounding background. A white inner
+   ring + a dark outer glow stays visible either way. */
+.btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 4px rgba(0, 51, 102, .55); }
 .btn-primary { background: linear-gradient(160deg, #FBF9CF, var(--butter)); color: #16210B; box-shadow: 0 12px 24px -12px rgba(244, 242, 174, .55); }
 .btn-navy { background: var(--navy); color: #fff; }
 

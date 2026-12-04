@@ -15,9 +15,12 @@
 .seo h1, .seo h2, .seo h3 { font-family: var(--rdx-display); text-wrap: balance; margin: 0; }
 .seo p { margin: 0; line-height: 1.6; }
 .seo img { max-width: 100%; }
-.seo a { color: inherit; text-decoration: none; }
+/* :where() keeps this matching the same anchors but contributes zero
+   specificity, so a single-class button color (.btn-navy, .is-navy, etc.)
+   always wins over this reset instead of losing to it. */
+:where(.seo a) { color: inherit; text-decoration: none; }
 
-.seo section:not(.marq) { padding: 56px 0; }
+.seo section:not(.marq) { padding: 58px 0; }
 
 .hero { background: var(--rdx-bg); padding: 50px 0 0; border-bottom: 1px solid var(--rdx-line); }
 .hero .in { max-width: 1180px; margin: 0 auto; padding: 0 20px 46px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 44px; align-items: center; }
@@ -48,7 +51,7 @@
 .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #E8F2E9; color: #1B7A3D; }
 
 .eyebrow { font: 700 12px var(--rdx-display); letter-spacing: 1.6px; text-transform: uppercase; color: var(--acc); margin-bottom: 8px; display: block; }
-.sec-head { max-width: 620px; margin-bottom: 34px; }
+.sec-head { max-width: 620px; margin-bottom: 32px; }
 .sec-head h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.8px; }
 
 .audit-table { border: 1px solid var(--rdx-line); border-radius: 14px; overflow: hidden; background: #fff; }
@@ -57,7 +60,7 @@
 .audit-row .ix { width: 34px; height: 34px; border-radius: 10px; background: var(--acc); color: #fff; display: flex; align-items: center; justify-content: center; }
 .audit-row h3 { font-size: 16px; margin-bottom: 4px; }
 .audit-row p { font-size: 14px; color: var(--rdx-ink-soft); }
-@media (max-width: 700px) { .audit-row { grid-template-columns: 34px 1fr; grid-template-areas: "ix h" "p p"; } .audit-row .ix { grid-area: ix; } .audit-row h3 { grid-area: h; align-self: center; margin: 0; } .audit-row p { grid-area: p; } }
+@media (max-width: 699px) { .audit-row { grid-template-columns: 34px 1fr; grid-template-areas: "ix h" "p p"; } .audit-row .ix { grid-area: ix; } .audit-row h3 { grid-area: h; align-self: center; margin: 0; } .audit-row p { grid-area: p; } }
 
 .pricing-strip { display: flex; border: 1px solid var(--rdx-line); border-radius: 16px; overflow: hidden; background: #fff; }
 .plan { flex: 1; padding: 24px 20px; border-right: 1px solid var(--rdx-line); display: flex; flex-direction: column; gap: 10px; }
@@ -76,7 +79,7 @@
 .rate-row .rp { font: 700 15px var(--rdx-display); color: var(--rdx-ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rate-row .rp small { font: 400 11px var(--font-open-sans), sans-serif; margin-left: 3px; }
 .rate-row .rd { font-size: 13px; color: var(--rdx-ink-soft); opacity: .85; }
-@media (max-width: 700px) { .rate-row { grid-template-columns: 1fr; gap: 4px; } }
+@media (max-width: 699px) { .rate-row { grid-template-columns: 1fr; gap: 4px; } }
 
 .steps { display: flex; gap: 0; counter-reset: s; border-top: 2px solid var(--acc); margin-top: 36px; }
 .steps .s { flex: 1; padding: 18px 16px 0; position: relative; }

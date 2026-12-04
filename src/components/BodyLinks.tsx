@@ -5,13 +5,14 @@
 
 import Link from 'next/link'
 import { bodyLinksFor } from '@/lib/body-links'
+import { CONTAINER_WIDE, CONTAINER_PROSE } from '@/lib/page-styles'
 
 export default function BodyLinks({ path, style }: { path: string; style?: React.CSSProperties }) {
   const sentences = bodyLinksFor(path)
   if (sentences.length === 0) return null
   return (
-    <section style={{ maxWidth: 1400, margin: '0 auto', padding: '56px 24px 0', ...style }}>
-      <p style={{ margin: 0, maxWidth: 820, fontSize: 16, lineHeight: 1.75, color: 'var(--ink-4)' }}>
+    <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '56px 24px 0', ...style }}>
+      <p style={{ margin: 0, maxWidth: CONTAINER_PROSE, fontSize: 16, lineHeight: 1.75, color: 'var(--ink-4)' }}>
         {sentences.map((s, i) => (
           <span key={i}>
             {i > 0 && ' '}

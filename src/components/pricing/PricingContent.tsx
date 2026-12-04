@@ -23,7 +23,7 @@ import { FaqList } from '@/components/FaqList'
 import { BUSINESS_PHONE_DISPLAY, TEL_HREF } from '@/lib/contact-details'
 import { seoH1 } from '@/lib/seo-h1'
 import BodyLinks from '@/components/BodyLinks'
-import { PAGE_ROOT } from '@/lib/page-styles'
+import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
 export const DEFAULT_HERO_TICKS = ['Done-for-you service', '5-star support', 'No hidden costs']
 
@@ -192,7 +192,7 @@ export default function PricingContent({ content }: { content: PricingContentSha
 
       {/* Hero */}
       <section style={{ background: 'var(--navy)', padding: '66px 24px 58px' }}>
-        <div style={{ maxWidth: 900, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, textAlign: 'center' }}>
+        <div style={{ maxWidth: CONTAINER_NARROW, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, textAlign: 'center' }}>
           <span style={{ fontSize: 12, letterSpacing: '2.4px', textTransform: 'uppercase', color: 'var(--moss-light)', fontWeight: 600 }}>MatjarX website pricing</span>
           <h1 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(32px, 6vw, 54px)', lineHeight: 1.07, letterSpacing: '-1.9px', color: 'var(--ink-inverse)' }}>
             {seoH1(content) ?? (
@@ -211,7 +211,7 @@ export default function PricingContent({ content }: { content: PricingContentSha
       </section>
 
       {/* Plans */}
-      <section id="plans" aria-labelledby="plans-heading" style={{ maxWidth: 1400, margin: '0 auto', padding: '46px 24px 20px' }}>
+      <section id="plans" aria-labelledby="plans-heading" style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '46px 24px 20px' }}>
         {/* The four plan names are h3s and this section had nothing above
             them, so the page went h1 -> h3 and the outline claimed the
             plans were subsections of nothing. The heading is visually
@@ -323,7 +323,7 @@ export default function PricingContent({ content }: { content: PricingContentSha
       </section>
 
       {/* How to choose your plan */}
-      <section style={{ maxWidth: 1260, margin: '0 auto', padding: '66px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
         <h2 style={{ margin: '0 0 30px', textAlign: 'center', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(25px, 4vw, 36px)', lineHeight: 1.14, letterSpacing: '-1.1px', color: 'var(--ink-1)' }}>How to choose your plan</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: 16 }}>
           {HOW_TO_CHOOSE.map((h) => (
@@ -336,12 +336,12 @@ export default function PricingContent({ content }: { content: PricingContentSha
       </section>
 
       {/* Savings calculator */}
-      <section id="calculator" style={{ maxWidth: 1400, margin: '0 auto', padding: '66px 24px 0' }}>
+      <section id="calculator" style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>
         <SavingsCalculator />
       </section>
 
       {/* Special savings — the worked example */}
-      <section style={{ maxWidth: 820, margin: '0 auto', padding: '46px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '46px 24px 0' }}>
         <div className="glass-card" style={{ padding: 'clamp(24px, 3.4vw, 34px)', borderRadius: 22 }}>
           <span style={{ display: 'block', marginBottom: 6, fontSize: 12, letterSpacing: '1.6px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Special savings</span>
           <h3 style={{ margin: '0 0 16px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '-0.4px', color: 'var(--ink-1)' }}>Save more with longer commitments</h3>
@@ -363,7 +363,7 @@ export default function PricingContent({ content }: { content: PricingContentSha
       </section>
 
       {/* Compare plans */}
-      <section style={{ maxWidth: 900, margin: '0 auto', padding: '76px 24px' }}>
+      <section style={{ maxWidth: CONTAINER_NARROW, margin: '0 auto', padding: '76px 24px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, textAlign: 'center', marginBottom: 34 }}>
           <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(26px, 4.4vw, 38px)', lineHeight: 1.12, letterSpacing: '-1.2px', color: 'var(--ink-1)' }}>Compare our <span style={{ background: 'var(--butter)', padding: '0 9px', borderRadius: 3, color: 'var(--ink-on-butter)' }}>plans</span></h2>
           <p style={{ margin: 0, fontSize: 15.5, color: 'var(--ink-4)' }}>The best investment you&apos;ll make all year.</p>
@@ -407,8 +407,8 @@ export default function PricingContent({ content }: { content: PricingContentSha
       </section>
 
       {/* Testimonials */}
-      <section style={{ background: 'var(--cream-deep)', padding: '78px 24px' }}>
-        <div style={{ maxWidth: 1260, margin: '0 auto' }}>
+      <section style={{ background: 'var(--cream-deep)', padding: '76px 24px' }}>
+        <div style={{ maxWidth: CONTAINER_MED, margin: '0 auto' }}>
           <h2 style={{ margin: '0 0 40px', textAlign: 'center', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(26px, 4.4vw, 38px)', lineHeight: 1.14, letterSpacing: '-1.2px', color: 'var(--ink-1)' }}>
             Our team has 7+ years of experience and has built 70,000+ websites, first under our US brand and now in Pakistan.
           </h2>
@@ -447,7 +447,7 @@ export default function PricingContent({ content }: { content: PricingContentSha
       <BodyLinks path="/pricing" />
 
       {/* FAQs */}
-      <section style={{ maxWidth: 1160, margin: '0 auto', padding: '78px 24px' }}>
+      <section style={{ maxWidth: 1160, margin: '0 auto', padding: '76px 24px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 40, alignItems: 'start' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 }}>
             <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 4vw, 34px)', lineHeight: 1.14, letterSpacing: '-1.1px', color: 'var(--ink-1)' }}>Frequently asked <span style={{ background: 'var(--butter)', padding: '0 8px', borderRadius: 3, color: 'var(--ink-on-butter)' }}>questions</span></h2>

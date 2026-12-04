@@ -13,6 +13,7 @@ import type { IndustryKey } from '@/lib/industry-data'
 import { FaqList, bullet } from '@/components/FaqList'
 import { H2, BlockList, TestimonialGrid } from '@/components/DetailPrimitives'
 import { useCurrency } from '@/components/CurrencyProvider'
+import { CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
 export default function IndustryDetailSections({ industryKey, detail }: { industryKey: IndustryKey; detail?: IndustryDetail | null }) {
   const { inText } = useCurrency()
@@ -23,21 +24,21 @@ export default function IndustryDetailSections({ industryKey, detail }: { indust
   return (
     <>
       {/* Reality / problem */}
-      <section style={{ maxWidth: 900, margin: '0 auto', padding: '76px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_NARROW, margin: '0 auto', padding: '76px 24px 0' }}>
         <h2 style={H2}>{d.reality.title}</h2>
         {d.reality.intro && <p style={{ margin: '-10px 0 16px', fontSize: 15, lineHeight: 1.62, color: 'var(--ink-4)' }}>{d.reality.intro}</p>}
         <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>{d.reality.points.map((it, i) => bullet(it, i))}</ul>
       </section>
 
       {/* Solution */}
-      <section style={{ maxWidth: 900, margin: '0 auto', padding: '66px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_NARROW, margin: '0 auto', padding: '66px 24px 0' }}>
         <h2 style={H2}>{d.solution.title}</h2>
         {d.solution.intro && <p style={{ margin: '-10px 0 16px', fontSize: 15, lineHeight: 1.62, color: 'var(--ink-4)' }}>{d.solution.intro}</p>}
         <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>{d.solution.points.map((it, i) => bullet(it, i))}</ul>
       </section>
 
       {/* What's included */}
-      <section style={{ maxWidth: 1260, margin: '0 auto', padding: '66px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
         <h2 style={H2}>{d.included.title}</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 18 }}>
           {d.included.sections.map((s) => (
@@ -51,11 +52,11 @@ export default function IndustryDetailSections({ industryKey, detail }: { indust
 
       {/* Success stories */}
       {d.successStories && d.successStories.items.length > 0 && (
-      <section style={{ maxWidth: 1260, margin: '0 auto', padding: '66px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
         <h2 style={H2}>{d.successStories.title}</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 18 }}>
           {d.successStories.items.map((c) => (
-            <div key={c.title} className="glass-card" style={{ padding: '20px 22px 22px', borderRadius: 18 }}>
+            <div key={c.title} className="glass-card" style={{ padding: '20px 24px 24px', borderRadius: 20 }}>
               <h3 style={{ margin: '0 0 10px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 700, fontSize: 15, color: 'var(--ink-1)' }}>{c.title}</h3>
               <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 6 }}>{c.lines.map((it, i) => bullet(it, i))}</ul>
             </div>
@@ -65,11 +66,11 @@ export default function IndustryDetailSections({ industryKey, detail }: { indust
       )}
 
       {/* Features specific */}
-      <section style={{ maxWidth: 1260, margin: '0 auto', padding: '66px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
         <h2 style={H2}>{d.featuresSpecific.title}</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16 }}>
           {d.featuresSpecific.sections.map((s) => (
-            <div key={s.title} className="glass-card" style={{ padding: '20px 22px 22px', borderRadius: 18 }}>
+            <div key={s.title} className="glass-card" style={{ padding: '20px 24px 24px', borderRadius: 20 }}>
               <h3 style={{ margin: '0 0 10px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 700, fontSize: 14.5, color: 'var(--ink-1)' }}>{s.title}</h3>
               <BlockList blocks={s.blocks} />
             </div>
@@ -78,11 +79,11 @@ export default function IndustryDetailSections({ industryKey, detail }: { indust
       </section>
 
       {/* Marketing */}
-      <section style={{ maxWidth: 1260, margin: '0 auto', padding: '66px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
         <h2 style={H2}>{d.marketing.title}</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16 }}>
           {d.marketing.sections.map((s) => (
-            <div key={s.title} className="glass-card" style={{ padding: '20px 22px 22px', borderRadius: 18 }}>
+            <div key={s.title} className="glass-card" style={{ padding: '20px 24px 24px', borderRadius: 20 }}>
               <h3 style={{ margin: '0 0 10px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 700, fontSize: 14.5, color: 'var(--ink-1)' }}>{s.title}</h3>
               <BlockList blocks={s.blocks} />
             </div>
@@ -92,14 +93,14 @@ export default function IndustryDetailSections({ industryKey, detail }: { indust
 
       {/* Testimonials from confirmed clients, without result figures */}
       {d.testimonials && (
-        <section style={{ maxWidth: 1260, margin: '0 auto', padding: '66px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
           <h2 style={H2}>{d.testimonials.title}</h2>
           <TestimonialGrid items={d.testimonials.items} />
         </section>
       )}
 
       {/* Plans for this industry */}
-      <section style={{ maxWidth: 1260, margin: '0 auto', padding: '66px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
         <h2 style={H2}>{d.plans.title}</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16 }}>
           {d.plans.tiers.map((t) => (
@@ -114,7 +115,7 @@ export default function IndustryDetailSections({ industryKey, detail }: { indust
       </section>
 
       {/* Getting started */}
-      <section style={{ maxWidth: 820, margin: '0 auto', padding: '66px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '66px 24px 0' }}>
         <h2 style={H2}>{d.gettingStarted.title}</h2>
         <ol style={{ margin: 0, padding: '0 0 0 22px', display: 'flex', flexDirection: 'column', gap: 8 }}>
           {d.gettingStarted.steps.map((s) => <li key={s} style={{ fontSize: 14.5, color: 'var(--ink-5)' }}>{s}</li>)}
@@ -123,14 +124,14 @@ export default function IndustryDetailSections({ industryKey, detail }: { indust
 
       {/* Extra sections (compliance, member benefits, social integration, etc.) */}
       {d.extras?.map((ex) => (
-        <section key={ex.title} style={{ maxWidth: 820, margin: '0 auto', padding: '66px 24px 0' }}>
+        <section key={ex.title} style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '66px 24px 0' }}>
           <h2 style={H2}>{ex.title}</h2>
           <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>{ex.body.map((it, i) => bullet(it, i))}</ul>
         </section>
       ))}
 
       {/* Full FAQ */}
-      <section style={{ maxWidth: 820, margin: '0 auto', padding: '66px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '66px 24px 0' }}>
         <h2 style={{ ...H2, textAlign: 'center' }}>Frequently Asked Questions</h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <FaqList items={d.faqs} openIdx={openFaq} onToggle={setOpenFaq} bullets />
@@ -138,7 +139,7 @@ export default function IndustryDetailSections({ industryKey, detail }: { indust
       </section>
 
       {/* Closing */}
-      <section style={{ maxWidth: 1400, margin: '0 auto', padding: '66px 24px 0' }}>
+      <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>
         <div style={{ padding: 'clamp(28px, 4vw, 44px)', borderRadius: 26, background: 'var(--navy-deepest)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center' }}>
           <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 3.6vw, 32px)', color: 'var(--ink-inverse)' }}>{d.closing.title}</h2>
           <p style={{ margin: 0, maxWidth: '30em', fontSize: 14.5, color: 'rgba(var(--ink-inverse-rgb), 0.68)' }}>{d.closing.body}</p>

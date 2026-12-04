@@ -62,7 +62,7 @@ export function TestimonialGrid({ items }: { items: { quote: string; name: strin
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 16 }}>
       {items.map((t) => (
-        <div key={t.name} className="glass-card" style={{ padding: '20px 22px 22px', borderRadius: 18 }}>
+        <div key={t.name} className="glass-card" style={{ padding: '20px 24px 24px', borderRadius: 20 }}>
           <span style={{ display: 'block', marginBottom: 8, fontSize: 13, letterSpacing: 2, color: 'var(--butter-deep)' }}>★★★★★</span>
           <p style={{ margin: '0 0 10px', fontSize: 13.5, lineHeight: 1.6, color: 'var(--ink-4-alt)' }}>&ldquo;{inText(t.quote)}&rdquo;</p>
           <span style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--ink-5)' }}>{t.name}</span>
@@ -76,7 +76,7 @@ export function TestimonialGrid({ items }: { items: { quote: string; name: strin
 export function CompareTable({ headers, rows }: { headers: string[]; rows: string[][] }) {
   const { inText } = useCurrency()
   return (
-    <div className="glass-card table-scroll" style={{ borderRadius: 18, overflowY: 'hidden' }}>
+    <div className="glass-card table-scroll" style={{ borderRadius: 20, overflowY: 'hidden' }}>
       <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 480 }}>
         <thead><tr>{headers.map((h) => <th key={h} style={{ textAlign: 'left', padding: '12px 16px', fontSize: 12, letterSpacing: 0.6, textTransform: 'uppercase', color: 'var(--ink-muted)', borderBottom: '1px solid rgba(var(--ink-1-rgb), 0.08)' }}>{inText(h)}</th>)}</tr></thead>
         <tbody>

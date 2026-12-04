@@ -23,7 +23,7 @@ import {
 } from '@/lib/website-audit-data'
 import { FaqList } from '@/components/FaqList'
 import { seoH1 } from '@/lib/seo-h1'
-import { PAGE_ROOT } from '@/lib/page-styles'
+import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 import BodyLinks from '@/components/BodyLinks'
 
 function IntakeForm() {
@@ -107,7 +107,7 @@ export default function WebsiteAuditContent({ content = DEFAULT_CONTENT }: { con
 
       {/* Hero + form */}
       <section style={{ background: 'var(--navy)', padding: '58px 24px 60px' }}>
-        <div style={{ maxWidth: 1260, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: 40, alignItems: 'center' }}>
+        <div style={{ maxWidth: CONTAINER_MED, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: 40, alignItems: 'center' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
             <span style={{ fontSize: 12, letterSpacing: '2.4px', textTransform: 'uppercase', color: 'var(--moss-light)', fontWeight: 600 }}>{HERO_ACTIVE.eyebrow}</span>
             <h1 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(28px, 4.8vw, 46px)', lineHeight: 1.1, letterSpacing: '-1.6px', color: 'var(--ink-inverse)' }}>{seoH1(content) ?? <>{HERO_ACTIVE.headline}</>}</h1>
@@ -131,7 +131,7 @@ export default function WebsiteAuditContent({ content = DEFAULT_CONTENT }: { con
         <div className="page-content">
 
           {/* What is a website audit */}
-          <section style={{ maxWidth: 820, margin: '0 auto', padding: '66px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '66px 24px 0' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14, textAlign: 'center', alignItems: 'center', marginBottom: 28 }}>
               <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>What is a website audit?</span>
               <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 3.6vw, 32px)', lineHeight: 1.16, letterSpacing: '-1px', color: 'var(--ink-1)' }}>A complete analysis of your online presence</h2>
@@ -153,7 +153,7 @@ export default function WebsiteAuditContent({ content = DEFAULT_CONTENT }: { con
           </section>
 
           {/* Why your website needs an audit */}
-          <section style={{ maxWidth: 900, margin: '0 auto', padding: '66px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_NARROW, margin: '0 auto', padding: '66px 24px 0' }}>
             <div className="glass-dark-panel" style={{ padding: 'clamp(26px, 3.6vw, 40px)', borderRadius: 26, display: 'flex', flexDirection: 'column', gap: 18 }}>
               <span style={{ fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(22px, 3.2vw, 28px)', lineHeight: 1.2, color: 'var(--ink-inverse)' }}>{WHY_NEEDED.stat}</span>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 10 }}>
@@ -168,7 +168,7 @@ export default function WebsiteAuditContent({ content = DEFAULT_CONTENT }: { con
           </section>
 
           {/* 10 audit areas */}
-          <section style={{ maxWidth: 900, margin: '0 auto', padding: '66px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_NARROW, margin: '0 auto', padding: '66px 24px 0' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14, textAlign: 'center', alignItems: 'center', marginBottom: 30 }}>
               <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>A thorough analysis across 10 key areas</span>
               <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(25px, 4vw, 36px)', lineHeight: 1.16, letterSpacing: '-1.1px', color: 'var(--ink-1)' }}>What&apos;s included in the audit</h2>
@@ -219,14 +219,14 @@ export default function WebsiteAuditContent({ content = DEFAULT_CONTENT }: { con
           </section>
 
           {/* Process */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '66px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14, textAlign: 'center', alignItems: 'center', marginBottom: 30 }}>
               <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>How to get your website audit</span>
               <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(25px, 4vw, 36px)', lineHeight: 1.16, letterSpacing: '-1.1px', color: 'var(--ink-1)' }}>The audit process</h2>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: 18 }}>
               {PROCESS_STEPS_ACTIVE.map((s) => (
-                <div key={s.step} className="glass-card" style={{ padding: '24px 24px 26px', borderRadius: 22, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div key={s.step} className="glass-card" style={{ padding: '20px 24px 24px', borderRadius: 20, display: 'flex', flexDirection: 'column', gap: 10 }}>
                   <span style={{ width: 34, height: 34, borderRadius: '50%', background: 'var(--navy)', color: 'var(--butter)', display: 'grid', placeItems: 'center', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 800, fontSize: 14 }}>{s.step}</span>
                   <span style={{ fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 800, fontSize: 17, color: 'var(--ink-1)' }}>{s.title}</span>
                   <span style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--olive)' }}>{s.time}</span>
@@ -245,7 +245,7 @@ export default function WebsiteAuditContent({ content = DEFAULT_CONTENT }: { con
           </section>
 
           {/* Timeline */}
-          <section style={{ maxWidth: 820, margin: '0 auto', padding: '66px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '66px 24px 0' }}>
             <span style={{ display: 'block', textAlign: 'center', marginBottom: 20, fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Complete website audit timeline</span>
             <div className="glass-card table-scroll" style={{ borderRadius: 20, overflowY: 'hidden' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 520 }}>
@@ -270,7 +270,7 @@ export default function WebsiteAuditContent({ content = DEFAULT_CONTENT }: { con
           </section>
 
           {/* Outcomes */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '66px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14, textAlign: 'center', alignItems: 'center', marginBottom: 30 }}>
               <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>What you&apos;ll know after your audit</span>
               <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(25px, 4vw, 36px)', lineHeight: 1.16, letterSpacing: '-1.1px', color: 'var(--ink-1)' }}>The report includes</h2>
@@ -291,14 +291,14 @@ export default function WebsiteAuditContent({ content = DEFAULT_CONTENT }: { con
           </section>
 
           {/* Benefits */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '66px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14, textAlign: 'center', alignItems: 'center', marginBottom: 30 }}>
               <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Why small business owners love website audits</span>
               <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(25px, 4vw, 36px)', lineHeight: 1.16, letterSpacing: '-1.1px', color: 'var(--ink-1)' }}>Benefits for small businesses</h2>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 18 }}>
               {BENEFITS.map((b) => (
-                <div key={b.title} className="glass-card" style={{ padding: '24px 26px 26px', borderRadius: 22, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div key={b.title} className="glass-card" style={{ padding: '20px 24px 24px', borderRadius: 20, display: 'flex', flexDirection: 'column', gap: 10 }}>
                   <h3 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 800, fontSize: 17, color: 'var(--ink-1)' }}>{b.title}</h3>
                   <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: 'var(--ink-5)' }}>{b.body}</p>
                 </div>
@@ -339,7 +339,7 @@ export default function WebsiteAuditContent({ content = DEFAULT_CONTENT }: { con
           </section>
 
           {/* Closing CTA */}
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '66px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>
             <div style={{ padding: 'clamp(28px, 4vw, 44px)', borderRadius: 26, background: 'var(--navy-deepest)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, textAlign: 'center' }}>
               <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 3.8vw, 32px)', lineHeight: 1.18, letterSpacing: '-1px', color: 'var(--ink-inverse)' }}>Your website could be perfectly optimized. Or severely underperforming. You won&apos;t know until you look.</h2>
               <p style={{ margin: 0, maxWidth: '38em', fontSize: 15, lineHeight: 1.6, color: 'rgba(var(--ink-inverse-rgb), 0.65)' }}>Our team has 7+ years of experience and has built 70,000+ websites, first under our US brand and now in Pakistan. Your website could be next.</p>

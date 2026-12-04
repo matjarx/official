@@ -26,7 +26,7 @@ import { BUSINESS_PHONE_DISPLAY, TEL_HREF } from '@/lib/contact-details'
 import { seoH1 } from '@/lib/seo-h1'
 import { ORGANIZATION_ID } from '@/lib/schema'
 import BodyLinks from '@/components/BodyLinks'
-import { PAGE_ROOT } from '@/lib/page-styles'
+import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
 export type LocationContentShape = (typeof CITY_DATA)[CityKey] & {
   detail: { process: CityProcessStep[]; plans: CityPlanTier[]; whyOver: CityCompareGroup[] }
@@ -91,7 +91,7 @@ export default function LocationContent({ locationKey, content, related = [] }: 
         <SiteChrome active="services">
 
         {/* Breadcrumb */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '44px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '44px 24px 0' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 9, flexWrap: 'wrap', fontSize: 12.5, color: 'var(--ink-muted)' }}>
             <Link href={routes.home}>Home</Link>
             <span>/</span>
@@ -102,7 +102,7 @@ export default function LocationContent({ locationKey, content, related = [] }: 
         </section>
 
         {/* Hero */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '28px 24px 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: 'clamp(30px, 4vw, 52px)', alignItems: 'center' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '28px 24px 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: 'clamp(30px, 4vw, 52px)', alignItems: 'center' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20, minWidth: 0 }}>
             {d.built && (
               <span className="glass-chip" style={{ alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: 9, padding: '8px 16px 8px 12px', borderRadius: 999, fontSize: 12.5, fontWeight: 600, color: 'var(--ink-4-alt)' }}>
@@ -149,7 +149,7 @@ export default function LocationContent({ locationKey, content, related = [] }: 
         </section>
 
         {/* Why this city chooses us */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '76px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center', marginBottom: 38 }}>
             <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Local, not generic</span>
             <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(25px, 4vw, 38px)', lineHeight: 1.14, letterSpacing: '-1.2px', color: 'var(--ink-1)' }}>Why {d.name} businesses choose MatjarX</h2>
@@ -168,7 +168,7 @@ export default function LocationContent({ locationKey, content, related = [] }: 
         </section>
 
         {/* Industries served */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '70px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <div className="glass-cream" style={{ padding: 'clamp(26px, 3.4vw, 40px)', borderRadius: 26, display: 'flex', flexDirection: 'column', gap: 20 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>What we build</span>
@@ -194,7 +194,7 @@ export default function LocationContent({ locationKey, content, related = [] }: 
         </section>
 
         {/* How it works — 3-step process for this city */}
-        <section style={{ maxWidth: 1260, margin: '0 auto', padding: '70px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '76px 24px 0' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center', marginBottom: 38 }}>
             <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>How it works</span>
             <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(25px, 4vw, 38px)', lineHeight: 1.14, letterSpacing: '-1.2px', color: 'var(--ink-1)' }}>Our 3-step process for {d.name} businesses</h2>
@@ -211,7 +211,7 @@ export default function LocationContent({ locationKey, content, related = [] }: 
         </section>
 
         {/* Plans for this city's businesses */}
-        <section style={{ maxWidth: 1260, margin: '0 auto', padding: '70px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '76px 24px 0' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center', marginBottom: 38 }}>
             <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Pricing</span>
             <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(25px, 4vw, 38px)', lineHeight: 1.14, letterSpacing: '-1.2px', color: 'var(--ink-1)' }}>Plans for {d.name} businesses</h2>
@@ -230,14 +230,14 @@ export default function LocationContent({ locationKey, content, related = [] }: 
         </section>
 
         {/* Why MatjarX over other options, for this city */}
-        <section style={{ maxWidth: 1260, margin: '0 auto', padding: '70px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '76px 24px 0' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center', marginBottom: 38 }}>
             <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>The comparison</span>
             <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(25px, 4vw, 38px)', lineHeight: 1.14, letterSpacing: '-1.2px', color: 'var(--ink-1)' }}>Why MatjarX over other options</h2>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16 }}>
             {detail.whyOver.map((g) => (
-              <div key={g.label} className="glass-card" style={{ padding: '20px 22px 22px', borderRadius: 18 }}>
+              <div key={g.label} className="glass-card" style={{ padding: '20px 24px 24px', borderRadius: 20 }}>
                 <h3 style={{ margin: '0 0 10px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 700, fontSize: 15, color: 'var(--ink-1)' }}>{g.label}</h3>
                 <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 6 }}>{g.items.map((it, i) => bullet(it, i))}</ul>
               </div>
@@ -247,7 +247,7 @@ export default function LocationContent({ locationKey, content, related = [] }: 
 
         {/* Areas we serve — only for cities with real area data */}
         {d.areas && (
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '70px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
             <div className="glass-cream" style={{ padding: 'clamp(26px, 3.4vw, 40px)', borderRadius: 26, display: 'flex', flexDirection: 'column', gap: 20 }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>Areas we serve</span>
@@ -265,7 +265,7 @@ export default function LocationContent({ locationKey, content, related = [] }: 
 
         {/* Quote panel — only for cities with a real testimonial */}
         {d.quote && (
-          <section style={{ maxWidth: 1400, margin: '0 auto', padding: '70px 24px 0' }}>
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
             <div style={{ padding: 'clamp(26px, 3.6vw, 42px)', borderRadius: 26, background: 'linear-gradient(160deg, rgba(var(--scrim-rgb), 0.97), rgba(0,28,51,0.97))', border: '1px solid rgba(var(--ink-inverse-rgb), 0.14)', backdropFilter: 'blur(24px)', boxShadow: '0 30px 66px rgba(var(--scrim-rgb), 0.32), inset 0 1px 0 rgba(var(--ink-inverse-rgb), 0.18)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 'clamp(26px, 4vw, 40px)', alignItems: 'center' }}>
               <TestimonialColumn quote={d.quote} name={d.quoteName} company={d.quoteCompany} />
               {d.wins && (
@@ -285,7 +285,7 @@ export default function LocationContent({ locationKey, content, related = [] }: 
         <BodyLinks path={routes.location(locationKey)} />
 
         {/* FAQs */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '76px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 34, alignItems: 'start' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 }}>
               <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 3.6vw, 34px)', lineHeight: 1.14, letterSpacing: '-1.1px', color: 'var(--ink-1)' }}>{d.name} <span style={{ background: 'var(--butter)', padding: '0 8px', borderRadius: 3, color: 'var(--ink-on-butter)' }}>questions</span></h2>
@@ -300,7 +300,7 @@ export default function LocationContent({ locationKey, content, related = [] }: 
         {/* Other cities: the nearest indexed cities in the same province,
             then the full list. Skipped where there are none (Quetta: the
             other Balochistan pages are noindexed). */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '76px 24px 0' }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <span style={{ display: 'block', marginBottom: 20, fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>{others.length > 0 ? 'Other cities we work in' : 'Website design across Pakistan'}</span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             {others.map((c) => (
@@ -317,7 +317,7 @@ export default function LocationContent({ locationKey, content, related = [] }: 
         {/* Three website-development guides and that pillar's CTA (spec
             group 5). This replaced a rail of industries and posts picked by
             rotating through alphabetical lists, unrelated to the city. */}
-        <section style={{ maxWidth: 1400, margin: '0 auto', padding: '76px 24px 0', display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0', display: 'flex', flexDirection: 'column', gap: 20 }}>
           {related.length > 0 && (
             <>
               <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(19px, 2.4vw, 23px)', color: 'var(--ink-1)' }}>Guides worth reading first</h2>
