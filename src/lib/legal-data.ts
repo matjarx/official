@@ -99,8 +99,9 @@ export const LEGAL_DATA: Record<LegalDoc, LegalDocData> = {
       ] },
       { heading: "11. Support Policy", blocks: [
         { type: "h3", text: "Support Hours" },
-        { type: 'p', text: "**Monday to Saturday** **11:00 AM – 8:00 PM Pakistan Standard Time (PKT)**" },
-        { type: 'p', text: "Closed: Sunday and public holidays" },
+        { type: 'p', text: "**WhatsApp and phone support are available 24/7.**" },
+        { type: 'p', text: "**Karachi office hours: Monday to Saturday, 10:00 AM – 8:00 PM Pakistan Standard Time (PKT).**" },
+        { type: 'p', text: "Office closed: Sunday and public holidays. WhatsApp and phone support continue on these days." },
         { type: "h3", text: "Support Channels" },
         { type: 'ul', items: ["**WhatsApp:** Sales and general support", "**Email:** Billing, refunds, contracts, and documentation", "**Phone Support:** VIP and Platinum clients (priority)", "**Live Chat:** Website support"] },
         { type: "h3", text: "Response Time" },
@@ -312,7 +313,7 @@ export const LEGAL_DATA: Record<LegalDoc, LegalDocData> = {
       { heading: "13. Contact Information", blocks: [
         { type: "h3", text: "For Refund-Related Inquiries" },
         { type: 'p', text: "**MatjarX** B6, 4th Street, Zamzama, Clifton Karachi, Sindh, Pakistan" },
-        { type: 'ul', items: ["**Email:** office@MatjarX.com", `**Phone / WhatsApp:** ${BUSINESS_PHONE_DISPLAY}`, "**Hours:** Monday-Saturday, 11:00 AM – 8:00 PM PKT"] },
+        { type: 'ul', items: ["**Email:** office@MatjarX.com", `**Phone / WhatsApp:** ${BUSINESS_PHONE_DISPLAY} — 24/7`, "**Office hours:** Monday-Saturday, 10:00 AM – 8:00 PM PKT"] },
         { type: "h3", text: "Response Times" },
         { type: 'ul', items: ["**Email inquiries:** 24 business hours", "**WhatsApp inquiries:** 2-4 hours (business hours)", "**Phone:** Available during business hours"] },
       ] },

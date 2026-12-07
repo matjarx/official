@@ -101,11 +101,6 @@ const PILLAR_POSTS: Record<PillarKey, { core: string[]; support?: string[] }> = 
       'how-to-appear-in-chatgpt-answers',
       'hiring-a-geo-expert-agencies-and-consulting-services',
       'top-geo-and-content-automation-tools-search-strategy',
-      'mastering-ai-search-best-generative-ai-geo-training-courses',
-      // Not in the sheet; both are generative-engine-optimisation posts,
-      // the AI-search sub-pillar of P3.
-      'how-generative-engine-optimization-works',
-      'beyond-blue-links-how-generative-engine-optimization-drives-traffic',
       'online-reputation-management-guide',
       'get-more-google-reviews-pakistan',
       'on-page-seo-checklist',
@@ -124,9 +119,7 @@ const PILLAR_POSTS: Record<PillarKey, { core: string[]; support?: string[] }> = 
       'business-content-ideas-no-dancing',
       'trends-in-digital-marketing-for-pakistani-businesses',
     ],
-    // S2. facebook-page-for-business is not in the sheet; it is the
-    // companion of facebook-page-setup-guide.
-    support: ['facebook-page-setup-guide', 'facebook-page-for-business', 'tiktok-growth-limit-switch-business-account', 'whatsapp-automation-setup'],
+    support: ['facebook-page-setup-guide', 'tiktok-growth-limit-switch-business-account', 'whatsapp-automation-setup'],
   },
   P5: {
     core: ['payment-gateways-in-pakistan', '11-11-sale-checklist', 'cod-optimization-reduce-rto'],

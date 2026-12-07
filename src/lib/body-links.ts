@@ -62,7 +62,7 @@ function single(l: Link): Segment[] {
       return ['You can ', a, ' for free.']
     case '/pricing':
       if (l.text === 'compare plans') return ['You can ', a, ' side by side.']
-      if (l.text.startsWith('website price')) return ['Check the ', a, ' for each plan.']
+      if (l.text === 'plan prices' || l.text.startsWith('website price')) return ['Check the ', a, ' for each plan.']
       return ['See ', a, ' for every plan.']
     case '/website-examples':
       return ['Browse our ', a, '.']

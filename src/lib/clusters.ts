@@ -91,10 +91,7 @@ const CLUSTER_OF_SLUG: Record<string, string> = {
   'definitive-master-guide-to-generative-engine-optimization': 'AI search (GEO/AEO)',
   'aeo-for-faqs': 'AI search (GEO/AEO)',
   'ai-search-changing-how-customers-find-businesses': 'AI search (GEO/AEO)',
-  'beyond-blue-links-how-generative-engine-optimization-drives-traffic': 'AI search (GEO/AEO)',
   'hiring-a-geo-expert-agencies-and-consulting-services': 'AI search (GEO/AEO)',
-  'how-generative-engine-optimization-works': 'AI search (GEO/AEO)',
-  'mastering-ai-search-best-generative-ai-geo-training-courses': 'AI search (GEO/AEO)',
   'top-geo-and-content-automation-tools-search-strategy': 'AI search (GEO/AEO)',
 
   // Reviews & reputation

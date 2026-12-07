@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import KarachiRedesign from '@/components/redesign-2026/KarachiRedesign'
 import { robotsFor } from '@/lib/seo-indexing'
 import { getSeoOverride, pageSeo } from '@/lib/marketing-content'
-import { CITY_DATA } from '@/lib/location-data'
+import { CITY_DATA, CITY_SLUGS } from '@/lib/location-data'
+import { localBusinessJsonLd } from '@/lib/schema'
+import { escapeScriptHtml } from '@/lib/safe-script'
 
 const city = CITY_DATA['karachi']
 
@@ -18,5 +20,16 @@ export async function generateMetadata(): Promise<Metadata> {
 export const revalidate = 60
 
 export default async function Page() {
-  return <KarachiRedesign />
+  // The only page with LocalBusiness: the office is in Karachi. Every city
+  // with a page is areaServed, plus the country -- see src/lib/schema.ts.
+  const localBusiness = localBusinessJsonLd([
+    ...CITY_SLUGS.map((slug) => ({ '@type': 'City', name: CITY_DATA[slug].name })),
+    { '@type': 'Country', name: 'Pakistan' },
+  ])
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: escapeScriptHtml(JSON.stringify(localBusiness)) }} />
+      <KarachiRedesign />
+    </>
+  )
 }

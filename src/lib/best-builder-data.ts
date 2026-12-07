@@ -26,7 +26,7 @@ const ROWS: Row[] = [
   ['Marketing team included', 'Yes', 'No', 'No', 'No', 'No', 'No'],
   ['Domain included', 'Yes, first year', 'No', 'Yes', 'Yes', 'Varies', 'No'],
   ['Hosting included', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'No, separate cost'],
-  ['Support', 'Pakistani team, Mon–Sat 11am–8pm PKT', 'Chat + email, global queue', 'Chat + email', 'Chat + email', 'Chat + email', 'Community forums'],
+  ['Support', 'Pakistani team, WhatsApp/phone 24/7', 'Chat + email, global queue', 'Chat + email', 'Chat + email', 'Chat + email', 'Community forums'],
   ['Realistic Year 1 cost (Rs.)', '76,500–800,000', '252,000–1,500,000+', '192,000–732,000', '174,000–704,000', '170,000–780,000', '338,000–968,000'],
 ]
 
@@ -103,7 +103,7 @@ export const PLATFORM_PROFILES: PlatformProfile[] = [
       'PKR pricing — no currency conversion headaches',
       'Fast launch — 5–10 days, not months',
       'Included marketing team — your site ranks, plus social media, email marketing and growth strategy',
-      'Pakistani support — a real team, Mon–Sat 11am–8pm PKT, your timezone',
+      'Pakistani support — a real team, WhatsApp and phone 24/7, your timezone',
       'SEO from day one — your site ranks immediately for local keywords',
       'Organic growth model — rank in Google, reduce ad dependency',
       'Unlimited updates — all features included in the monthly fee',

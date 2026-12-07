@@ -13,9 +13,11 @@
 import type { Metadata } from 'next'
 import { routes } from './routes'
 import { SHEET_NOINDEX_PATHS } from './seo-noindex-list'
+import { MANUAL_NOINDEX_PATHS } from './seo-noindex-manual'
 
 export const NOINDEX_PATHS: ReadonlySet<string> = new Set([
   ...SHEET_NOINDEX_PATHS,
+  ...MANUAL_NOINDEX_PATHS,
   // A form's confirmation page: nothing on it answers a search.
   routes.thankYou,
 ])

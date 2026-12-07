@@ -117,6 +117,14 @@ const nextConfig = {
       { source: '/tag/tools', destination: '/blogs', permanent: true },
       { source: '/plans', destination: '/pricing', permanent: true },
       { source: '/privacy-policy', destination: '/legal/privacy', permanent: true },
+
+      // Dev Handoff v2, 1.2 (7 Dec 2026): consolidating near-duplicate GEO
+      // posts and a stray "for business" variant into their single
+      // canonical post, and one course-keyword post we don't target.
+      { source: '/blogs/how-generative-engine-optimization-works', destination: '/blogs/definitive-master-guide-to-generative-engine-optimization', permanent: true },
+      { source: '/blogs/beyond-blue-links-how-generative-engine-optimization-drives-traffic', destination: '/blogs/definitive-master-guide-to-generative-engine-optimization', permanent: true },
+      { source: '/blogs/facebook-page-for-business', destination: '/blogs/facebook-page-setup-guide', permanent: true },
+      { source: '/blogs/mastering-ai-search-best-generative-ai-geo-training-courses', destination: '/blogs/definitive-master-guide-to-generative-engine-optimization', permanent: true },
       // Old WordPress comment-feed URLs, two segments deep -- the generic
       // /blog/:slug and bare-slug redirects below only capture one
       // segment, so these specific /<slug>/feed shapes need their own

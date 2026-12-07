@@ -7,7 +7,7 @@ export type ContactChannel = {
 }
 
 export const CONTACT_CHANNELS: ContactChannel[] = [
-  { title: 'Call us', value: BUSINESS_PHONE_DISPLAY, note: 'Monday to Saturday, 11am to 8pm PKT.', href: TEL_HREF,
+  { title: 'Call us', value: BUSINESS_PHONE_DISPLAY, note: '24/7.', href: TEL_HREF,
     icon: 'M6.5 4h3l1.5 3.6-2 1.4a10 10 0 0 0 5.5 5.5l1.4-2L19.5 14v3a1.6 1.6 0 0 1-1.8 1.6A14 14 0 0 1 5 6.3 1.6 1.6 0 0 1 6.5 4Z',
     bg: '#FFFFFF', border: 'rgba(4,18,31,0.1)', shadow: '0 10px 28px rgba(4,18,31,0.05)',
     iconBg: 'var(--butter)', iconInk: '#3D3A08', ink: '#04121F', valueInk: 'var(--navy)', muted: '#5A6E81' },
@@ -25,7 +25,8 @@ export const CONTACT_TOPICS = ['A new website', 'Pricing question', 'SEO & Googl
 
 export const CONTACT_OFFICE_ROWS = [
   { label: 'Address', value: 'B6, 4th Street, Zamzama, Clifton, Karachi', icon: 'M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z' },
-  { label: 'Hours', value: 'Monday to Saturday, 11am to 8pm PKT', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 8v4.5l3 2' },
+  { label: 'Contact', value: 'WhatsApp and phone: 24/7', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 8v4.5l3 2' },
+  { label: 'Office hours', value: 'Monday to Saturday, 10am to 8pm PKT', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 8v4.5l3 2' },
   { label: 'Gulf clients', value: 'We work your time zone — ask for a UAE or Saudi call slot', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM3.5 12h17M12 3.5c2.2 2.3 3.4 5.3 3.4 8.5S14.2 18.2 12 20.5' },
   { label: 'Existing clients', value: 'Message your concierge from the dashboard for a reply within four working hours', icon: 'M4.5 5.5h15v10h-9L6 19.5v-4H4.5z' },
 ]
@@ -75,8 +76,8 @@ export const CONTACT_COMMITMENT = [
 
 export const CONTACT_FAQS: [string, string][] = [
   ["What's the fastest way to reach you?", 'WhatsApp is typically fastest for general inquiries. We usually respond within 2-4 hours during business hours. Live chat on our website is also quick during business hours.'],
-  ["What's your response time?", 'Average response time is 24 business hours. WhatsApp and phone are usually faster, within 2-4 hours. Email may take up to 24 hours.'],
-  ['Do you offer 24/7 support?', "Not for general support. We're available Monday to Saturday, 11am to 8pm PKT. VIP and Platinum clients get priority emergency support for critical website issues outside these hours."],
+  ["What's your response time?", 'Your dedicated concierge replies within 30 minutes, Monday to Friday, 10am–8pm. Support is available 24/7 to log any concern.'],
+  ['Do you offer 24/7 support?', 'Yes. WhatsApp, phone and support are available 24/7. Our Karachi office keeps Monday to Saturday, 10am to 8pm PKT hours.'],
   ['How do I report a website emergency?', `Call us immediately at ${BUSINESS_PHONE_DISPLAY} or send a WhatsApp message. Website downtime, hacking, or critical functionality errors get priority attention, especially for paid plan members.`],
   ["I need help but it's Sunday. What do I do?", "For non-emergencies, send an email or WhatsApp message — we'll respond the next business day. For true emergencies affecting your business, such as the website being down or hacked, call us."],
   ['Do you offer video call support?', 'Yes, for Growth and Platinum members. Monthly strategy calls are included in these plans — contact your account manager to schedule.'],

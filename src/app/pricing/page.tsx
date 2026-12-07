@@ -6,7 +6,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const seo = await getSeoOverride('pricing')
   return {
     alternates: { canonical: '/pricing' },
-    ...pageSeo('/pricing', seo?.title || 'Pricing', seo?.description || 'One setup fee, one monthly fee, no surprises. Compare the Launch, Boost, Growth and Platinum plans and see what a DIY website really costs you.'),
+    ...pageSeo('/pricing', seo?.title || 'Website Packages in Pakistan 2026: Plans & Prices | MatjarX', seo?.description || 'Website packages in Pakistan, made clear: Launch Rs. 4,500, Boost Rs. 15,600, Growth Rs. 27,000, Platinum Rs. 55,000 a month, plus setup. Compare every plan.'),
   }
 }
 

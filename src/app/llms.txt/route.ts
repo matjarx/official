@@ -44,7 +44,7 @@ export async function GET() {
 
 MatjarX is not a DIY website builder. A customer picks a plan, shares a brief, and MatjarX's own team designs, builds, and launches the site, then keeps managing it (SEO, edits, support) for the life of the plan.
 
-Head office is in Karachi, with teams in Lahore, Sialkot and Islamabad. Support runs Monday to Saturday, 11am–8pm PKT, on WhatsApp and phone (${BUSINESS_PHONE_DISPLAY}) and by email (office@matjarx.com).`)
+Head office is in Karachi, with teams in Lahore, Sialkot and Islamabad. WhatsApp and phone (${BUSINESS_PHONE_DISPLAY}) and support are available 24/7. Email (office@matjarx.com) and the Karachi office run Monday to Saturday, 10am–8pm PKT.`)
 
   parts.push(`## Core pages
 

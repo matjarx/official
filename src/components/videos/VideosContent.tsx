@@ -92,15 +92,23 @@ export default function VideosContent({ content = DEFAULT_CONTENT }: { content?:
         <AmbientOrbs />
         <div className="page-content">
 
-          {/* Video sections */}
-          {VIDEO_SECTIONS_ACTIVE.map((section) => (
-            <section key={section.title} style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>
-              <span style={{ display: 'block', marginBottom: 22, fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>{section.title}</span>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 20 }}>
-                {section.videos.map((v) => <VideoCard key={v.number} video={v} />)}
-              </div>
-            </section>
-          ))}
+          {/* Video sections — only videos with a real url are shown; the
+              rest are "coming soon" until someone fills one in via the
+              admin's Marketing Content editor (Dev Handoff v2, 1.3). A
+              section with nothing to show is skipped entirely rather than
+              rendering an empty heading. */}
+          {VIDEO_SECTIONS_ACTIVE.map((section) => {
+            const available = section.videos.filter((v) => v.url)
+            if (available.length === 0) return null
+            return (
+              <section key={section.title} style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>
+                <span style={{ display: 'block', marginBottom: 22, fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>{section.title}</span>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 20 }}>
+                  {available.map((v) => <VideoCard key={v.number} video={v} />)}
+                </div>
+              </section>
+            )
+          })}
 
           {/* Categories by purpose */}
           <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>

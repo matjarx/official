@@ -131,15 +131,11 @@ const POST_TOPICS: Record<string, Topic[]> = {
   'tiktok-growth-limit-switch-business-account': ['social', 'marketing'],
   'business-content-ideas-no-dancing': ['social', 'marketing'],
   'set-up-tiktok-ads': ['social', 'marketing'],
-  'facebook-page-for-business': ['social', 'local'],
   'facebook-page-setup-guide': ['social', 'local'],
   'local-seo-for-small-business-guide': ['seo', 'local'],
   'definitive-master-guide-to-generative-engine-optimization': ['geo', 'seo'],
-  'how-generative-engine-optimization-works': ['geo', 'seo'],
-  'beyond-blue-links-how-generative-engine-optimization-drives-traffic': ['geo', 'seo'],
   'top-geo-and-content-automation-tools-search-strategy': ['geo', 'marketing'],
   'hiring-a-geo-expert-agencies-and-consulting-services': ['geo', 'seo'],
-  'mastering-ai-search-best-generative-ai-geo-training-courses': ['geo', 'seo'],
   'elegance-embroidery-mukesh-kumar-lucky-draw-winner': ['ecommerce', 'trust'],
 }
 
