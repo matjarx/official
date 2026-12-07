@@ -155,7 +155,7 @@ export const SERVICE_DATA: Record<ServiceKey, ServiceDataEntry> = {
     gridItems: [
       { title: 'Dedicated marketing partner', body: 'A named expert focused on your business, on a 1-on-1 call every month.', icon: 'M12 12a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2ZM4.5 20a7.5 7.5 0 0 1 15 0' },
       { title: 'SEO to rank higher', body: '3 keyword-optimised blog posts a month, plus a monthly audit.', icon: 'M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM16 16l4.5 4.5' },
-      { title: 'Facebook, Instagram & Google Shopping', body: 'Your products showcased across the web and synced to your store.', icon: 'M4 6h16v12H4zM4 10h16M9 14h6' },
+      { title: 'Facebook & Instagram Shopping', body: 'Your products showcased on Facebook and Instagram and synced to your store.', icon: 'M4 6h16v12H4zM4 10h16M9 14h6' },
       { title: 'Reputation management', body: 'Get 10 five-star reviews in a month and control how you appear online.', icon: 'M12 4l2.4 5.2 5.6.5-4.3 3.7 1.3 5.6L12 16l-5 3 1.3-5.6L4 9.7l5.6-.5Z' },
       { title: 'Competitor insight', body: 'See how you rank against the businesses taking your customers.', icon: 'M4 20V6M4 6l7 4 9-5v9l-9 5-7-4Z' },
       { title: 'Monthly reporting', body: 'What we did, what it produced, and what happens next month.', icon: 'M4 18V9M9.5 18V5M15 18v-6M20.5 18v-9' },
