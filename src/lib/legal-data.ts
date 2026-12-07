@@ -99,8 +99,9 @@ export const LEGAL_DATA: Record<LegalDoc, LegalDocData> = {
       ] },
       { heading: "11. Support Policy", blocks: [
         { type: "h3", text: "Support Hours" },
-        { type: 'p', text: "**Monday to Saturday** **11:00 AM – 8:00 PM Pakistan Standard Time (PKT)**" },
-        { type: 'p', text: "Closed: Sunday and public holidays" },
+        { type: 'p', text: "**WhatsApp and phone support are available 24/7.**" },
+        { type: 'p', text: "**Karachi office hours: Monday to Saturday, 10:00 AM – 8:00 PM Pakistan Standard Time (PKT).**" },
+        { type: 'p', text: "Office closed: Sunday and public holidays. WhatsApp and phone support continue on these days." },
         { type: "h3", text: "Support Channels" },
         { type: 'ul', items: ["**WhatsApp:** Sales and general support", "**Email:** Billing, refunds, contracts, and documentation", "**Phone Support:** VIP and Platinum clients (priority)", "**Live Chat:** Website support"] },
         { type: "h3", text: "Response Time" },
