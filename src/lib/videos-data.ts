@@ -1,10 +1,11 @@
 import { BUSINESS_PHONE_DISPLAY } from '@/lib/contact-details'
-// Data for the Videos page — from the "MatjarX Videos Page - Complete
-// Content" the user pasted directly in chat, used in full. No actual
-// video files or YouTube links were supplied, so "Watch Now" is
-// deliberately not a working link — each card shows an honest
-// placeholder (same pattern as the blog post's "Article cover image"
-// box) rather than a fake, non-functional video player.
+// Data for the Videos page — rebuilt (Dec 2026) around 14 real, confirmed
+// YouTube uploads (channel @MatjarXPakistan), matched to cards by topic.
+// Every card here has a real video; there is no more "coming soon"
+// placeholder state because nothing on this list is unmatched. The three
+// videos still to come (Real Estate audit, "How to Create a Website in
+// 2026", "Launch to Platinum") are added the same way once their links
+// are sent — this file doesn't reserve empty slots for them.
 
 export const HERO = {
   eyebrow: 'Videos',
@@ -14,168 +15,123 @@ export const HERO = {
 
 export const INTRO = 'Video is the best way to understand MatjarX. Watch our library of educational and inspirational videos to see how we help small businesses solve "the website problem" and grow their online presence.'
 
+/** Shown once, under "About MatjarX" — not repeated inside any one card. */
+export const PROOF_LINE = 'Our team has 7+ years of experience and has built 70,000+ websites, first under our US brand and now in Pakistan.'
+
 export type Video = {
   number: number
   title: string
   length: string
   body: string
   items?: string[]
-  extra?: string // a one-line "Perfect for:" / "Topics:" / "Tone:" note, for videos without a full bullet list
-  // A YouTube or Instagram URL — once set, the card shows the real video
-  // instead of the "Video coming soon" placeholder.
-  //
-  // YouTube: any shape a person is likely to paste — watch?v=, youtu.be/,
-  // /shorts/, /embed/, /live/, or the bare 11-character id. The card shows
-  // YouTube's own thumbnail and loads the player only when clicked, because
-  // twenty-one players on one page would cost more than the rest of the
-  // site (see YouTubeEmbed).
-  //
-  // Instagram: a /reel/ or /p/ URL, embedded via Meta's embed.js.
-  //
-  // Editable per-video from the admin's Marketing Content editor — this is
-  // already part of the 'videos' content shape merged from Supabase, so
-  // filling one in needs no code change or deploy.
-  url?: string
+  extra?: string
+  url: string
+  /** ISO 8601 upload date, e.g. "2026-11-17" — from YouTube Studio. */
+  uploadDate: string
+  /** ISO 8601 duration, e.g. "PT43S" — from YouTube Studio. */
+  duration: string
 }
 
 export type VideoSection = { title: string; videos: Video[] }
 
 export const VIDEO_SECTIONS: VideoSection[] = [
   {
-    title: 'Product Overview & Demos',
+    title: 'Getting online',
     videos: [
-      { number: 1, title: 'Full Product Demo — From Our Founder, Wajeeh Zaidi', length: '~15 minutes',
-        body: 'Our CEO and founder Wajeeh Zaidi walks you through the complete MatjarX platform — from website builder to editor to marketing tools. See exactly what you get when you sign up.',
-        items: ['Complete platform walkthrough', 'Website editor in action', 'Booking system setup', 'E-commerce integration', 'Marketing dashboard', 'Customer support features'], url: '' },
-      { number: 2, title: "MatjarX's Boost Plan in 4 Minutes", length: '~4 minutes',
-        body: "Quick overview of our Boost plan — what's included, what it costs, and why it's perfect for small business owners who want a professional website without the DIY hassle.",
-        extra: 'Perfect for: Business owners considering their first website or upgrading from DIY', url: '' },
-      { number: 3, title: "MatjarX's Growth Plan in 2 Minutes", length: '~2 minutes',
-        body: 'See how our Growth plan includes everything in Boost plus dedicated marketing support, monthly strategy calls, and advanced SEO optimization.',
-        extra: 'Perfect for: Growing businesses ready to scale online', url: '' },
-      { number: 4, title: 'How We Make Your Website Unique', length: '~6 minutes',
-        body: "MatjarX websites don't look like templates. In this video, our design team explains how we create custom, industry-specific websites that match your brand and convert visitors.",
-        items: ['Custom design process', 'Industry-specific layouts', 'Brand identity development', 'Conversion optimization', 'Mobile responsiveness'], url: '' },
-      { number: 5, title: 'How We Deliver Your Website', length: '~8 minutes',
-        body: 'Ever wonder what happens during your 7-day build? Watch our team explain the entire process — from initial questionnaire to final launch call.',
-        items: ['Discovery phase (what we learn about you)', 'Design and development process', 'Content creation workflow', 'Quality assurance checks', 'Launch preparation', 'Training on your new website'], url: '' },
-      { number: 6, title: 'How You Can Edit Your Website', length: '~7 minutes',
-        body: 'Our website editor is designed for non-technical users. This video shows you exactly how to make updates, add content, and manage your site — no coding required.',
-        items: ['Text and image editing', 'Adding new pages', 'Updating products/services', 'Managing appointments and bookings', 'Blog post creation', 'Mobile editing', 'Video tutorials built-in'], url: '' },
+      { number: 1, title: 'Why Small Businesses Struggle to Get Online (and the Easy Fix)', length: '0:43',
+        body: 'Why getting a website feels hard: too many DIY builder options, high agency quotes, and freelancers who disappear halfway. And a simpler route that gets your business live in 7 business days, with a team behind it.',
+        url: 'https://www.youtube.com/watch?v=seovXEdOWuA', uploadDate: '2026-11-17', duration: 'PT43S' },
+      { number: 8, title: 'Stop Building Your Own Website: Get Your Time Back for Customers', length: '0:39',
+        body: 'Building your own website can take weeks of evenings. See how our team takes the design, build and launch off your plate, so your time goes back to your customers.',
+        url: 'https://www.youtube.com/watch?v=hkkbGJL4pgU', uploadDate: '2026-11-14', duration: 'PT39S' },
+      { number: 6, title: 'DIY Website Myths Debunked: Is Building Your Own Site Worth It?', length: '0:52',
+        body: 'Five common myths about building your own website, tested against what really happens, from "it\'s easy" to "SEO is automatic".',
+        url: 'https://www.youtube.com/watch?v=CCX0aZNalK8', uploadDate: '2026-11-15', duration: 'PT52S' },
+      { number: 5, title: "4 Website Builder Problems Business Owners Don't Expect (and Fixes)", length: '0:49',
+        body: "Four website builder problems that catch business owners out: hidden fees, weak SEO defaults, limited support and template limits. What to check before you commit.",
+        url: 'https://www.youtube.com/watch?v=TN7uw0kKkPk', uploadDate: '2026-11-15', duration: 'PT49S' },
     ],
   },
   {
-    title: 'Why Choose MatjarX?',
+    title: 'What a good website needs',
     videos: [
-      { number: 7, title: 'Why Choose MatjarX?', length: '~5 minutes',
-        body: 'In this short video, we explain the core reasons small businesses choose MatjarX over DIY builders, expensive agencies, or freelancers.',
-        items: ['Speed (7 days vs. 60+ days)', 'Affordability (all-in-one pricing vs. hidden fees)', 'Professional quality', 'Ongoing support', 'Guaranteed completion'], url: '' },
-      { number: 8, title: 'Get More, For Less', length: '~4 minutes',
-        body: "A direct comparison: what you get with MatjarX vs. what you'd get (or struggle with) using DIY website builders or expensive agencies.",
-        items: ['Cost breakdown', 'Time investment', 'Quality of results', 'Support availability', 'Ongoing management'], url: '' },
-      { number: 9, title: 'Avoid the Hard Labor', length: '~3 minutes',
-        body: 'Stop wasting hours on DIY website building. See how MatjarX saves you 60+ hours and eliminates the frustration of doing it yourself.',
-        items: ['Time saved breakdown', 'Eliminated frustrations', 'Professional peace of mind', 'Focus on your business'], url: '' },
+      { number: 2, title: 'Why Your Website Needs Great Content: Copy That Converts Visitors', length: '0:44',
+        body: "A beautiful website with weak words still doesn't sell. See a weak headline next to a stronger one, and the basics of copy that turns visitors into customers.",
+        url: 'https://www.youtube.com/watch?v=D0KSrPqOXk0', uploadDate: '2026-11-17', duration: 'PT44S' },
+      { number: 3, title: "Website Do's and Don'ts: Rules for a Better Business Website", length: '0:39',
+        body: "Quick do's and don'ts for a business website: a clear message, real photos, mobile-first and fast pages, and no autoplay, clutter or broken links.",
+        url: 'https://www.youtube.com/watch?v=jMwyOaCsqck', uploadDate: '2026-11-16', duration: 'PT39S' },
+      { number: 4, title: '7 Features Every Good Business Website Needs to Succeed Online', length: '0:47',
+        body: 'Seven features every business website needs, from professional design and mobile-friendly pages to fast loading, clear navigation, strong calls to action and trust signals.',
+        url: 'https://www.youtube.com/watch?v=ApKi9JvFqoY', uploadDate: '2026-11-16', duration: 'PT47S' },
     ],
   },
   {
-    title: 'Regional & Cultural Videos',
+    title: 'Costs and plans',
     videos: [
-      { number: 11, title: 'Hey Pakistan, Heard About MatjarX?', length: '~3 minutes',
-        body: "Specifically designed for Pakistani business owners, this video explains MatjarX in context. Our team has 7+ years of experience and has built 70,000+ websites, first under our US brand and now in Pakistan.",
-        items: ['Local success stories', 'Pakistan-specific features (JazzCash, Easypaisa, etc.)', 'Urdu/English navigation', 'Local customer support', 'Pakistan business challenges solved'], url: '' },
+      { number: 9, title: 'Website Cost Comparison: DIY vs Agency vs MatjarX in Pakistan', length: '0:41',
+        body: "What a website really costs in Pakistan, line by line: DIY builders, agencies, and MatjarX's one-time setup fee plus a monthly plan, with your site live in 7 business days.",
+        url: 'https://www.youtube.com/watch?v=cL9ty3ekYTI', uploadDate: '2026-11-13', duration: 'PT41S' },
+      { number: 12, title: 'Website Cost in Pakistan: Rs. 100,000 Budget with Boost', length: '0:52',
+        body: 'How far does a Rs. 100,000 website budget go? On Boost, Rs. 22,500 setup plus Rs. 15,600 a month comes to Rs. 84,900 for four months.',
+        url: 'https://www.youtube.com/watch?v=t8wMt6ejzyg', uploadDate: '2026-11-03', duration: 'PT52S' },
+      { number: 14, title: 'Boost Website Plan Pakistan: Price, Features and 7-Day Delivery', length: '0:58',
+        body: 'The Boost plan: a professionally designed, mobile-friendly, SEO-ready website for your industry, live in 7 business days. Rs. 22,500 one-time setup, then Rs. 15,600 a month, with no long-term contract.',
+        url: 'https://www.youtube.com/watch?v=jqI67fKiaH4', uploadDate: '2026-11-02', duration: 'PT58S' },
+      // Review on 1 Jan 2027: confirm Rs. 140,000 / Rs. 55,000 figures are
+      // still current before this card's description goes stale.
+      { number: 13, title: 'Custom Website Offer Pakistan: Platinum Rs. 140,000 One-Time', length: '1:02',
+        body: 'The Platinum plan for a custom website with custom features: Rs. 140,000 one-time setup, then Rs. 55,000 a month for ongoing SEO, social media and more.',
+        url: 'https://www.youtube.com/watch?v=J1qPMlqRKhY', uploadDate: '2026-11-03', duration: 'PT1M2S' },
     ],
   },
   {
-    title: 'Myths vs. Reality',
+    title: 'About MatjarX',
     videos: [
-      { number: 12, title: 'DIY Website Myths… Debunked', length: '~7 minutes',
-        body: "Common myths about DIY website builders — and the reality. Learn why DIY isn't as easy or cheap as it seems.",
-        items: ['"Building a website is easy"', '"DIY website builders save money"', '"You don\'t need a designer"', '"SEO is automatic"', '"Anyone can do it"'], url: '' },
-      { number: 13, title: '4 Problems with Website Builders', length: '~5 minutes',
-        body: 'Specific, honest discussion of the real problems with popular DIY website builders — and how MatjarX solves them.',
-        items: ['Hidden fees and add-ons', 'Poor SEO defaults', 'Limited support', 'Template limitations', 'Time investment underestimated'], url: '' },
-      { number: 14, title: 'MatjarX vs Do It Yourself Websites', length: '~6 minutes',
-        body: "Head-to-head comparison: MatjarX's done-for-you approach vs. the DIY path. Honest discussion of pros, cons, time, and cost.",
-        items: ['Setup time', 'Quality of results', 'Ongoing management', 'Cost comparison', 'Support availability', 'Success rate'], url: '' },
-    ],
-  },
-  {
-    title: 'Educational Content',
-    videos: [
-      { number: 15, title: "It's Hard to Get Online", length: '~4 minutes',
-        body: 'Why is getting a professional website so difficult? This video explores "the website problem" and why so many small businesses struggle.',
-        items: ['DIY complexity', 'Agency expense', 'Freelancer uncertainty', 'Missing support', 'Time commitment'], url: '' },
-      { number: 16, title: '7 Features of a Good Website', length: '~8 minutes',
-        body: "What separates a good website from a mediocre one? Learn the 7 essential features every small business website needs.",
-        items: ['Professional design', 'Mobile responsiveness', 'Fast loading speed', 'Clear navigation', 'Strong call-to-action', 'Trust signals (testimonials, security badges)', 'SEO optimization'], url: '' },
-      { number: 17, title: "Do's & Don'ts of a Great Website", length: '~6 minutes',
-        body: "Practical tips for website design and user experience. Discover what works and what doesn't when building a website that converts.",
-        items: ["Do: Simple, clear messaging", "Do: Professional images", "Do: Mobile-first design", "Do: Fast loading", "Do: Easy navigation", "Do: Trust badges", "Don't: Auto-playing music/video", "Don't: Cluttered layouts", "Don't: Outdated design", "Don't: Broken links", "Don't: Slow loading", "Don't: Too many ads"], url: '' },
-      { number: 18, title: 'Your Website Needs Great Content', length: '~7 minutes',
-        body: "Websites without great content don't convert. Learn why content matters and how MatjarX ensures every page has professional, conversion-focused copy.",
-        items: ['Copywriting fundamentals', 'SEO-optimized content', 'Calls-to-action', 'Testimonials and social proof', 'FAQ sections', 'Blog strategy'], url: '' },
-    ],
-  },
-  {
-    title: 'Customer Stories & Success',
-    videos: [
-      { number: 19, title: 'Dream Job at a DIY Website Builder', length: '~2 minutes',
-        body: "Humorous take on what it's like working at a DIY website builder — watching customers struggle with your product.",
-        extra: 'Tone: Light, funny, relatable', url: '' },
-      { number: 20, title: 'Considering Other Alternatives? (Christmas In July)', length: '~4 minutes',
-        body: "Comparison video: why MatjarX stands out when you're considering other solutions. Honest look at DIY, agencies, and freelancers.",
-        items: ['DIY website builders', 'Expensive agencies', 'Freelance developers', 'Template platforms'], url: '' },
-    ],
-  },
-  {
-    title: 'Financial Planning Videos',
-    videos: [
-      { number: 21, title: 'Rs. 100,000 to Spend on a Website?', length: '~5 minutes',
-        body: "If you have PKR 100,000 to spend on a website, here's how to spend it wisely — and why MatjarX is the best value in that budget.",
-        items: ['Budget breakdown', 'What PKR 100,000 gets you', 'Comparison to other solutions', 'ROI expectations'], url: '' },
+      { number: 10, title: 'Why Choose MatjarX? Websites Built for Pakistani Businesses', length: '0:45',
+        body: 'DIY builders, agencies and freelancers compared with MatjarX: one clear monthly price, a site designed for your industry, live in 7 business days, and a team you can reach on WhatsApp, phone or email.',
+        url: 'https://www.youtube.com/watch?v=yX39Mx3SwvA', uploadDate: '2026-11-13', duration: 'PT45S' },
+      { number: 7, title: 'Our Websites Are Great: Real Client Websites Built by MatjarX', length: '0:20',
+        body: 'Real websites we built for real businesses, shown on desktop and phone, across different industries.',
+        url: 'https://www.youtube.com/watch?v=EP-PDnKx35Q', uploadDate: '2026-11-14', duration: 'PT20S' },
+      { number: 15, title: 'Website Design Company in Karachi, Pakistan | MatjarX', length: '0:47',
+        body: 'Website design for Karachi businesses, from our office in Zamzama, Clifton. Get your business website live in 7 business days.',
+        url: 'https://www.youtube.com/watch?v=VIpnQdjREfY', uploadDate: '2026-11-02', duration: 'PT47S' },
     ],
   },
 ]
 
 export const CATEGORIES_BY_PURPOSE = [
-  { title: 'Getting Started', videos: ['Full Product Demo', "MatjarX's Boost Plan in 4 Minutes", "MatjarX's Growth Plan in 2 Minutes", 'Why Choose MatjarX?'] },
-  { title: 'Understanding Our Process', videos: ['How We Make Your Website Unique', 'How We Deliver Your Website', 'How You Can Edit Your Website'] },
-  { title: 'Comparisons', videos: ['DIY Website Myths… Debunked', '4 Problems with Website Builders', 'MatjarX vs Do It Yourself Websites', 'Considering Other Alternatives? (Christmas In July)'] },
-  { title: 'Educational', videos: ['7 Features of a Good Website', "Do's & Don'ts of a Great Website", 'Your Website Needs Great Content', "It's Hard to Get Online"] },
-  { title: 'Local & Cultural', videos: ['Hey Pakistan, Heard About MatjarX?'] },
-]
-
-export const CATEGORIES_BY_LENGTH = [
-  { title: '2–3 Minutes — Quick Overview', videos: ["MatjarX's Boost Plan in 4 Minutes", "MatjarX's Growth Plan in 2 Minutes", 'Dream Job at a DIY Website Builder'] },
-  { title: '4–5 Minutes — Quick Deep Dive', videos: ['Why Choose MatjarX?', 'Get More, For Less', 'Avoid the Hard Labor', '4 Problems with Website Builders', "It's Hard to Get Online", 'Considering Other Alternatives? (Christmas In July)'] },
-  { title: '6–8 Minutes — Comprehensive', videos: ['How We Make Your Website Unique', 'How We Deliver Your Website', 'How You Can Edit Your Website', 'MatjarX vs Do It Yourself Websites', 'DIY Website Myths… Debunked', '7 Features of a Good Website', "Do's & Don'ts of a Great Website", 'Your Website Needs Great Content'] },
-  { title: '10+ Minutes — Full Details', videos: ['Full Product Demo (~15 minutes)'] },
+  { title: 'Getting online', videos: ['Why Small Businesses Struggle to Get Online (and the Easy Fix)', 'Stop Building Your Own Website: Get Your Time Back for Customers', 'DIY Website Myths Debunked: Is Building Your Own Site Worth It?', "4 Website Builder Problems Business Owners Don't Expect (and Fixes)"] },
+  { title: 'What a good website needs', videos: ['Why Your Website Needs Great Content: Copy That Converts Visitors', "Website Do's and Don'ts: Rules for a Better Business Website", '7 Features Every Good Business Website Needs to Succeed Online'] },
+  { title: 'Costs and plans', videos: ['Website Cost Comparison: DIY vs Agency vs MatjarX in Pakistan', 'Website Cost in Pakistan: Rs. 100,000 Budget with Boost', 'Boost Website Plan Pakistan: Price, Features and 7-Day Delivery', 'Custom Website Offer Pakistan: Platinum Rs. 140,000 One-Time'] },
+  { title: 'About MatjarX', videos: ['Why Choose MatjarX? Websites Built for Pakistani Businesses', 'Our Websites Are Great: Real Client Websites Built by MatjarX', 'Website Design Company in Karachi, Pakistan | MatjarX'] },
 ]
 
 export const VIDEO_FAQS: [string, string][] = [
   ['Where can I watch these videos?', 'All videos are available right here on this page, plus on our YouTube channel. You can also find many videos embedded throughout matjarx.com.'],
   ["What if I don't have time to watch videos?", "That's fine — every page on our site has detailed written content explaining the same information. But videos are great if you're a visual learner or want to see the platform in action."],
   ['Can I download these videos?', 'Some videos are available for download. Contact our support team at office@matjarx.com if you need specific videos for presentations or training.'],
-  ['Do you have videos in Urdu?', "We're working on Urdu versions of our most popular videos. Check back soon, or contact us if you'd like Urdu content for a specific topic."],
-  ['Which video should I watch first?', 'Start with "Why Choose MatjarX?" or "Full Product Demo" to get oriented. Then watch the specific videos relevant to your situation (Plan Overview, How We Build, etc.).'],
-  ['Are there video tutorials for using the website editor?', 'Yes — "How You Can Edit Your Website" is a comprehensive tutorial. Plus, the MatjarX platform includes built-in video tutorials for every feature.'],
-  ['Do you have comparison videos?', 'Yes — watch "MatjarX vs Do It Yourself Websites" or "4 Problems with Website Builders" for detailed comparisons.'],
-  ['How often do you add new videos?', 'We add new videos regularly. Subscribe to our YouTube channel to stay updated on new content.'],
+  ['Which video should I watch first?', 'Start with "Why Choose MatjarX? Websites Built for Pakistani Businesses" to get oriented, then watch the ones relevant to your situation — plan pricing, what a good website needs, or getting online in the first place.'],
+  ['Do you have comparison videos?', 'Yes — watch "Website Cost Comparison: DIY vs Agency vs MatjarX in Pakistan" for a direct, line-by-line comparison.'],
+  ['How often do you add new videos?', 'We add new videos regularly. Subscribe to our YouTube channel (@MatjarXPakistan) to stay updated on new content.'],
 ]
 
+/**
+ * Only kept if a group still has 2+ videos after the rebuild — "Then
+ * Explore" and "Understand the Problem" dropped below that and were cut
+ * rather than shipped as a group of one.
+ */
 export const RESOURCES_BY_AUDIENCE = [
   { title: 'For Businesses Considering MatjarX', groups: [
-    { label: 'Start Here', videos: ['Why Choose MatjarX?', 'Full Product Demo', "MatjarX's Boost Plan in 4 Minutes"] },
-    { label: 'Then Explore', videos: ['How We Make Your Website Unique', 'How We Deliver Your Website', '7 Features of a Good Website'] },
+    { label: 'Start Here', videos: ['Why Choose MatjarX? Websites Built for Pakistani Businesses', 'Website Cost Comparison: DIY vs Agency vs MatjarX in Pakistan'] },
   ] },
   { title: 'For People Researching Website Solutions', groups: [
-    { label: 'Understand the Problem', videos: ["It's Hard to Get Online", 'DIY Website Myths… Debunked', '4 Problems with Website Builders'] },
-    { label: 'See Solutions', videos: ['MatjarX vs Do It Yourself Websites', 'Get More, For Less', 'Why Choose MatjarX?'] },
+    { label: 'Understand the Problem', videos: ['Why Small Businesses Struggle to Get Online (and the Easy Fix)', 'DIY Website Myths Debunked: Is Building Your Own Site Worth It?', "4 Website Builder Problems Business Owners Don't Expect (and Fixes)"] },
   ] },
   { title: 'For Business Owners Ready to Launch', groups: [
-    { label: 'Understand Our Process', videos: ['How We Make Your Website Unique', 'How We Deliver Your Website', "MatjarX's Boost Plan in 4 Minutes", "MatjarX's Growth Plan in 2 Minutes"] },
-    { label: 'Learn to Use Your Site', videos: ['How You Can Edit Your Website', 'Your Website Needs Great Content', '7 Features of a Good Website'] },
+    { label: 'Understand Our Plans', videos: ['Website Cost in Pakistan: Rs. 100,000 Budget with Boost', 'Boost Website Plan Pakistan: Price, Features and 7-Day Delivery', 'Custom Website Offer Pakistan: Platinum Rs. 140,000 One-Time'] },
+    { label: 'What to Expect', videos: ['7 Features Every Good Business Website Needs to Succeed Online', "Website Do's and Don'ts: Rules for a Better Business Website"] },
   ] },
 ]
 

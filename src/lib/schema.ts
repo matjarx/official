@@ -35,7 +35,7 @@ export const SOCIAL_PROFILES = [
   'https://www.instagram.com/matjarxpakistan/',
   'https://www.linkedin.com/company/matjarx/',
   'https://www.tiktok.com/@matjarxofficial',
-  'https://www.youtube.com/@matjarxofficial',
+  'https://www.youtube.com/@MatjarXPakistan',
   'https://x.com/matjar_X',
   'https://www.threads.com/@matjarxpakistan',
 ] as const
@@ -60,6 +60,7 @@ export function organizationJsonLd(description?: string) {
     name: 'MatjarX',
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/icon.png`,
+    image: `${SITE_URL}/icon.png`,
     ...(description && { description }),
     email: BUSINESS_EMAIL,
     telephone: BUSINESS_PHONE_E164,
@@ -90,6 +91,7 @@ export function localBusinessJsonLd(areaServed: { '@type': string; name: string 
     address: BUSINESS_ADDRESS,
     parentOrganization: { '@id': ORGANIZATION_ID },
     areaServed,
+    priceRange: 'Rs. 4,500 – Rs. 55,000 per month',
     openingHoursSpecification: [{
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],

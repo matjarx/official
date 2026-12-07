@@ -27,7 +27,7 @@
 .badge-pill { display: inline-block; background: rgba(242, 193, 78, .16); color: #F2C14E; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px; }
 .kicker { font: 700 12px var(--rdx-display); letter-spacing: 3px; text-transform: uppercase; color: #F2C14E; }
 .kr h1 { font-family: var(--rdx-display); font-weight: 600; font-size: clamp(32px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.5px; }
-.lead { font-size: 17px; line-height: 1.65; color: rgba(255, 255, 255, .82); max-width: 46ch; display: block; }
+.lead { font-size: 17px; line-height: 1.65; color: rgba(255, 255, 255, .82); max-width: 46ch; display: block; margin-bottom: 32px; }
 .ctas { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
 .kpis { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
 .kpi b { display: block; font: 700 22px var(--rdx-display); }
