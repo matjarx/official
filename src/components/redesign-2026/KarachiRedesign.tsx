@@ -36,8 +36,8 @@ const FAQS = [
   { question: 'Do I need a separate SEO company?', answer: "Not necessarily — Growth and Platinum include full SEO from the same team that builds your site, so there's no translation gap between the two." },
   { question: 'Can MatjarX handle custom functionality, not just a standard website?', answer: 'Yes — custom requirements (booking systems, integrations, portals) are scoped separately based on what your business actually needs, rather than forced into a generic template.' },
   { question: 'Does MatjarX serve specific areas of Karachi, or the whole city?', answer: 'The whole city — our process works the same regardless of which area of Karachi your business operates in, from Zainab Market to SITE.' },
-  { question: 'Can I meet you in person?', answer: 'Yes. Our sales team can meet you at your shop, office or factory anywhere in Karachi. Message us on WhatsApp or call +92 303 372 0953 to set a time. Our office is in Zamzama, Clifton, open Monday to Saturday, 10am to 8pm.' },
-  { question: 'Do you build on Shopify or WordPress?', answer: "Yes, where that's the better fit for your project, alongside our own platform — talk to us about what suits your business." },
+  { question: 'Can I meet you in person?', answer: 'Yes. Our sales team can meet you at your shop, office or factory anywhere in Karachi. Message us on WhatsApp or call +92 303 372 0953 to set a time. Our office is in Zamzama, Clifton, open Monday to Saturday, 10am to 8pm. WhatsApp and phone are open 24/7.' },
+  { question: 'Do you build on Shopify or WordPress?', answer: "Yes. We build on WordPress, Shopify or our own MatjarX platform (early access). On Shopify, you pay Shopify's plan, apps and fees separately." },
   { question: 'Can you migrate my existing website?', answer: "Yes. Migration is included in your setup fee. We rebuild your site on a test link within 7 business days — every page, with content refreshed around your target keywords, plus your images, blog posts, products, and customer and order data. We set up redirects from your old URLs so you don't lose your existing search rankings, and switch over on your quietest traffic day, with 24–48 hours of downtime. You can keep your current email provider throughout." },
 ]
 
@@ -92,7 +92,7 @@ export default function KarachiRedesign() {
               <div className={s.kpi}><b>1 team</b><span>site, SEO and marketing</span></div>
               <div className={s.kpi}><b data-count>4.1</b><span>on Trustpilot</span></div>
             </div>
-            <p className={s['hero-note']} data-rise="report">Our office: B6, 4th Street, Zamzama, Clifton, Karachi · Mon–Sat, 10am–8pm · +92 303 372 0953. Prefer to meet in person? Our sales team comes to your shop or office anywhere in Karachi.</p>
+            <p className={s['hero-note']} data-rise="report">Our office: B6, 4th Street, Zamzama, Clifton, Karachi · Mon–Sat, 10am–8pm · WhatsApp and phone 24/7: +92 303 372 0953. Prefer to meet in person? Our sales team comes to your shop or office anywhere in Karachi.</p>
           </div>
         </section>
 
@@ -130,8 +130,8 @@ export default function KarachiRedesign() {
             <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>Pricing</span><h2>What does this cost in Karachi?</h2></div>
             <div className={s['pricing-grid']}>
               <div className={s.plan} data-reveal="up"><h3>Launch</h3><div className={s.price}>Rs. 4,500<span style={{ fontSize: 11, fontWeight: 400 }}>/mo + 22,500 setup</span></div><ul><li>Up to 10 pages</li><li>Self-edit theme editor</li></ul></div>
-              <div className={s.plan} data-reveal="up"><h3>Boost</h3><div className={s.price}>Rs. 15,600<span style={{ fontSize: 11, fontWeight: 400 }}>/mo + 22,500 setup</span></div><ul><li>20–30 pages</li><li>Local SEO</li></ul></div>
-              <div className={`${s.plan} ${s.hi}`} data-reveal="up"><span className={s.badge}>Most popular</span><h3>Growth</h3><div className={s.price}>Rs. 27,000<span style={{ fontSize: 11, fontWeight: 400 }}>/mo + 22,500 setup</span></div><ul><li>Up to 50 pages</li><li>Full SEO</li><li>3 blog posts/month</li></ul></div>
+              <div className={s.plan} data-reveal="up"><h3>Boost</h3><div className={s.price}>Rs. 15,600<span style={{ fontSize: 11, fontWeight: 400 }}>/mo + 22,500 setup</span></div><ul><li>Up to 30 pages</li><li>Local SEO</li></ul></div>
+              <div className={`${s.plan} ${s.hi}`} data-reveal="up"><span className={s.badge}>Most popular</span><h3>Growth</h3><div className={s.price}>Rs. 27,000<span style={{ fontSize: 11, fontWeight: 400 }}>/mo + 22,500 setup</span></div><ul><li>50–100 pages</li><li>Full SEO</li><li>3 blog posts/month</li></ul></div>
               <div className={s.plan} data-reveal="up"><h3>Platinum</h3><div className={s.price}>Rs. 55,000<span style={{ fontSize: 11, fontWeight: 400 }}>/mo + 140,000 setup</span></div><ul><li>Custom, unlimited pages</li><li>20 social posts a month</li><li>1 ad campaign designed and managed monthly (spend under Rs. 50,000, paid by you to the platform)</li></ul></div>
             </div>
             <p style={{ margin: '16px auto 0', fontSize: 13.5, color: '#6b584a' }}>Not sure which plan fits? <a href="https://wa.me/923033720953" target="_blank" rel="noopener" style={{ color: '#1da851', fontWeight: 700, textDecoration: 'none' }}>Ask us on WhatsApp →</a></p>
