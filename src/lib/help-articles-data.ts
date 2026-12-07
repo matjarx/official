@@ -72,7 +72,7 @@ export const HELP_ARTICLES: Record<HelpSlug, HelpArticle> = {
         { type: 'p', text: "**What to expect:**" },
         { type: 'ul', items: ["Introduction to your account manager", "Questions about your vision", "Clarifying timeline and next steps", "Discussing design and features", "Answering your questions"] },
         { type: 'p', text: "**How to schedule:**" },
-        { type: 'ul', items: ["Check your welcome email", "Click calendar link", "Choose time (Mon–Sat, 10am–8pm PKT)", "Confirm"] },
+        { type: 'ul', items: ["Check your welcome email", "Click calendar link", "Choose time (Mon–Fri, 10am–8pm PKT)", "Confirm"] },
         { type: 'p', text: "**Have ready:**" },
         { type: 'ul', items: ["Your completed questionnaire", "Photos or logo", "List of key pages", "Any special requirements"] },
       ] },

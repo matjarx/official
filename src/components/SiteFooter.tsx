@@ -218,7 +218,7 @@ export default function SiteFooter() {
         </div>
 
         <div style={{ maxWidth: 1360, margin: '44px auto 0', paddingTop: 22, borderTop: '1px solid rgba(var(--ink-inverse-rgb), 0.1)', display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
-          <span style={{ fontSize: 12.5, color: 'rgba(var(--ink-inverse-rgb), 0.62)', marginRight: 'auto' }}>&copy; 2018&ndash;2026 MatjarX. All rights reserved.</span>
+          <span style={{ fontSize: 12.5, color: 'rgba(var(--ink-inverse-rgb), 0.62)', marginRight: 'auto' }}>&copy; 2026 MatjarX. All rights reserved.</span>
           <LanguageSwitcher />
           <Link href={routes.legal('terms')} prefetch={false} className="footer-link footer-link-tap" style={{ fontSize: 12.5, color: 'rgba(var(--ink-inverse-rgb), 0.72)' }}>Terms &amp; conditions</Link>
           <Link href={routes.legal('refund')} prefetch={false} className="footer-link footer-link-tap" style={{ fontSize: 12.5, color: 'rgba(var(--ink-inverse-rgb), 0.72)' }}>Refund policy</Link>

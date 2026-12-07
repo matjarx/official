@@ -315,7 +315,7 @@ export default function HomeMobileContent() {
               <a href={TEL_HREF} style={{ fontSize: 12.5, color: 'var(--butter-deep)' }}>{BUSINESS_PHONE_DISPLAY}</a>
               <a href="mailto:office@matjarx.com" style={{ fontSize: 12.5, color: 'var(--butter-deep)' }}>office@matjarx.com</a>
             </div>
-            <span style={{ fontSize: 11, color: theme.ink5, paddingTop: 6, borderTop: `1px solid ${theme.headerLine}` }}>© 2018–2026 MatjarX. All rights reserved.</span>
+            <span style={{ fontSize: 11, color: theme.ink5, paddingTop: 6, borderTop: `1px solid ${theme.headerLine}` }}>© 2026 MatjarX. All rights reserved.</span>
           </div>
         </div>
       </div>

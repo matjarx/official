@@ -14,7 +14,7 @@ export type Role = {
 
 export const CAREERS_ROLES: Role[] = [
   { title: 'Web Designer (Business Themes)', team: 'Design', location: 'Lahore', type: 'Full-time', level: 'Mid', cat: 'Design',
-    summary: "You'll design and build client sites on our platform — typically two to three a week across trades like textiles, food, clinics and trades services. Not agency-slow, not template-fast: a real design decision on every page, made quickly.",
+    summary: "You'll design and build client sites on WordPress, Shopify and our own platform — typically two to three a week across trades like textiles, food, clinics and trades services. Not agency-slow, not template-fast: a real design decision on every page, made quickly.",
     duties: ['Design and assemble client websites on WordPress, Shopify and our own platform', "Adapt category themes to each client's brand and photography", 'Work from the client questionnaire without needing hand-holding', 'Join launch calls to present the site to the client'],
     needs: ['Three or more years designing for web, with a portfolio', 'Strong eye for type and layout on small screens', 'Comfortable working fast without dropping quality', 'Urdu and English fluency'] },
   { title: 'Copywriter (English & Urdu)', team: 'Content', location: 'Lahore / Remote', type: 'Full-time', level: 'Mid', cat: 'Content',
