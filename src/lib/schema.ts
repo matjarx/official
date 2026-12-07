@@ -2,9 +2,10 @@
 //
 // Organization is the sitewide identity, emitted once by the root layout.
 // LocalBusiness -- the office, its hours, its street address -- is emitted on
-// /contact only: it describes a place you can visit, and repeating it on every
-// blog post, city page and /thank-you told Google the same office was the
-// subject of 150 pages. Everything else points at the Organization by @id.
+// /website-design-karachi only (the office is in Karachi): it describes a
+// place you can visit, and repeating it on every blog post, city page and
+// /thank-you told Google the same office was the subject of 150 pages.
+// Everything else points at the Organization by @id.
 //
 // No AggregateRating or Review for MatjarX itself: Google treats ratings a
 // business publishes about itself as self-serving and ignores or penalises
@@ -74,7 +75,7 @@ export function organizationJsonLd(description?: string) {
   }
 }
 
-/** /contact only -- see the note at the top of this file. */
+/** /website-design-karachi only -- see the note at the top of this file. */
 export function localBusinessJsonLd(areaServed: { '@type': string; name: string }[]) {
   return {
     '@context': 'https://schema.org',
