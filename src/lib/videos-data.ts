@@ -44,8 +44,8 @@ export const VIDEO_SECTIONS: VideoSection[] = [
   {
     title: 'Product Overview & Demos',
     videos: [
-      { number: 1, title: 'Full Product Demo — From Our Founder, Wajeeh Hassan', length: '~15 minutes',
-        body: 'Our CEO and founder Wajeeh Hassan walks you through the complete MatjarX platform — from website builder to editor to marketing tools. See exactly what you get when you sign up.',
+      { number: 1, title: 'Full Product Demo — From Our Founder, Wajeeh Zaidi', length: '~15 minutes',
+        body: 'Our CEO and founder Wajeeh Zaidi walks you through the complete MatjarX platform — from website builder to editor to marketing tools. See exactly what you get when you sign up.',
         items: ['Complete platform walkthrough', 'Website editor in action', 'Booking system setup', 'E-commerce integration', 'Marketing dashboard', 'Customer support features'], url: '' },
       { number: 2, title: "MatjarX's Boost Plan in 4 Minutes", length: '~4 minutes',
         body: "Quick overview of our Boost plan — what's included, what it costs, and why it's perfect for small business owners who want a professional website without the DIY hassle.",
@@ -76,8 +76,6 @@ export const VIDEO_SECTIONS: VideoSection[] = [
       { number: 9, title: 'Avoid the Hard Labor', length: '~3 minutes',
         body: 'Stop wasting hours on DIY website building. See how MatjarX saves you 60+ hours and eliminates the frustration of doing it yourself.',
         items: ['Time saved breakdown', 'Eliminated frustrations', 'Professional peace of mind', 'Focus on your business'], url: '' },
-      { number: 10, title: 'Our Websites Are F**king Great', length: '~2 minutes',
-        body: 'Short, direct, and to the point — our websites are professionally designed, SEO-optimized, mobile-responsive, and actually convert visitors into customers.', url: '' },
     ],
   },
   {
@@ -149,7 +147,7 @@ export const CATEGORIES_BY_PURPOSE = [
 ]
 
 export const CATEGORIES_BY_LENGTH = [
-  { title: '2–3 Minutes — Quick Overview', videos: ["MatjarX's Boost Plan in 4 Minutes", "MatjarX's Growth Plan in 2 Minutes", 'Our Websites Are F**king Great', 'Dream Job at a DIY Website Builder'] },
+  { title: '2–3 Minutes — Quick Overview', videos: ["MatjarX's Boost Plan in 4 Minutes", "MatjarX's Growth Plan in 2 Minutes", 'Dream Job at a DIY Website Builder'] },
   { title: '4–5 Minutes — Quick Deep Dive', videos: ['Why Choose MatjarX?', 'Get More, For Less', 'Avoid the Hard Labor', '4 Problems with Website Builders', "It's Hard to Get Online", 'Considering Other Alternatives? (Christmas In July)'] },
   { title: '6–8 Minutes — Comprehensive', videos: ['How We Make Your Website Unique', 'How We Deliver Your Website', 'How You Can Edit Your Website', 'MatjarX vs Do It Yourself Websites', 'DIY Website Myths… Debunked', '7 Features of a Good Website', "Do's & Don'ts of a Great Website", 'Your Website Needs Great Content'] },
   { title: '10+ Minutes — Full Details', videos: ['Full Product Demo (~15 minutes)'] },

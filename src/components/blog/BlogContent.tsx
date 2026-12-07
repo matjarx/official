@@ -16,14 +16,15 @@ import AmbientOrbs from '@/components/AmbientOrbs'
 import NewsletterSignup from './NewsletterSignup'
 import PostCard from './PostCard'
 import { routes } from '@/lib/routes'
-import { BLOG_CATEGORIES, FEATURED_SLUG, AUTHOR, type BlogCategory, type BlogPost } from '@/lib/blog-data'
+import { BLOG_CATEGORIES, FEATURED_SLUG, UNFEATURED_SLUG, AUTHOR, type BlogCategory, type BlogPost } from '@/lib/blog-data'
 import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
 export default function BlogContent({ posts, h1 }: { posts: BlogPost[]; h1?: string }) {
   const [cat, setCat] = useState<(typeof BLOG_CATEGORIES)[number]>('All')
-  // Falls back to the first post if the originally-featured slug was ever
-  // deleted through the admin — never crashes on an empty/edited list.
-  const featuredPost = posts.find((p) => p.slug === FEATURED_SLUG) || posts[0]
+  // Falls back to the first post (excluding UNFEATURED_SLUG) if the
+  // originally-featured slug was ever deleted through the admin — never
+  // crashes on an empty/edited list.
+  const featuredPost = posts.find((p) => p.slug === FEATURED_SLUG) || posts.find((p) => p.slug !== UNFEATURED_SLUG) || posts[0]
 
   const filtered = useMemo(
     () => (cat === 'All' ? posts : posts.filter((p) => p.category === (cat as BlogCategory))),

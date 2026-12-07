@@ -4,6 +4,12 @@
 // chip row ("All" + 5 categories), the filtered questions flattened and
 // split into two columns with a single globally-open accordion item, a
 // dark "still have questions?" CTA panel.
+//
+// Columns use the shared FaqList (see its own comment): every answer is
+// always in the DOM, hidden with CSS when its row is closed, rather than
+// conditionally mounted -- so the FAQPage schema below and the rendered
+// HTML always carry the same text, for every question, not just the one
+// a visitor has open.
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
@@ -12,11 +18,12 @@ import AmbientOrbs from '@/components/AmbientOrbs'
 import { routes } from '@/lib/routes'
 import { FAQ_GROUPS, FAQ_GROUP_NAMES, type FaqGroupName } from '@/lib/faqs-data'
 import FaqSchema, { fromPairs } from '@/components/FaqSchema'
+import { FaqList, type FaqEntry } from '@/components/FaqList'
 import { BUSINESS_PHONE_DISPLAY, TEL_HREF } from '@/lib/contact-details'
 import { seoH1 } from '@/lib/seo-h1'
-import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
+import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_NARROW } from '@/lib/page-styles'
 
-type FlatQ = { key: string; question: string; answer: string }
+type FlatQ = { key: string; q: string; a: string }
 
 export type FaqsContentShape = { groups: typeof FAQ_GROUPS }
 const DEFAULT_CONTENT: FaqsContentShape = { groups: FAQ_GROUPS }
@@ -30,7 +37,7 @@ export default function FaqsContent({ content = DEFAULT_CONTENT }: { content?: F
     const out: FlatQ[] = []
     FAQ_GROUP_NAMES.forEach((name) => {
       if (group === 'All' || group === name) {
-        FAQ_GROUPS_ACTIVE[name].forEach(([question, answer], i) => out.push({ key: `${name}|${i}`, question, answer }))
+        FAQ_GROUPS_ACTIVE[name].forEach(([question, answer], i) => out.push({ key: `${name}|${i}`, q: question, a: answer }))
       }
     })
     return out
@@ -47,18 +54,12 @@ export default function FaqsContent({ content = DEFAULT_CONTENT }: { content?: F
 
   const renderCol = (col: FlatQ[]) => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
-      {col.map((q) => {
-        const open = openKey === q.key
-        return (
-          <div key={q.key} className="glass-card" style={{ borderRadius: 18, overflow: 'hidden' }}>
-            <button type="button" onClick={() => setOpenKey(open ? '' : q.key)} style={{ all: 'unset', cursor: 'pointer', boxSizing: 'border-box', width: '100%', display: 'flex', alignItems: 'flex-start', gap: 14, padding: '19px 22px' }}>
-              <span style={{ fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 700, fontSize: 15.5, lineHeight: 1.35, color: 'var(--ink-1)', marginRight: 'auto', textAlign: 'left' }}>{q.question}</span>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--ink-muted)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flex: '0 0 auto', marginTop: 3, transform: open ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 200ms ease' }}><path d="m6 9 6 6 6-6" /></svg>
-            </button>
-            {open && <p style={{ margin: 0, padding: '0 22px 21px', fontSize: 14.5, lineHeight: 1.68, color: 'var(--ink-4)' }}>{q.answer}</p>}
-          </div>
-        )
-      })}
+      <FaqList
+        items={col as FaqEntry[]}
+        openIdx={col.findIndex((f) => (f as FlatQ).key === openKey)}
+        onToggle={(i) => setOpenKey(i === -1 ? '' : (col[i] as FlatQ).key)}
+        itemKey={(f) => (f as FlatQ).key}
+      />
     </div>
   )
 
