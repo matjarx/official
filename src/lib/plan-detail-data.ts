@@ -584,7 +584,7 @@ export const CUSTOM = {
   support: { title: 'Ongoing Support Options', options: [
     { title: 'Option 1: Included Maintenance', items: ['Monthly updates and monitoring', 'Bug fixes and patches', 'Performance optimization', 'Security maintenance', 'Basic support (email/WhatsApp)'], cost: 'PKR 50K-150K/month depending on complexity' },
     { title: 'Option 2: Premium Support', items: ['Included maintenance (above)', 'Priority support (24-hour response)', 'Phone support', 'Quarterly strategy calls', 'Proactive optimization'], cost: 'PKR 150K-300K/month' },
-    { title: 'Option 3: VIP Support', items: ['Included maintenance (above)', '24/7 emergency support', 'Dedicated support engineer', 'Monthly strategy calls', 'Continuous optimization', 'Feature development budget'], cost: 'PKR 300K-500K+/month' },
+    { title: 'Phone support and emergency line (Growth and Platinum)', items: ['Included maintenance (above)', '24/7 emergency support', 'Dedicated support engineer', 'Monthly strategy calls', 'Continuous optimization', 'Feature development budget'], cost: 'PKR 300K-500K+/month' },
   ] as SupportOption[], addOns: ['Feature development (PKR 50K-500K per feature)', 'Integrations (PKR 25K-250K per integration)', 'Design changes (PKR 10K-50K per change)', 'Content creation services', 'Marketing and SEO services'] },
   faqs: [
     { q: 'How much will my custom solution cost?', a: 'Depends on complexity. Typical range: PKR 500K - 15M+. During discovery call, we\'ll provide:', items: ['Initial estimate based on requirements', 'Detailed proposal with pricing', 'Timeline and deliverables', 'No surprises—transparent pricing'] },

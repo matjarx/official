@@ -90,7 +90,7 @@ const REVIEWS = [
 ]
 
 const DIY_POINTS = ['Give you a toolbox, but not a ready-to-use website', 'Require technical skills you may not have', 'Consume hours of your valuable time', 'Result in amateur-looking sites']
-const AGENCY_POINTS = ['Can be expensive (Rs. 50,000–200,000+)', 'You still have to learn how to manage your site afterward', 'Long timelines (weeks or months)', 'Ongoing dependency on the agency for changes']
+const AGENCY_POINTS = ['Can be expensive (from about Rs. 25,000 for a small business website)', 'You still have to learn how to manage your site afterward', 'Long timelines (weeks or months)', 'Ongoing dependency on the agency for changes']
 
 const BUILT_WITH = [
   ['Built-for-you website', 'Custom design and content tailored for your business'],
@@ -368,7 +368,7 @@ export default function HomeContent({ content = DEFAULT_CONTENT }: { content?: H
                   </span>
                 ))}
               </div>
-              <span style={{ marginTop: 8, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 700, fontSize: 15, color: dark ? 'var(--terracotta-light)' : '#8A5B3C' }}>{inText('Rs. 420,000')}–{inText('Rs. 840,000')} + upkeep</span>
+              <span style={{ marginTop: 8, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 700, fontSize: 15, color: dark ? 'var(--terracotta-light)' : '#8A5B3C' }}>From {inText('Rs. 25,000')} + upkeep</span>
             </div>
             <div style={{ padding: '30px 28px', borderRadius: 22, background: 'var(--navy)', display: 'flex', flexDirection: 'column', gap: 12, boxShadow: '0 24px 50px rgba(var(--navy-rgb), 0.28)' }}>
               <span style={{ fontSize: 12, letterSpacing: '1.6px', textTransform: 'uppercase', color: 'var(--butter)', fontWeight: 600 }}>Option three</span>
