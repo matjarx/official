@@ -1,4 +1,5 @@
 import { BUSINESS_PHONE_DISPLAY } from '@/lib/contact-details'
+import { PLAN_FACTS, BUILD_TIME_STANDARD } from '@/lib/plans'
 // Data for the 7 Help article pages — from files/matjarx_help_*.md.
 // Each category is one long-form guide (not a list of separate articles);
 // generated from the source markdown's own section/list/FAQ structure.
@@ -112,7 +113,7 @@ export const HELP_ARTICLES: Record<HelpSlug, HelpArticle> = {
       ] },
     ],
     faqs: [
-      ["How long until my website is live?", "7 business days for Launch, Boost and Growth. Up to 10 business days for Platinum."],
+      ["How long until my website is live?", `${BUILD_TIME_STANDARD} for Launch, Boost and Growth. Up to 10 business days for Platinum.`],
       ["What if I don't have content ready?", "No problem — copywriting is included. You fill in a short questionnaire about your business and our copywriters produce the site copy, which you approve before launch."],
       ["Can I edit my website after launch?", "Yes! You can edit anytime using our editor, or request our help."],
       ["What if I'm not happy with the design?", "We include feedback rounds during the build. You approve before launch, so you control the final result."],
@@ -448,13 +449,13 @@ export const HELP_ARTICLES: Record<HelpSlug, HelpArticle> = {
       { heading: "Understanding Your Plan", blocks: [
         { type: "h3", text: "What's Included in Your Plan" },
         { type: "h4", text: "Launch Plan (PKR 4,500/month)" },
-        { type: 'ul', items: ["Up to 10 pages", "Hosting included. Your domain is registered in your own name and account; you pay the registrar directly.", "Professional design", "Hosting and maintenance", "WhatsApp chat support, 24/7", "Setup fee: PKR 22,500"] },
+        { type: 'ul', items: [`${PLAN_FACTS.launch.pages} pages`, "Hosting included. Your domain is registered in your own name and account; you pay the registrar directly.", "Professional design", "Hosting and maintenance", "WhatsApp chat support, 24/7", "Setup fee: PKR 22,500"] },
         { type: "h4", text: "Boost Plan (PKR 15,600/month)" },
-        { type: 'ul', items: ["Up to 30 pages", "1 blog post per month", "SEO optimization", "1 call a month to go through your report", "Monthly reports", "Setup fee: PKR 22,500"] },
+        { type: 'ul', items: [`${PLAN_FACTS.boost.pages} pages`, "1 blog post per month", "SEO optimization", "1 call a month to go through your report", "Monthly reports", "Setup fee: PKR 22,500"] },
         { type: "h4", text: "Growth Plan (PKR 27,000/month)" },
-        { type: 'ul', items: ["50–100 pages", "3 blog posts per month", "Dedicated marketing expert", "Monthly strategy calls", "Phone support and an emergency line", "Setup fee: PKR 22,500"] },
+        { type: 'ul', items: [`${PLAN_FACTS.growth.pages} pages`, "3 blog posts per month", "Dedicated marketing expert", "Monthly strategy calls", "Phone support and an emergency line", "Setup fee: PKR 22,500"] },
         { type: "h4", text: "Platinum Plan (PKR 55,000/month)" },
-        { type: 'ul', items: ["Unlimited pages and products", "10 blog posts per month", "20 social designs per month", "1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)", "Full team support", "Setup fee: PKR 140,000"] },
+        { type: 'ul', items: [`${PLAN_FACTS.platinum.pages} pages and products`, "10 blog posts per month", "20 social designs per month", "1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)", "Full team support", "Setup fee: PKR 140,000"] },
       ] },
       { heading: "Billing Cycle", blocks: [
         { type: "h3", text: "When You're Charged" },

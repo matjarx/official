@@ -1,4 +1,5 @@
 import { BUSINESS_PHONE_DISPLAY } from '@/lib/contact-details'
+import { SAVINGS_TABLES, DOMAIN_PKNIC_NOTE, UPGRADE_RULE, WHATSAPP_247 } from '@/lib/plans'
 // Full-fidelity content for the 5 plan pages, from files/matjarx_{launch,
 // boost,growth,platinum,custom}_plan_page.md — verbatim. plan-data.ts (the
 // original PLAN_DATA) stays as-is and still drives the compact hero/feature-
@@ -97,9 +98,7 @@ export const LAUNCH: StandardPlanDetail = {
   pricing: {
     setupFee: 'PKR 22,500', setupItems: ['Website design and setup', 'Domain registration', 'Email account setup', 'Content entry', 'Testing and launch'],
     monthlyFee: 'PKR 4,500', monthlyItems: ['Hosting and servers', 'Maintenance and updates', 'Security and backups', 'Support and assistance'],
-    savings: { headers: ['Payment Plan', 'Setup', 'Monthly', 'Annual Total', 'You Save'], rows: [
-      ['Monthly', '22,500', '4,500', '76,500', '-'], ['Annual (Pay Yearly)', '22,500', '45,000', '67,500', '9,000'], ['Two-Year (Pay Upfront)', '22,500', '81,000', '103,500', '27,000'],
-    ] },
+    savings: SAVINGS_TABLES.launch,
     notIncluded: ['Blog posts (add later)', 'SEO services (upgrade to Boost or Growth)', 'Social media management (upgrade to Growth)', 'Phone support (available on Growth and Platinum; Boost gets 1 call a month)', 'Marketing services (upgrade to Growth)'],
   },
   process: { title: 'How Your Website Gets Built', phases: [
@@ -111,11 +110,11 @@ export const LAUNCH: StandardPlanDetail = {
   faqs: [
     { q: 'How many pages are included?', a: 'Up to 10 professional pages. This typically includes:', items: ['Home page', 'About page', 'Services/Products page', 'Contact page', 'Blog page (optional)', 'FAQ page (optional)', '1-3 additional pages based on your needs'] },
     { q: 'Can I add pages later?', a: 'Yes. You add and edit pages yourself with the theme editor, and we show you how on your launch training call. If you want our team to make changes for you: Boost, Growth and Platinum all include unlimited done-for-you edits.' },
-    { q: 'What about the domain?', a: "Your domain is registered in your name, in your own account; you pay the registrar directly and we set it up. .pk domains are registered for 2 years at a time (PKNIC)." },
-    { q: 'Can I upgrade to a higher plan?', a: 'Yes, anytime. Upgrades take effect immediately and only change your monthly fee — no rebuild needed. The one exception is Growth → Platinum, which charges the PKR 117,500 setup difference.' },
+    { q: 'What about the domain?', a: `Your domain is registered in your name, in your own account; you pay the registrar directly and we set it up. ${DOMAIN_PKNIC_NOTE}` },
+    { q: 'Can I upgrade to a higher plan?', a: `Yes, anytime. ${UPGRADE_RULE}` },
     { q: 'Is hosting really included?', a: '100% included. No separate hosting fees. Everything is included:', items: ['Server costs', 'Email hosting', 'SSL certificate', 'Backups and security'] },
     { q: 'What if I need more email accounts?', a: '1 account is included. Additional email accounts are PKR 500/month each. Contact support to add.' },
-    { q: 'Do you offer phone support?', a: 'Not on Launch. WhatsApp chat is open 24/7. Phone support is included on Growth and Platinum; Boost gets 1 call a month to go through your report.' },
+    { q: 'Do you offer phone support?', a: `Not on Launch. ${WHATSAPP_247} Phone support is included on Growth and Platinum; Boost gets 1 call a month to go through your report.` },
     { q: 'Can I get blog posts with Launch?', a: 'No blog posts included. Launch is basic web presence. If you need blog posts, upgrade to Boost (1 blog/month) or Growth (3 blogs/month).' },
     { q: 'What if I cancel?', a: 'Cancel anytime. Provide 30 days written notice via email. Refund policy applies; setup fees are non-refundable once work starts.' },
     { q: 'Can I get a refund?', a: "The setup fee is refundable within 24 hours of payment if work hasn't started. Monthly fees aren't refundable once a billing cycle starts. You can cancel any time with 30 days' written notice." },
@@ -220,9 +219,7 @@ export const BOOST: StandardPlanDetail = {
     setupFee: 'PKR 22,500', setupItems: ['Website design and development', 'Domain and email setup', 'SEO configuration', 'Content entry', 'Launch and testing'],
     monthlyFee: 'PKR 15,600', monthlyItems: ['Hosting and servers', '1 monthly blog post (SEO content)', 'Ongoing SEO optimization', 'Maintenance and updates', 'Security and backups', 'Support and assistance', 'Phone support (1 call/month)'],
     blogNote: { included: '1 blog post/month', extra: 'PKR 3,500 each', whyMatters: ['Fresh content = better Google rankings', 'More pages = more ranking opportunities', 'Blog = lead generation machine', 'Establishes authority', 'Drives organic traffic'] },
-    savings: { headers: ['Payment Plan', 'Setup', 'Monthly', 'Annual Total', 'You Save'], rows: [
-      ['Monthly', '22,500', '15,600', '209,700', '-'], ['Annual (Pay Yearly)', '22,500', '156,000', '178,500', '31,200'], ['Two-Year (Pay Upfront)', '22,500', '280,800', '303,300', '93,600'],
-    ] },
+    savings: SAVINGS_TABLES.boost,
     notIncluded: ['Additional blog posts (available at PKR 3,500 each)', 'Advanced SEO services (upgrade to Growth)', 'Dedicated marketing manager (upgrade to Growth)', 'Additional phone calls (upgrade to Growth for unlimited phone support)', 'Social media management (available in Growth)'],
   },
   process: { title: 'How Your Website Gets Built', phases: [
@@ -344,9 +341,7 @@ export const GROWTH: StandardPlanDetail = {
   pricing: {
     setupFee: 'PKR 22,500', setupItems: ['Website design and development', 'Domain and email setup', 'Email marketing setup', 'Analytics and tracking setup', 'SEO configuration', 'Launch and optimization'],
     monthlyFee: 'PKR 27,000', monthlyItems: ['Premium hosting and servers', '3 professional blog posts', 'Complete SEO services', 'Monthly performance reports', 'Dedicated marketing expert', 'Monthly strategy calls', 'Phone support and an emergency line', 'Ongoing optimization and maintenance'],
-    savings: { headers: ['Payment Plan', 'Setup', 'Monthly', 'Annual Total', 'You Save'], rows: [
-      ['Monthly', '22,500', '27,000', '346,500', '-'], ['Annual (Pay Yearly)', '22,500', '270,000', '292,500', '54,000'], ['Two-Year (Pay Upfront)', '22,500', '486,000', '508,500', '162,000'],
-    ] },
+    savings: SAVINGS_TABLES.growth,
     notIncluded: [],
   },
   process: { title: 'How Your Growth Plan Gets Implemented', phases: [
@@ -471,9 +466,7 @@ export const PLATINUM: StandardPlanDetail = {
   pricing: {
     setupFee: 'PKR 140,000', setupItems: ['Custom e-commerce design', 'Domain and email setup', 'Payment gateway integration', 'Email marketing setup', 'Analytics and tracking setup', 'Initial product import', 'SEO configuration', 'Up to 10 business day build and launch'],
     monthlyFee: 'PKR 55,000', monthlyItems: ['Hosting and servers', '10 monthly blog posts', '20 monthly social designs', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)', 'Email marketing management', 'E-commerce maintenance', 'Inventory management support', 'Full team access', 'Account manager', 'Phone and email support'],
-    savings: { headers: ['Payment Plan', 'Setup', 'Monthly', 'Annual Total', 'You Save'], rows: [
-      ['Monthly', '140,000', '55,000', '800,000', '-'], ['Annual (Pay Yearly)', '140,000', '550,000', '690,000', '110,000'], ['Two-Year (Pay Upfront)', '140,000', '990,000', '1,130,000', '330,000'],
-    ] },
+    savings: SAVINGS_TABLES.platinum,
     notIncluded: [],
   },
   // Example case studies removed 13 Oct: none were real, named clients.

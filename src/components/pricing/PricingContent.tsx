@@ -17,6 +17,7 @@ import { trackEvent } from '@/lib/analytics'
 import { amount } from '@/lib/money'
 import { useCurrency } from '@/components/CurrencyProvider'
 import { ALL_PLANS } from '@/lib/plan-data'
+import { PLAN_FACTS } from '@/lib/plans'
 import { parsePkr } from '@/lib/currency'
 import type { PricingContentShape } from '@/lib/marketing-content'
 import { FaqList } from '@/components/FaqList'
@@ -38,7 +39,7 @@ export const COMPARE_GROUPS: { title: string; rows: [string, Cell, Cell, Cell, C
   { title: 'Done-for-you website', rows: [
     ['Multi-page website built by our team', 1, 1, 1, 1],
     ['Copywriting and image selection', 1, 1, 1, 1],
-    ['Custom domain and business email', '1 inbox', '5 inboxes', 'Unlimited', 'Unlimited'],
+    ['Custom domain and business email', `${PLAN_FACTS.launch.inboxes} inbox`, `${PLAN_FACTS.boost.inboxes} inboxes`, PLAN_FACTS.growth.inboxes, PLAN_FACTS.platinum.inboxes],
     ['Live in 7 days', 1, 1, 1, 1],
     ['No long-term contract', 1, 1, 1, 1],
   ] },
@@ -58,7 +59,7 @@ export const COMPARE_GROUPS: { title: string; rows: [string, Cell, Cell, Cell, C
   ] },
   { title: 'Concierge service', rows: [
     ['Live chat support', 1, 1, 1, 1],
-    ['Unlimited done-for-you edits', 0, 1, 1, 1],
+    [PLAN_FACTS.boost.edits, 0, 1, 1, 1],
     ['Phone support', 0, '1 call/mo', 1, 1],
     ['Named concierge, replies within 30 min', 0, 0, 1, 1],
   ] },
@@ -127,7 +128,7 @@ export const DEFAULT_PLAN_ROWS = [
     features: ['Built-for-you website or online store', 'Personalised design, made for your trade', 'Fast loading, structured to rank on Google', 'Ready in 7 days', 'Custom domain, or connect one you own', 'Professional business email address', 'Easy-to-use editor', '0% fees on sales and bookings', '1-on-1 launch and training call', 'Secure hosting and SSL certificate', 'No long-term contract'],
     bestFor: 'Perfect for: first-time builders and businesses testing the market.' },
   { ...ALL_PLANS.boost, base: 15600, setup: '22,500', cta: 'Choose Boost', theme: LIGHT_THEME, tag: '', inherits: 'Everything in Launch, plus:', href: appSignup('boost'),
-    features: ['5 business email addresses', 'Advanced SEO to rank on Google', 'Unlimited done-for-you edits', 'Live chat, lead forms and multimedia added for you', 'Promote products on Facebook and Instagram', '1 call a month to go through your report'],
+    features: ['5 business email addresses', 'Advanced SEO to rank on Google', PLAN_FACTS.boost.edits, 'Live chat, lead forms and multimedia added for you', 'Promote products on Facebook and Instagram', '1 call a month to go through your report'],
     why: 'Why Boost works: if your launch website is getting you started but you need more content, better search rankings, and advanced features to attract customers — Boost adds dedicated marketing content and SEO power to compete in your local market.',
     bestFor: 'Best for: restaurants wanting online menus, real estate agents expanding listings, service businesses building credibility, shops selling more products.' },
   { ...ALL_PLANS.growth, base: 27000, setup: '22,500', cta: 'Choose Growth', theme: DARK_THEME, tag: 'Most popular', inherits: 'Everything in Boost, plus:', href: appSignup('growth'),

@@ -7,6 +7,7 @@
 // rather than a fixed monthly fee.
 
 import { routes } from './routes'
+import { PLAN_FACTS } from '@/lib/plans'
 
 export type PlanKey = 'launch' | 'boost' | 'growth' | 'platinum' | 'custom'
 
@@ -85,9 +86,9 @@ export const PLAN_DATA: Record<PlanKey, {
     headline: 'More Pages, More SEO, More Growth',
     subhead: 'Everything in Launch, plus unlimited done-for-you edits, advanced SEO to rank on Google, and your products synced to Facebook and Instagram.',
     ctaLabel: 'Choose Boost',
-    heroTicks: ['Unlimited done-for-you edits', 'Advanced SEO', '1 support call a month'],
+    heroTicks: [PLAN_FACTS.boost.edits, 'Advanced SEO', '1 support call a month'],
     inherits: 'Everything in Launch, plus:',
-    features: ['5 business email addresses', 'Advanced SEO to rank on Google', 'Unlimited done-for-you edits', 'Live chat, lead forms and multimedia added for you', 'Sync your products to Facebook and Instagram', 'Google Maps listing created and verified', 'Review collection and replies', '1 support call a month to go through your report', 'Seasonal campaigns set up for you', 'Analytics and tracking connected'],
+    features: ['5 business email addresses', 'Advanced SEO to rank on Google', PLAN_FACTS.boost.edits, 'Live chat, lead forms and multimedia added for you', 'Sync your products to Facebook and Instagram', 'Google Maps listing created and verified', 'Review collection and replies', '1 support call a month to go through your report', 'Seasonal campaigns set up for you', 'Analytics and tracking connected'],
     forTitle: 'Boost is right if your website needs to work, not just exist',
     audiences: [
       { title: 'You change things often', body: "New stock, new prices, Ramzan offers, a seasonal banner. Message your concierge and it's done — unlimited, at no extra cost, with a reply within 30 minutes (Monday to Friday, 10am–8pm).", icon: ICONS.spark },
