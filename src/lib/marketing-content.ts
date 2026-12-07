@@ -200,17 +200,6 @@ export async function getContentOverride<T>(slug: string): Promise<T | null> {
 // rewrites. A non-blank admin value wins field by field; the sheet fills
 // the rest; the page's own default is the last resort. `h1` is the page's
 // visible heading, read by the page components from content.__seo.h1.
-//
-// NOTE (Dev Handoff v2, 1.2, 7 Dec 2026): seo-map.json still has entries
-// for the 4 blog slugs merged and 301'd in next.config.js (see
-// blog-data.ts). They're harmless -- the redirects intercept those paths
-// before this map is ever consulted -- but the sheet's "Metadata (all
-// pages)" tab should get their Status column set to "301" (gen-seo-
-// migration.py drops any row whose Status is 301/noindex/New-planned),
-// so the next regeneration cleans this up too. Not fixed by hand here:
-// unlike body-links.json, seo-map.json's keys are iterated directly as
-// page paths by scripts/seo/check-metadata.mjs, so an in-band comment
-// key would be read as a bogus path and fail that check.
 export type SeoOverride = { title?: string; description?: string; h1?: string }
 type SheetSeo = { slug: string | null; title: string; description: string; h1: string }
 const SHEET_BY_PATH = SEO_MAP as Record<string, SheetSeo>

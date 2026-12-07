@@ -20,7 +20,7 @@ OUT = ROOT / 'src/lib/generated/body-links.json'
 
 status_file = sys.argv[sys.argv.index('--status') + 1] if '--status' in sys.argv else None
 args = [a for a in sys.argv[1:] if not a.startswith('--') and a != status_file]
-CSV = Path(args[0] if args else '/seo-data/internal-links.csv')
+CSV = Path(args[0] if args else ROOT / 'seo-data/internal-links.csv')
 
 # The money pages named in spec group 5, item 4.
 MONEY = {'/', '/done-for-you-website', '/pricing', '/local-national-and-global-seo', '/growth-marketing-service',
