@@ -10,7 +10,7 @@ import { BUSINESS_PHONE_DISPLAY } from '@/lib/contact-details'
 export const HERO = {
   eyebrow: 'Videos',
   headline: 'Learn Why Small Businesses Choose MatjarX',
-  subhead: 'Check out these videos to understand how we help businesses get online fast, easy, and affordable.',
+  subhead: 'Short videos on getting your business online: what a good website needs, what it costs, and real client websites.',
 }
 
 export const INTRO = 'Video is the best way to understand MatjarX. Watch our library of educational and inspirational videos to see how we help small businesses solve "the website problem" and grow their online presence.'
@@ -109,12 +109,11 @@ export const CATEGORIES_BY_PURPOSE = [
 ]
 
 export const VIDEO_FAQS: [string, string][] = [
-  ['Where can I watch these videos?', 'All videos are available right here on this page, plus on our YouTube channel. You can also find many videos embedded throughout matjarx.com.'],
-  ["What if I don't have time to watch videos?", "That's fine — every page on our site has detailed written content explaining the same information. But videos are great if you're a visual learner or want to see the platform in action."],
-  ['Can I download these videos?', 'Some videos are available for download. Contact our support team at office@matjarx.com if you need specific videos for presentations or training.'],
-  ['Which video should I watch first?', 'Start with "Why Choose MatjarX? Websites Built for Pakistani Businesses" to get oriented, then watch the ones relevant to your situation — plan pricing, what a good website needs, or getting online in the first place.'],
-  ['Do you have comparison videos?', 'Yes — watch "Website Cost Comparison: DIY vs Agency vs MatjarX in Pakistan" for a direct, line-by-line comparison.'],
-  ['How often do you add new videos?', 'We add new videos regularly. Subscribe to our YouTube channel (@MatjarXPakistan) to stay updated on new content.'],
+  ['Where can I watch these videos?', 'Right here on this page, or on our YouTube channel, @MatjarXPakistan.'],
+  ['Which video should I watch first?', 'Start with "Why Choose MatjarX? Websites Built for Pakistani Businesses". Then watch the ones that fit you: getting online, what a good website needs, or costs and plans.'],
+  ['Do you have a cost comparison video?', 'Yes. "Website Cost Comparison: DIY vs Agency vs MatjarX in Pakistan" compares the three usual ways to get a website, line by line.'],
+  ["What if I don't have time to watch videos?", "That's fine. Our pricing page and blog cover the same topics in writing, or message us on WhatsApp, 24/7, and we'll answer your question directly."],
+  ['How often do you add new videos?', 'We add new videos regularly. Subscribe to our YouTube channel, @MatjarXPakistan, to see them first.'],
 ]
 
 /**

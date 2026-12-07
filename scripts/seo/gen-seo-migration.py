@@ -13,8 +13,12 @@ Why a migration at all: marketing_content.__seo overrides the title and
 description in code at request time, so changing code alone would leave
 every page that has a row (147 of them) showing the old values.
 
+The sheet CSV (first argument) is committed at seo-data/metadata-all-pages.csv --
+that's the source of truth now (see scripts/seo/README.md). The DB export
+(second argument) isn't committed: pull a fresh one each time you run this.
+
 Usage:
-  python3 -I scripts/seo/gen-seo-migration.py /seo-data/metadata-all-pages.csv /seo-data/supabase-export /seo-data
+  python3 -I scripts/seo/gen-seo-migration.py seo-data/metadata-all-pages.csv /seo-data/supabase-export /seo-data
 """
 import csv
 import json

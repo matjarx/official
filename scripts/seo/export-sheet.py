@@ -1,5 +1,13 @@
 """Export the tabs of the SEO spec workbook to CSV so the changes are reviewable.
 
+The v5 workbook (MatjarX_Structure_and_Keywords_v5.xlsx) is retired -- see
+scripts/seo/README.md. Its "Metadata (all pages)" and "Internal links" tabs
+are no longer exported here: those two CSVs are hand-maintained directly at
+seo-data/metadata-all-pages.csv and seo-data/internal-links.csv, which is
+now the source of truth gen-seo-migration.py and gen-body-links.py read.
+This script still covers the other tabs, for whatever workbook (or
+replacement) still holds them.
+
 Usage: python3 -I scripts/seo/export-sheet.py /seo-data/MatjarX_Structure_and_Keywords_v5.xlsx /seo-data
 """
 import csv
@@ -10,8 +18,6 @@ import openpyxl
 
 TABS = [
     'B. Redirects & technical',
-    'Metadata (all pages)',
-    'Internal links',
     'Pillars & clusters',
     'Pillars (revised)',
     'CRO & visual changes',

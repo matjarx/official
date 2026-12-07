@@ -227,12 +227,6 @@
   "description": "Local SEO for small businesses in Pakistan: Google Business Profile, Maps ranking, reviews, citations and local pages, explained step by step.",
   "h1": "Local SEO for small businesses in Pakistan: the 2026 guide"
  },
- "/blogs/mastering-ai-search-best-generative-ai-geo-training-courses": {
-  "slug": "blog/mastering-ai-search-best-generative-ai-geo-training-courses",
-  "title": "Best GEO & AI SEO Courses to Learn AI Search",
-  "description": "The best generative engine optimization and AI SEO courses, compared on depth, price and who they suit, from beginners to marketing teams.",
-  "h1": "Best GEO and AI SEO courses to learn AI search"
- },
  "/blogs/matjarx-complete-guide-small-business": {
   "slug": "blog/matjarx-complete-guide-small-business",
   "title": "How MatjarX Works: From Sign-Up to Live Website",
@@ -260,7 +254,7 @@
  "/blogs/set-up-tiktok-ads": {
   "slug": "blog/set-up-tiktok-ads",
   "title": "TikTok Ads in Pakistan: Budget, Setup & Results",
-  "description": "TikTok ads in Pakistan: minimum budget in PKR, how to set up your first campaign, targeting that works and when TikTok beats Facebook.",
+  "description": "TikTok ads in Pakistan: minimum budget, how to set up your first campaign, targeting that works and when TikTok beats Facebook.",
   "h1": "TikTok ads in Pakistan: budget, setup and results"
  },
  "/blogs/setup-easypaisa-business-website": {
@@ -284,7 +278,7 @@
  "/blogs/setup-sadapay-sadabiz-website": {
   "slug": "blog/setup-sadapay-sadabiz-website",
   "title": "SadaPay Business Account (SadaBiz): Sign Up Guide",
-  "description": "How to open a SadaPay business account (SadaBiz): who can apply, documents, fees, sign-up steps and how to accept SadaBiz payments on your website.",
+  "description": "How to open a SadaPay business account (SadaBiz): who can apply, documents, sign-up steps, and how customers pay you by Raast QR.",
   "h1": "SadaPay business account (SadaBiz): how to sign up"
  },
  "/blogs/tiktok-growth-limit-switch-business-account": {
@@ -344,7 +338,7 @@
  "/contact": {
   "slug": "contact",
   "title": "Contact MatjarX: WhatsApp, Phone & Office",
-  "description": "Talk to MatjarX on WhatsApp, phone or email about your website, SEO or marketing. Our team replies within one business day, usually much sooner.",
+  "description": "Talk to MatjarX on WhatsApp or phone, 24/7, about your website, SEO or marketing. Your concierge replies within 30 minutes, Monday to Friday.",
   "h1": "Talk to the MatjarX team"
  },
  "/done-for-you-website": {
@@ -409,9 +403,9 @@
  },
  "/help/seo-and-marketing": {
   "slug": "help/seo-and-marketing",
-  "title": "Seo and Marketing | MatjarX Help",
-  "description": "MatjarX help: seo and marketing. Step-by-step guides for clients, with screenshots, plus how to reach your concierge team on chat or WhatsApp.",
-  "h1": "Seo and Marketing"
+  "title": "SEO and Marketing | MatjarX Help",
+  "description": "MatjarX help: SEO and marketing. Step-by-step guides for clients, with screenshots, plus how to reach your concierge team on chat or WhatsApp.",
+  "h1": "SEO and Marketing"
  },
  "/help/website-editor": {
   "slug": "help/website-editor",
@@ -446,7 +440,7 @@
  "/plans/boost": {
   "slug": "plans/boost",
   "title": "Boost Plan: Website + Local SEO, Rs. 15,600/month | MatjarX",
-  "description": "Boost plan: a 20–30 page website plus local SEO and managed business profiles on Google and Maps, so nearby customers find you. Rs. 15,600/month + setup.",
+  "description": "Boost plan: a website of up to 30 pages plus local SEO and managed business profiles on Google and Maps, so nearby customers find you. Rs. 15,600/month + setup.",
   "h1": "Boost plan: your website plus local SEO and Google Maps"
  },
  "/plans/custom": {
@@ -458,7 +452,7 @@
  "/plans/growth": {
   "slug": "plans/growth",
   "title": "Growth Plan: SEO + Marketing Team, Rs. 27,000/mo | MatjarX",
-  "description": "Growth plan: a website of up to 50 pages, a dedicated growth team, a marketing plan, 3 blog posts a month and 1-on-1 sessions. Rs. 27,000/month + setup.",
+  "description": "Growth plan: a website of 50–100 pages, a dedicated growth team, a marketing plan, 3 blog posts a month and 1-on-1 sessions. Rs. 27,000/month + setup.",
   "h1": "Growth plan: a marketing team, not just a website"
  },
  "/plans/launch": {
@@ -475,9 +469,9 @@
  },
  "/pricing": {
   "slug": "pricing",
-  "title": "Website Price in Pakistan 2026: Plans & Packages | MatjarX",
-  "description": "Website price in Pakistan, made clear: Launch Rs. 4,500, Boost Rs. 15,600, Growth Rs. 27,000, Platinum Rs. 55,000 a month, plus setup. Compare every plan.",
-  "h1": "Website price in Pakistan: clear monthly plans, no surprises"
+  "title": "Website Packages in Pakistan 2026: Plans & Prices | MatjarX",
+  "description": "Website packages in Pakistan, made clear: Launch Rs. 4,500, Boost Rs. 15,600, Growth Rs. 27,000, Platinum Rs. 55,000 a month, plus setup. Compare every plan.",
+  "h1": "Website packages in Pakistan: clear monthly plans, no surprises"
  },
  "/templates": {
   "slug": "templates",
@@ -583,9 +577,9 @@
  },
  "/videos": {
   "slug": "videos",
-  "title": "Website Videos in Urdu: Build, Rank & Sell | MatjarX",
-  "description": "Short Urdu and English videos on getting your business online: website basics, Google ranking, online stores and social media, from the MatjarX team.",
-  "h1": "Videos on getting your business online, in Urdu and English"
+  "title": "Website Videos for Pakistani Businesses | MatjarX",
+  "description": "Short videos on getting your business online: website basics, pricing and plans, and real client websites, from the MatjarX team.",
+  "h1": "Short videos on getting your business online"
  },
  "/website-design-abbottabad": {
   "slug": "cities/abbottabad",
@@ -643,9 +637,9 @@
  },
  "/website-design-islamabad": {
   "slug": "cities/islamabad",
-  "title": "Website Development Company in Islamabad | MatjarX",
-  "description": "Website design and development in Islamabad, live in 7 business days from Rs. 4,500/month. Add local SEO and Google Maps with the Boost plan.",
-  "h1": "Website development company in Islamabad"
+  "title": "Website Design in Islamabad | Live in 7 Days | MatjarX",
+  "description": "Website design and development in Islamabad and Rawalpindi for professional services, consultants and corporates. Live in 7 business days.",
+  "h1": "Website design and development in Islamabad, live in 7 business days"
  },
  "/website-design-jacobabad": {
   "slug": "cities/jacobabad",
@@ -667,15 +661,15 @@
  },
  "/website-design-karachi": {
   "slug": "cities/karachi",
-  "title": "Website Development Company in Karachi | MatjarX",
-  "description": "Website design and development in Karachi, live in 7 business days from Rs. 4,500/month. Add local SEO and Google Maps with the Boost plan.",
-  "h1": "Website development company in Karachi: sites live in 7 business days"
+  "title": "Website Design in Karachi, Live in 7 Days | MatjarX",
+  "description": "Website design and development in Karachi, live in 7 business days. 5,000+ Karachi businesses online with MatjarX. Visit our Clifton office or start online.",
+  "h1": "Website design and development in Karachi, live in 7 business days"
  },
  "/website-design-lahore": {
   "slug": "cities/lahore",
-  "title": "Web Development Company in Lahore | MatjarX",
-  "description": "Website design and development in Lahore, live in 7 business days from Rs. 4,500/month. Add local SEO and Google Maps with the Boost plan.",
-  "h1": "Web development company in Lahore: sites live in 7 business days"
+  "title": "Website Design in Lahore | Live in 7 Days | MatjarX",
+  "description": "Website design and development in Lahore for trade, retail and services businesses. Live in 7 business days, with SEO and marketing from the same team.",
+  "h1": "Website design and development in Lahore, live in 7 business days"
  },
  "/website-design-larkana": {
   "slug": "cities/larkana",
