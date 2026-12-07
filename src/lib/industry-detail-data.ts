@@ -67,8 +67,8 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
     ] },
     plans: { title: 'Which Plan Fits Your Restaurant?', tiers: [
       { name: 'Launch Plan', audience: 'Basic online presence', items: ['5-10 pages', 'Menu display', 'Location and hours', 'Contact form'] },
-      { name: 'Boost Plan', audience: 'Growing restaurant', items: ['30 pages', 'Menu with photos', 'Reservations system', 'Blog for specials and updates', 'VIP phone support'], price: 'PKR 15,600/month' },
-      { name: 'Growth Plan', audience: 'Established restaurant', items: ['50 pages', 'Full menu management', 'Reservation system', 'Dedicated marketing expert', 'Monthly strategy calls', 'Blog posts and social media'], price: 'PKR 27,000/month' },
+      { name: 'Boost Plan', audience: 'Growing restaurant', items: ['30 pages', 'Menu with photos', 'Reservations system', 'Blog for specials and updates', '1 call a month to go through your report'], price: 'PKR 15,600/month' },
+      { name: 'Growth Plan', audience: 'Established restaurant', items: ['50 pages', 'Full menu management', 'Reservation system', 'Dedicated marketing expert', 'Monthly strategy calls', 'Blog posts and social media', 'Phone support and an emergency line'], price: 'PKR 27,000/month' },
       { name: 'Platinum Plan', audience: 'Multi-location or chain', items: ['Unlimited pages', 'Online ordering integration', 'Reservation system', 'Multiple location management', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)', 'Full team support'], price: 'PKR 55,000/month' },
     ] },
     gettingStarted: { title: 'Your Restaurant Online in 7 Days', steps: ['Choose your plan', 'Answer our restaurant questionnaire', 'Schedule launch call with our team', 'We build your website with menu setup', 'Review and approve', 'Launch!', 'Start getting customers'] },
@@ -83,7 +83,7 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
   },
 
   'real-estate': {
-    reality: { title: 'You’re Leaving Money On The Table', points: ['Buyers search online first — 90% of buyers start their search online, but your listings aren’t there', 'No central listing hub — your properties scattered across 5 different portals instead of one professional site', 'Missing lead generation — buyers interested in properties but no way to contact you directly', 'No mobile presence — buyers searching on phones can’t view or inquire about properties', 'Competitors have better websites — other agents’ websites are more professional, more complete, more effective', 'Manual follow-up only — every lead requires manual contact; leads slip through'] },
+    reality: { title: 'You’re Leaving Money On The Table', points: ['Buyers search online first — most buyers start their search online, but your listings aren’t there', 'No central listing hub — your properties scattered across 5 different portals instead of one professional site', 'Missing lead generation — buyers interested in properties but no way to contact you directly', 'No mobile presence — buyers searching on phones can’t view or inquire about properties', 'Competitors have better websites — other agents’ websites are more professional, more complete, more effective', 'Manual follow-up only — every lead requires manual contact; leads slip through'] },
     solution: { title: 'Your Properties. Your Rules. Your Leads.', points: ['24/7 Listing Showcase — all your properties displayed beautifully; buyers find you online anytime, anywhere', 'Property Search — buyers filter by price, location, bedrooms; they self-qualify, you get qualified leads only', 'Instant Inquiries — buyers interested in a property contact you directly from the listing, automatic email notifications', 'Mobile-Optimized — 100% of buyers browsing on phones see professional layouts, no zooming or scrolling headaches', 'Lead Magnet — capture buyers before they move to competitor websites, automatic lead database', 'Agent Credibility — professional website = professional agent, builds trust immediately'] },
     included: { title: 'Everything for Listing Success', sections: [
       { title: 'Property Listing Pages', blocks: [{ sub: [{ h: 'Complete listing details', items: ['Price (highlighted)', 'Location with Google Maps', 'Bedrooms, bathrooms, sq. ft.', 'Year built, property type', 'Lot size and amenities', 'HOA information', 'Tax information'] }, { h: 'Organized by status', items: ['Active listings', 'Coming soon', 'Sold (social proof)', 'Leasing properties'] }] }] },
@@ -109,11 +109,11 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
       { title: 'Social Media Integration', blocks: [{ items: ['Facebook property listings', 'Instagram photo galleries', 'Virtual tour sharing', 'Market update posts', 'Success story sharing'] }] },
     ] },
     plans: { title: 'Choose Your Level', tiers: [
-      { name: 'Boost Plan', audience: 'Solo agent', items: ['30 property listings', 'Agent profile', 'Search functionality', 'Blog for market updates', 'VIP phone support'], price: 'PKR 15,600/month' },
-      { name: 'Growth Plan', audience: 'Growing team', items: ['50 properties', 'Multiple agent profiles', 'Lead management', 'Dedicated marketing expert', 'Monthly strategy calls'], price: 'PKR 27,000/month' },
+      { name: 'Boost Plan', audience: 'Solo agent', items: ['Agent profile', 'Search functionality', 'Blog for market updates', '1 call a month to go through your report'], price: 'PKR 15,600/month' },
+      { name: 'Growth Plan', audience: 'Growing team', items: ['50 properties', 'Multiple agent profiles', 'Lead management', 'Dedicated marketing expert', 'Monthly strategy calls', 'Phone support and an emergency line'], price: 'PKR 27,000/month' },
       { name: 'Platinum Plan', audience: 'Brokerage or large team', items: ['Unlimited listings', 'Multiple agents', 'CRM integration', 'Lead distribution', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)'], price: 'PKR 55,000/month' },
     ] },
-    gettingStarted: { title: 'Your Real Estate Website in 7-14 Days', steps: ['Choose your plan', 'Provide property inventory', 'Setup agent profiles', 'Configure listing options', 'Property photos and details', 'Review and test', 'Launch!'] },
+    gettingStarted: { title: 'Your Real Estate Website in 7 Business Days (Platinum up to 10)', steps: ['Choose your plan', 'Provide property inventory', 'Setup agent profiles', 'Configure listing options', 'Property photos and details', 'Review and test', 'Launch!'] },
     faqs: [
       { q: 'Can I auto-update listings from MLS?', a: 'Yes! MLS integration available (pricing varies by MLS).' },
       { q: 'How do I capture buyer leads?', a: 'Automatic lead forms on each property. You get email notifications instantly.' },
@@ -126,7 +126,7 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
   },
 
   'clinics-and-healthcare': {
-    reality: { title: 'The Trust Factor', points: ['Professional websites build credibility — patients trust doctors with professional websites 3x more than those without', 'Online booking is expected — 60% of patients won’t call to book, they want to book online', 'Credentials matter — patients want to see your qualifications, board certifications, and experience upfront', '24/7 accessibility — new patients can find you, learn about your services, and book anytime', 'Competitive advantage — practices with websites attract more patients than those without'] },
+    reality: { title: 'The Trust Factor', points: ['Professional websites build credibility — a professional website is often a patient’s first impression of your practice', 'Online booking is expected — many patients would rather book online than call', 'Credentials matter — patients want to see your qualifications, board certifications, and experience upfront', '24/7 accessibility — new patients can find you, learn about your services, and book anytime', 'Competitive advantage — practices with websites attract more patients than those without'] },
     solution: { title: 'Streamlined Patient Experience', intro: 'Patient finds you online → learns about your services → sees doctor credentials → books appointment online → gets confirmation → shows up prepared.', points: ['Result: more booked appointments, better prepared patients, smoother practice.'] },
     included: { title: 'Everything Patients Expect', sections: [
       { title: 'Doctor & Specialist Profiles', blocks: [{ sub: [{ h: 'Complete credentials', items: ['Medical degree and school', 'Board certifications', 'Years of experience', 'Specializations', 'Languages spoken', 'Professional photo'] }, { h: 'Build patient trust', items: ['Published articles/research', 'Hospital affiliations', 'Awards and recognition', 'Patient testimonials', 'Approach to care philosophy'] }] }] },
@@ -152,11 +152,11 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
       { title: 'Email Engagement', blocks: [{ items: ['Welcome series for new patients', 'Health tips and updates', 'Appointment reminders', 'Seasonal health alerts', 'Wellness newsletters'] }] },
     ] },
     plans: { title: 'Choose Your Level', tiers: [
-      { name: 'Boost Plan', audience: 'Solo practitioner', items: ['Doctor profile', 'Service descriptions', 'Online appointment booking', 'Patient resources', 'VIP phone support'], price: 'PKR 15,600/month' },
-      { name: 'Growth Plan', audience: 'Growing practice', items: ['Multiple doctor profiles', 'Advanced appointment system', 'Patient portal', 'Email reminders', 'Dedicated marketing expert', 'Monthly strategy calls'], price: 'PKR 27,000/month' },
-      { name: 'Platinum Plan', audience: 'Multi-specialty clinic', items: ['Unlimited doctors', 'Advanced scheduling', 'Patient portal + messaging', 'Insurance integration', 'Lab results integration', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)'], price: 'PKR 55,000/month' },
+      { name: 'Boost Plan', audience: 'Solo practitioner', items: ['Doctor profile', 'Service descriptions', 'Online appointment booking', 'Patient resources', '1 call a month to go through your report'], price: 'PKR 15,600/month' },
+      { name: 'Growth Plan', audience: 'Growing practice', items: ['Multiple doctor profiles', 'Advanced appointment system', 'Email reminders', 'Dedicated marketing expert', 'Monthly strategy calls', 'Phone support and an emergency line'], price: 'PKR 27,000/month' },
+      { name: 'Platinum Plan', audience: 'Multi-specialty clinic', items: ['Unlimited doctors', 'Advanced scheduling', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)'], price: 'PKR 55,000/month' },
     ] },
-    gettingStarted: { title: 'Your Healthcare Website in 7-14 Days', steps: ['Choose your plan', 'Provide doctor credentials and bios', 'List services and specialties', 'Configure appointment system', 'Add patient resources and FAQs', 'Review and test', 'Launch!'] },
+    gettingStarted: { title: 'Your Healthcare Website in 7 Business Days (Platinum up to 10)', steps: ['Choose your plan', 'Provide doctor credentials and bios', 'List services and specialties', 'Configure appointment system', 'Add patient resources and FAQs', 'Review and test', 'Launch!'] },
     extras: [
       { title: 'Building Patient Trust Online', body: ['Medical Board Verification — state medical board license displayed, verification numbers, board certifications listed, no disciplinary history noted.', 'Accreditations & Affiliations — hospital affiliations, accredited facility certifications, professional memberships, research publications, academic appointments.', 'Patient Reviews — Google reviews integrated, Healthgrades ratings, WebMD ratings, verified patient testimonials, response to reviews (showing you care).', 'Patient privacy — privacy commitment visible, secure patient data handling, confidentiality assurance, encryption disclosure, data protection explained.', 'Professional Content — medical articles written by doctors, evidence-based information, links to peer-reviewed research, acknowledgment of latest treatments, continuing education commitment.'] },
       { title: 'Compliance & Security', body: ['Data Protection: daily backups, disaster recovery, security monitoring, threat detection, SSL/HTTPS encryption.'] },
@@ -199,8 +199,8 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
       { title: 'Content Marketing', blocks: [{ items: ['Styling guides', 'Hair care tips', 'Trending styles', 'Product recommendations', 'Makeup tutorials'] }] },
     ] },
     plans: { title: 'Choose Your Level', tiers: [
-      { name: 'Boost Plan', audience: 'Solo stylist or small salon', items: ['Service menu', 'Before/after gallery', 'Online booking', 'Stylist profile', 'VIP phone support'], price: 'PKR 15,600/month' },
-      { name: 'Growth Plan', audience: 'Growing salon', items: ['Multiple stylist profiles', 'Advanced booking system', 'Email reminders', 'Review management', 'Dedicated marketing expert'], price: 'PKR 27,000/month' },
+      { name: 'Boost Plan', audience: 'Solo stylist or small salon', items: ['Service menu', 'Before/after gallery', 'Online booking', 'Stylist profile', '1 call a month to go through your report'], price: 'PKR 15,600/month' },
+      { name: 'Growth Plan', audience: 'Growing salon', items: ['Multiple stylist profiles', 'Advanced booking system', 'Email reminders', 'Review management', 'Dedicated marketing expert', 'Phone support and an emergency line'], price: 'PKR 27,000/month' },
       { name: 'Platinum Plan', audience: 'Large salon or multi-location', items: ['Unlimited stylists', 'Advanced scheduling', 'Waitlist management', 'Loyalty program', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)', 'Gift card sales'], price: 'PKR 55,000/month' },
     ] },
     gettingStarted: { title: 'Your Salon Website in 7 Days', steps: ['Choose your plan', 'Provide stylist photos and bios', 'List services and pricing', 'Upload before/after photos', 'Setup appointment system', 'Add promotions', 'Launch!'] },
@@ -245,7 +245,7 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
     ] },
     plans: { title: 'Choose Your Level', tiers: [
       { name: 'Boost Plan', audience: 'Solo trainer or small gym', items: ['Trainer profiles', 'Class schedule', 'Membership info', 'Member testimonials'], price: 'PKR 15,600/month' },
-      { name: 'Growth Plan', audience: 'Growing gym', items: ['Multiple trainer profiles', 'Online class booking', 'Transformation gallery', 'Email reminders', 'Dedicated marketing expert'], price: 'PKR 27,000/month' },
+      { name: 'Growth Plan', audience: 'Growing gym', items: ['Multiple trainer profiles', 'Online class booking', 'Transformation gallery', 'Email reminders', 'Dedicated marketing expert', 'Phone support and an emergency line'], price: 'PKR 27,000/month' },
       { name: 'Platinum Plan', audience: 'Large gym or multi-location', items: ['Unlimited trainer profiles', 'Advanced booking system', 'Challenge management', 'Member referral program', 'Loyalty program', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)'], price: 'PKR 55,000/month' },
     ] },
     gettingStarted: { title: 'Your Gym Website in 7 Days', steps: ['Choose your plan', 'Provide trainer profiles and certifications', 'List all classes and schedules', 'Upload member transformation photos', 'Create membership pricing', 'Add facility photos', 'Launch!'] },
@@ -290,10 +290,10 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
     ] },
     plans: { title: 'Choose Your Level', tiers: [
       { name: 'Boost Plan', audience: 'Solo or small team', items: ['Project portfolio (30 projects)', 'Team credentials', 'Contact/quote form', 'Testimonials'], price: 'PKR 15,600/month' },
-      { name: 'Growth Plan', audience: 'Growing company', items: ['Project portfolio (50+ projects)', 'Case studies with timelines/budgets', 'Team profiles', 'Quote request system', 'Dedicated marketing expert'], price: 'PKR 27,000/month' },
+      { name: 'Growth Plan', audience: 'Growing company', items: ['Project portfolio (50+ projects)', 'Case studies with timelines/budgets', 'Team profiles', 'Quote request system', 'Dedicated marketing expert', 'Phone support and an emergency line'], price: 'PKR 27,000/month' },
       { name: 'Platinum Plan', audience: 'Large firm or multi-specialty', items: ['Unlimited project portfolio', 'Advanced case studies', 'Multi-team management', 'Quote automation', 'Lead scoring', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)'], price: 'PKR 55,000/month' },
     ] },
-    gettingStarted: { title: 'Your Construction Website in 7-14 Days', steps: ['Choose your plan', 'Gather project photos (before/during/after)', 'Provide team credentials and licenses', 'List services and specialties', 'Write project descriptions/case studies', 'Add client testimonials', 'Launch!'] },
+    gettingStarted: { title: 'Your Construction Website in 7 Business Days (Platinum up to 10)', steps: ['Choose your plan', 'Gather project photos (before/during/after)', 'Provide team credentials and licenses', 'List services and specialties', 'Write project descriptions/case studies', 'Add client testimonials', 'Launch!'] },
     faqs: [
       { q: 'How do I show confidential projects?', a: 'Use generic descriptions or client permission. Focus on work type and quality.' },
       { q: 'Should I show pricing?', a: 'Service-based pricing vague; project-specific quotes via contact form.' },
@@ -330,10 +330,10 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
     ] },
     plans: { title: 'Choose Your Level', tiers: [
       { name: 'Boost Plan', audience: 'Solo attorney', items: ['Attorney profile', 'Practice areas', 'Testimonials', 'Contact form'], price: 'PKR 15,600/month' },
-      { name: 'Growth Plan', audience: 'Growing firm', items: ['Multiple attorney profiles', 'Case results (with permission)', 'Legal resources/blog', 'Client portal', 'Email consultations', 'Dedicated marketing expert'], price: 'PKR 27,000/month' },
+      { name: 'Growth Plan', audience: 'Growing firm', items: ['Multiple attorney profiles', 'Case results (with permission)', 'Legal resources/blog', 'Client portal', 'Email consultations', 'Dedicated marketing expert', 'Phone support and an emergency line'], price: 'PKR 27,000/month' },
       { name: 'Platinum Plan', audience: 'Established firm', items: ['Unlimited attorney profiles', 'Advanced case results showcase', 'Matter management integration', 'Client portal', 'Lead scoring by case type', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)'], price: 'PKR 55,000/month' },
     ] },
-    gettingStarted: { title: 'Your Law Firm Website in 7-14 Days', steps: ['Choose plan', 'Provide attorney credentials and bios', 'List practice areas', 'Gather (anonymized) case results', 'Add client testimonials/reviews', 'Write practice area descriptions', 'Launch!'] },
+    gettingStarted: { title: 'Your Law Firm Website in 7 Business Days (Platinum up to 10)', steps: ['Choose plan', 'Provide attorney credentials and bios', 'List practice areas', 'Gather (anonymized) case results', 'Add client testimonials/reviews', 'Write practice area descriptions', 'Launch!'] },
     extras: [
       { title: 'Compliance & Ethics: We Understand Attorney Requirements', body: ['Bar Association Compliance: no misleading statements, confidentiality maintained, ethics rules followed, advertising restrictions honored, client references anonymized.'] },
     ],
@@ -362,7 +362,7 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
       { title: 'Promotions & Discounts', blocks: [{ items: ['Coupon codes', 'Percentage discounts', 'Fixed amount discounts', 'Bundle deals', 'Free shipping promotions', 'Seasonal sales'] }] },
     ] },
     featuresSpecific: { title: 'Built for Online Selling', sections: [
-      { title: 'SEO for Products', blocks: [{ items: ['Each product SEO optimized', 'Product keywords ranking', 'Google Shopping integration', 'Product schema markup', 'Rich snippets for products'] }] },
+      { title: 'SEO for Products', blocks: [{ items: ['Each product SEO optimized', 'Product keywords ranking', 'Facebook and Instagram product sync', 'Product schema markup', 'Rich snippets for products'] }] },
       { title: 'Email Marketing', blocks: [{ items: ['Abandoned cart recovery', 'New product announcements', 'Sale promotions', 'Customer retention campaigns', 'Upsell recommendations'] }] },
       { title: 'Analytics', blocks: [{ items: ['Sales dashboard', 'Product performance', 'Customer behavior', 'Conversion tracking', 'Revenue reports'] }] },
       { title: 'Customer Service', blocks: [{ items: ['Live chat for shopping help', 'Email support', 'FAQ section', 'Returns process', 'Warranty information'] }] },
@@ -372,11 +372,11 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
       { title: 'Product SEO', blocks: [{ items: ['Each product ranks for keywords', 'Long-tail keywords', 'High search intent', 'Conversion optimized'] }] },
       { title: 'Social Media Integration', blocks: [{ items: ['Instagram shopping', 'Facebook marketplace', 'TikTok commerce', 'Pinterest pins', 'YouTube product videos'] }] },
       { title: 'Email Campaigns', blocks: [{ items: ['Newsletter with new products', 'Abandonment recovery', 'Loyalty rewards', 'Birthday/anniversary offers', 'Seasonal promotions'] }] },
-      { title: 'Paid Ads', blocks: [{ items: ['Google Shopping campaigns', 'Facebook/Instagram ads', 'Retargeting ads', 'Audience targeting', 'ROI optimization'] }] },
+      { title: 'Paid Ads', blocks: [{ items: ['Facebook/Instagram ads', 'Retargeting ads', 'Audience targeting', 'ROI optimization'] }] },
     ] },
     plans: { title: 'Choose Your Level', tiers: [
       { name: 'Boost Plan', audience: 'Starting seller', items: ['Product catalog (30 products)', 'Shopping cart', 'Basic payment', 'Email marketing'], price: 'PKR 15,600/month' },
-      { name: 'Growth Plan', audience: 'Growing store', items: ['Product catalog (50+ products)', 'Advanced payment options', 'Email campaigns', 'Analytics dashboard', 'Dedicated marketing expert'], price: 'PKR 27,000/month' },
+      { name: 'Growth Plan', audience: 'Growing store', items: ['Product catalog (50+ products)', 'Advanced payment options', 'Email campaigns', 'Analytics dashboard', 'Dedicated marketing expert', 'Phone support and an emergency line'], price: 'PKR 27,000/month' },
       { name: 'Platinum Plan', audience: 'Established store', items: ['Unlimited products', 'Advanced payment integration', 'Shipping integration', 'Inventory management', 'Email automation', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)'], price: 'PKR 55,000/month' },
     ] },
     gettingStarted: { title: 'Your Online Store in 7 Days', steps: ['Choose plan', 'Gather product information and photos', 'Setup payment method', 'Add products to catalog', 'Configure shipping', 'Set pricing and promotions', 'Launch!'] },
@@ -417,7 +417,7 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
     ] },
     plans: { title: 'Choose Your Level', tiers: [
       { name: 'Boost Plan', audience: 'Solo planner', items: ['Event portfolio (30 events)', 'Service packages', 'Testimonials', 'Inquiry form'], price: 'PKR 15,600/month' },
-      { name: 'Growth Plan', audience: 'Growing business', items: ['Event portfolio (50+ events)', 'Advanced packages', 'Vendor network', 'Consultation booking', 'Email follow-up', 'Dedicated marketing expert'], price: 'PKR 27,000/month' },
+      { name: 'Growth Plan', audience: 'Growing business', items: ['Event portfolio (50+ events)', 'Advanced packages', 'Vendor network', 'Consultation booking', 'Email follow-up', 'Dedicated marketing expert', 'Phone support and an emergency line'], price: 'PKR 27,000/month' },
       { name: 'Platinum Plan', audience: 'Established firm', items: ['Unlimited event portfolio', 'Custom package management', 'Full vendor network', 'Lead tracking', 'Event booking system', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)'], price: 'PKR 55,000/month' },
     ] },
     gettingStarted: { title: 'Your Event Planner Website in 7 Days', steps: ['Choose plan', 'Gather past event photos', 'Organize by event type/style', 'Write service descriptions', 'Create package pricing', 'Gather client testimonials', 'Launch!'] },
@@ -425,7 +425,7 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
       { q: 'How do I protect client privacy?', a: 'Use client permission, blur faces if needed, focus on decor/design.' },
       { q: 'Should I show prices?', a: 'Yes! Transparency helps. Packages + price ranges reduce unqualified inquiries.' },
       { q: 'How many events should I showcase?', a: 'Start with 20-30 diverse events. Update quarterly with new work.' },
-      { q: 'Will this really get me more bookings?', a: 'Yes! Portfolio websites book 250%+ more events than those without.' },
+      { q: 'Will this really get me more bookings?', a: 'A strong portfolio is the single biggest driver of bookings for event planners — couples choose based on what they can see.' },
       { q: 'Can I showcase vendor partnerships?', a: 'Absolutely! It builds credibility and strengthens vendor relationships.' },
     ],
     closing: { title: 'Get Your Event Planner Website Now', body: 'Beautiful portfolio. Easy booking. Growing revenue.', cta: 'Launch Your Event Planner Website' },
@@ -458,7 +458,7 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
     ] },
     plans: { title: 'Choose Your Level', tiers: [
       { name: 'Boost Plan', audience: 'Solo shop or small team', items: ['Service menu + pricing', 'Online appointment booking', 'Testimonials', 'Email support'], price: 'PKR 15,600/month' },
-      { name: 'Growth Plan', audience: 'Growing business', items: ['Multiple technician profiles', 'Advanced pricing options', 'Customer testimonials', 'Maintenance tips blog', 'Email reminders', 'Dedicated marketing expert'], price: 'PKR 27,000/month' },
+      { name: 'Growth Plan', audience: 'Growing business', items: ['Multiple technician profiles', 'Advanced pricing options', 'Customer testimonials', 'Maintenance tips blog', 'Email reminders', 'Dedicated marketing expert', 'Phone support and an emergency line'], price: 'PKR 27,000/month' },
       { name: 'Platinum Plan', audience: 'Large shop or multi-bay', items: ['Unlimited services', 'Advanced scheduling', 'Technician assignment', 'Review management', 'Lead tracking', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)'], price: 'PKR 55,000/month' },
     ] },
     gettingStarted: { title: 'Your Auto Repair Website in 7 Days', steps: ['Choose plan', 'List all services offered', 'Research and set pricing', 'Gather technician info and certifications', 'Add customer testimonials', 'Write service descriptions', 'Launch!'] },
@@ -466,7 +466,7 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
       { q: 'Should I show all my pricing?', a: 'Yes! Transparency builds trust and attracts price-conscious customers.' },
       { q: 'What if prices vary by vehicle?', a: 'Show ranges. Customers understand repairs vary.' },
       { q: 'How do I get customer testimonials?', a: 'Request after repair completion. Most happy customers will provide.' },
-      { q: 'Will online booking really reduce no-shows?', a: 'Yes! Confirmation emails + reminders reduce no-shows 40-50%.' },
+      { q: 'Will online booking really reduce no-shows?', a: 'Yes! Confirmation emails and reminders meaningfully cut no-shows.' },
       { q: 'Can I show warranty information?', a: 'Absolutely! Shows confidence and protects customer.' },
     ],
     closing: { title: 'Get Your Auto Repair Website Now', body: 'Transparent pricing. Easy booking. Trustworthy service.', cta: 'Launch Your Auto Repair Website' },
@@ -501,10 +501,10 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
     ] },
     plans: { title: 'Choose Your Level', tiers: [
       { name: 'Boost Plan', audience: 'Starting wholesale', items: ['Product catalog (100+ products)', 'Wholesale pricing', 'Sample request form', 'Basic MOQ info'], price: 'PKR 15,600/month' },
-      { name: 'Growth Plan', audience: 'Growing manufacturer', items: ['Full product catalog', 'Advanced pricing tiers', 'Customization options', 'Bulk quote system', 'Email inquiries', 'Dedicated sales support'], price: 'PKR 27,000/month' },
+      { name: 'Growth Plan', audience: 'Growing manufacturer', items: ['Full product catalog', 'Advanced pricing tiers', 'Customization options', 'Bulk quote system', 'Email inquiries', 'Dedicated sales support', 'Phone support and an emergency line'], price: 'PKR 27,000/month' },
       { name: 'Platinum Plan', audience: 'Established supplier', items: ['Unlimited catalog management', 'Advanced wholesale pricing', 'EDI/API integration', 'Inventory management', 'Sample tracking', 'B2B analytics'], price: 'PKR 55,000/month' },
     ] },
-    gettingStarted: { title: 'Your B2B Clothing Website in 7-14 Days', steps: ['Choose plan', 'Gather product information and photos', 'Organize by category/type', 'Set wholesale pricing tiers', 'Define MOQ per product', 'Add sizing/fit guides', 'Launch!'] },
+    gettingStarted: { title: 'Your B2B Clothing Website in 7 Business Days (Platinum up to 10)', steps: ['Choose plan', 'Gather product information and photos', 'Organize by category/type', 'Set wholesale pricing tiers', 'Define MOQ per product', 'Add sizing/fit guides', 'Launch!'] },
     faqs: [
       { q: 'How do I set wholesale pricing?', a: 'Cost + margin typically 3-5x cost depending on industry. Volume discounts motivate larger orders.' },
       { q: 'Can I customize products?', a: 'Yes! Setup custom options, lead times, setup fees on website.' },
@@ -547,10 +547,10 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
     ] },
     plans: { title: 'Choose Your Level', tiers: [
       { name: 'Boost Plan', audience: 'Artisan starting wholesale', items: ['Product catalog (50+ products)', 'Leather quality info', 'Wholesale pricing', 'Sample request form'], price: 'PKR 15,600/month' },
-      { name: 'Growth Plan', audience: 'Growing leather business', items: ['Full product catalog', 'Advanced customization options', 'Artisan story showcase', 'Custom quote system', 'Email customization support', 'Dedicated sales support'], price: 'PKR 27,000/month' },
+      { name: 'Growth Plan', audience: 'Growing leather business', items: ['Full product catalog', 'Advanced customization options', 'Artisan story showcase', 'Custom quote system', 'Email customization support', 'Dedicated sales support', 'Phone support and an emergency line'], price: 'PKR 27,000/month' },
       { name: 'Platinum Plan', audience: 'Established manufacturer', items: ['Unlimited catalog', 'Advanced customization management', 'Production planning integration', 'Sample tracking system', 'Custom order management', 'B2B analytics', 'International buyer reach'], price: 'PKR 55,000/month' },
     ] },
-    gettingStarted: { title: 'Your Leather Goods B2B Website in 7-14 Days', steps: ['Choose plan', 'Photograph your product line', 'Document leather grades and specifications', 'Write artisan/company story', 'Set customization options and pricing', 'Define lead times and MOQs', 'Launch!'] },
+    gettingStarted: { title: 'Your Leather Goods B2B Website in 7 Business Days (Platinum up to 10)', steps: ['Choose plan', 'Photograph your product line', 'Document leather grades and specifications', 'Write artisan/company story', 'Set customization options and pricing', 'Define lead times and MOQs', 'Launch!'] },
     faqs: [
       { q: 'How do I show leather quality on a website?', a: 'Use close-up photos, include specs (tanning method, grade), offer sample requests, include certifications.' },
       { q: 'Should I offer all customization options?', a: 'Start with core options. Add more as capacity grows. Show lead times clearly.' },
