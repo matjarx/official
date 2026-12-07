@@ -3,7 +3,7 @@
 // two can't drift apart.
 
 import { escapeScriptHtml } from '@/lib/safe-script'
-import { youTubeId } from '@/components/videos/YouTubeEmbed'
+import { youTubeId } from '@/lib/youtube'
 import { ORGANIZATION_ID } from '@/lib/schema'
 
 type SchemaVideo = { title: string; body: string; url: string; uploadDate: string; duration: string }

@@ -8,7 +8,7 @@
 import { NextResponse } from 'next/server'
 import { getMergedContent } from '@/lib/marketing-content'
 import { VIDEO_SECTIONS, type VideoSection } from '@/lib/videos-data'
-import { youTubeId } from '@/components/videos/YouTubeEmbed'
+import { youTubeId } from '@/lib/youtube'
 
 export const revalidate = 60
 

@@ -46,7 +46,7 @@ function Collage() {
         </div>
       </div>
       <div className={s['collage-m']}>
-        <div className={s['shot-card']}><Image src="/redesign-2026/template-boutique-fashion.webp" alt="A real MatjarX template: a boutique fashion store's mobile homepage" width={170} height={210} /><span>The actual site we&apos;d build you</span></div>
+        <div className={s['shot-card']}><Image src="/redesign-2026/template-boutique-fashion.webp" alt="A real MatjarX template: a boutique fashion store's mobile homepage" width={170} height={210} priority /><span>The actual site we&apos;d build you</span></div>
         <div className={s['shot-card']}><Image src="/redesign-2026/template-salon.webp" alt="A real MatjarX template: a salon's mobile homepage" width={170} height={210} /><span>Then run social and ads on top of it</span></div>
         <div className={s['shot-card']}><Image src="/redesign-2026/template-beauty-brand.webp" alt="A real MatjarX template: a beauty brand's mobile homepage" width={170} height={210} /><span>One team, one connected result</span></div>
       </div>
