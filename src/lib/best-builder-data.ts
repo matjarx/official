@@ -9,8 +9,8 @@ import { routes } from './routes'
 
 export const HERO_STATS = [
   { value: '70,000+', label: 'websites built by our team' },
-  { value: '5–10 days', label: 'to launch' },
-  { value: '4.1 / 5', label: 'client rating' },
+  { value: '7 days', label: 'to launch' },
+  { value: '4.1', label: 'Great, on Trustpilot' },
   { value: '0%', label: 'commission on sales' },
 ]
 
@@ -19,15 +19,15 @@ export const COL_HEADS = ['MatjarX', 'Shopify', 'Wix', 'Squarespace', 'GoDaddy',
 type Row = [string, string, string, string, string, string, string]
 
 const ROWS: Row[] = [
-  ['Setup time', '5–10 days', '2–4 weeks', '1–2 weeks', '1–2 weeks', '1–2 weeks', '2–4 weeks'],
+  ['Setup time', '7 business days (Platinum up to 10)', '2–4 weeks', '1–2 weeks', '1–2 weeks', '1–2 weeks', '2–4 weeks'],
   ['Monthly cost', 'Rs. 4,500–55,000', 'USD, converts to Rs. 6,000+', 'USD, converts to Rs. 8,000+', 'USD, converts to Rs. 7,000+', 'USD, converts to Rs. 5,000+', 'Free + hosting, Rs. 3,000–10,000'],
   ['Local payments', 'JazzCash, Easypaisa, bank transfer', 'Limited, international focus', 'Limited', 'Limited', 'Limited', 'DIY via plugins'],
   ['SEO ranking', 'Native from day one', 'Manual setup required', 'Limited', 'Moderate', 'Limited', 'Strong, with plugins'],
-  ['Marketing team included', 'Yes', 'No', 'No', 'No', 'No', 'No'],
+  ['Marketing team included', 'Growth and Platinum only', 'No', 'No', 'No', 'No', 'No'],
   ['Domain included', 'Yes, first year', 'No', 'Yes', 'Yes', 'Varies', 'No'],
   ['Hosting included', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'No, separate cost'],
   ['Support', 'Pakistani team, WhatsApp/phone 24/7', 'Chat + email, global queue', 'Chat + email', 'Chat + email', 'Chat + email', 'Community forums'],
-  ['Realistic Year 1 cost (Rs.)', '76,500–800,000', '252,000–1,500,000+', '192,000–732,000', '174,000–704,000', '170,000–780,000', '338,000–968,000'],
+  ['Realistic Year 1 cost (Rs.)', '76,500–800,000 (Launch–Platinum)', '252,000–1,500,000+', '192,000–732,000', '174,000–704,000', '170,000–780,000', '338,000–968,000'],
 ]
 
 // "Bad" is judged per-row against what a Pakistani small business actually
@@ -54,8 +54,8 @@ export const MATRIX: { label: string; cells: MatrixCell[] }[] = ROWS.map((r) => 
 export const WIN_REASONS = [
   { title: 'Local payments', problem: "Shopify, Wix, Squarespace, GoDaddy and WordPress all lean on international payment gateways — Stripe, PayPal. Your Pakistani customers don't use those. They use JazzCash, Easypaisa, bank transfer.", solution: 'All three built in. Your customers pay the way they already pay. No friction, no abandoned carts.' },
   { title: 'PKR pricing', problem: "Every global platform charges in USD. You think in PKR. Currency fluctuations change your real cost every month — today's Rs. 6,000 is tomorrow's Rs. 7,000.", solution: 'Transparent PKR pricing. No surprises, no currency games.' },
-  { title: 'SEO from launch', problem: "Shopify, Wix and Squarespace need manual SEO setup. WordPress needs plugins. You don't rank for weeks or months.", solution: "Your site ranks from day one — the architecture is SEO-first. We report your results every month." },
-  { title: 'Marketing team included', problem: 'Global platforms are just platforms. Marketing is separate — hire an agency (Rs. 15,000–50,000/month) or do it yourself.', solution: 'Your monthly fee includes a dedicated marketing team: SEO, blogs, social posts, email campaigns. No extra hires, no extra cost.' },
+  { title: 'SEO from launch', problem: "Shopify, Wix and Squarespace need manual SEO setup. WordPress needs plugins. You don't rank for weeks or months.", solution: "Built for search from day one. Early movement in 1–3 months, meaningful growth in 3–6 months. No guarantees. We report your results every month." },
+  { title: 'Marketing team included', problem: 'Global platforms are just platforms. Marketing is separate — hire an agency (Rs. 15,000–50,000/month) or do it yourself.', solution: 'Growth and Platinum include a dedicated marketing team: SEO, blogs, social posts, email campaigns. No extra hires, no extra cost.' },
   { title: 'Pakistani support', problem: "Shopify, Wix and Squarespace support is global, English-only and impersonal — you wait in a queue and talk to someone who doesn't know your market.", solution: 'A real Pakistani team, in your timezone, who understand your customers. Personal support, not routed.' },
   { title: 'Lower total cost', problem: 'Global platforms look cheap (Rs. 2,000–8,000/month). Add apps, payment workarounds, marketing and the real cost is Rs. 15,000–60,000/month — plus you\'re still doing the marketing yourself or hiring an agency.', solution: "Transparent costs, everything included, no hidden fees or app subscriptions. Real Year 1 cost lower than Shopify or Wix once you count what they actually need." },
 ]
@@ -64,7 +64,7 @@ export const WIN_REASONS = [
 // kept as a distinct honest-fit section (not just MatjarX's pitch)
 // since it also states plainly when a competitor is the right call.
 export const CHOOSE_GUIDE = [
-  { name: 'MatjarX', points: ['Are a Pakistani small business (primary focus)', 'Want local payment support (JazzCash, Easypaisa)', 'Need SEO ranking quickly', 'Want marketing management included', 'Need a Pakistani support team', 'Want transparent, all-in-one pricing', 'Want to launch fast (5–10 days)', "Don't want to hire developers or agencies"], mine: true },
+  { name: 'MatjarX', points: ['Are a Pakistani small business (primary focus)', 'Want local payment support (JazzCash, Easypaisa)', 'Need SEO ranking quickly', 'Want marketing management included', 'Need a Pakistani support team', 'Want transparent, all-in-one pricing', 'Want to launch fast (7 business days)', "Don't want to hire developers or agencies"], mine: true },
   { name: 'Shopify', points: ['Are selling internationally, not just in Pakistan', 'Need enterprise-level e-commerce', 'Are comfortable with USD pricing and app costs', 'Have budget for an external marketing agency', 'Want access to millions of apps and integrations'] },
   { name: 'Wix', points: ['Want beautiful design without coding', "Don't need heavy e-commerce", 'Your budget is extremely tight', "Don't prioritise SEO ranking"] },
   { name: 'Squarespace', points: ['Are a creative professional — designer, photographer, writer', 'Prioritise visual storytelling over functionality', 'Have small e-commerce needs', 'Want premium aesthetics'] },
@@ -101,16 +101,16 @@ export const PLATFORM_PROFILES: PlatformProfile[] = [
     strengths: [
       'Local payments built in — JazzCash, Easypaisa, bank transfer, not just international gateways',
       'PKR pricing — no currency conversion headaches',
-      'Fast launch — 5–10 days, not months',
-      'Included marketing team — your site ranks, plus social media, email marketing and growth strategy',
+      'Fast launch — 7 business days, not months',
+      'Growth and Platinum include a marketing team — social media, email marketing and growth strategy',
       'Pakistani support — a real team, WhatsApp and phone 24/7, your timezone',
-      'SEO from day one — your site ranks immediately for local keywords',
+      'Built for search from day one — early movement in 1–3 months, meaningful growth in 3–6 months, no guarantees',
       'Organic growth model — rank in Google, reduce ad dependency',
       'Unlimited updates — all features included in the monthly fee',
     ],
     weaknesses: ['Limited to small–medium businesses, not enterprise', 'A Pakistani platform — best for Pakistan-focused businesses'],
     costLines: [], costTotal: 'Rs. 135,000–825,000 (setup + 12 months)',
-    chooseIf: ['You want a Pakistani-built solution', 'You need local payment support', 'You want your site ranking in Google within weeks', 'You want a team managing marketing alongside your site', "You don't want to hire developers or agencies"],
+    chooseIf: ['You want a Pakistani-built solution', 'You need local payment support', 'You want search built in from day one, with no ranking guarantees', 'You want a team managing marketing alongside your site', "You don't want to hire developers or agencies"],
   },
   {
     name: 'Shopify', tagline: 'Best for global e-commerce, but expensive for Pakistan',
@@ -236,7 +236,7 @@ export const VS_LINKS = [
 
 export const BEST_BUILDER_FAQS: [string, string][] = [
   ['So which website builder is actually best for a Pakistani business?', "If you want to build it yourself, Wix is the most capable and Squarespace the best-looking. But most small business owners we meet never finish a DIY site — not because the tools are bad, but because writing the copy and sourcing photos is the hard part. That's the gap MatjarX fills."],
-  ['Why is MatjarX cheaper than a DIY builder over a year?', "Because the entry price you see for a DIY builder isn't the real price. Add a custom domain, business email, apps for SEO and payments, and a marketing agency, and most businesses land well over Rs. 170,000 in year one — before their own time is counted. MatjarX's Year 1 cost (Rs. 76,500–800,000 depending on plan) is transparent and all-in from the start."],
+  ['Why is MatjarX cheaper than a DIY builder over a year?', "Because the entry price you see for a DIY builder isn't the real price. Add a custom domain, business email, apps for SEO and payments, and a marketing agency, and most businesses land well over Rs. 170,000 in year one — before their own time is counted. MatjarX's Year 1 cost (PKR 76,500–800,000, Launch to Platinum, monthly billing) is transparent and all-in from the start."],
   ['Do you support local payment methods?', "Yes. JazzCash, Easypaisa, PayFast and cash on delivery are built in, with 0% commission from us. Most international builders need a third-party plugin or don't support them at all."],
   ['Can I use Shopify in Pakistan?', "Yes, but without native local payment support — your customers pay through international gateways most don't use, and you'll need to hire a marketing agency separately. Real costs for a Pakistani business often exceed Rs. 250,000 in year one."],
   ['Does WordPress really need a developer?', 'For basic setup, no. But for customisation, scaling and fixing issues, most WordPress users end up hiring one — commonly adding Rs. 50,000–200,000 to the first year, on top of hosting, plugins and security tools.'],

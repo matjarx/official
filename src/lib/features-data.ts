@@ -20,7 +20,7 @@ export const FEATURE_GROUPS: Record<FeatureGroupKey, { label: string; title: str
       { title: 'Visual editor', plan: 'Every plan', body: 'Click any photo, heading or price and change it. Sections can be reordered, duplicated or switched off without touching code.', icon: 'M4 20h16M6 16 18 4l3 3L9 19H6z', ...TAG_LAUNCH },
       { title: 'Mobile-first layouts', plan: 'Every plan', body: "Every section is designed for a phone on 4G first, then widened for desktop — because that's how your customers actually arrive.", icon: 'M8 3.5h8v17H8zM11 18h2', ...TAG_LAUNCH },
       { title: 'Edits by us', plan: 'Boost, Growth, Platinum', body: "Message your concierge and it's done inside four working hours. New photos, a price change, a seasonal banner. Boost and Growth: edits by our team for the first 30 days. Platinum: unlimited edits.", icon: 'M12 3.2a8.7 8.7 0 0 0-7.4 13.3L3.4 21l4.6-1.2A8.7 8.7 0 1 0 12 3.2Z', ...TAG_BOOST },
-      { title: 'Custom design', plan: 'Platinum', body: "Designed from scratch in our own tool rather than adapted from a theme — for businesses whose catalogue or brand a template can't carry.", icon: 'M12 4l2.4 5.2 5.6.5-4.3 3.7 1.3 5.6L12 16l-5 3 1.3-5.6L4 9.7l5.6-.5Z', ...TAG_PLATINUM },
+      { title: 'Custom design', plan: 'Platinum', body: "Designed from scratch rather than adapted from a theme — for businesses whose catalogue or brand a template can't carry.", icon: 'M12 4l2.4 5.2 5.6.5-4.3 3.7 1.3 5.6L12 16l-5 3 1.3-5.6L4 9.7l5.6-.5Z', ...TAG_PLATINUM },
       { title: 'Custom HTML blocks', plan: 'Every plan', body: "Paste an embed, a tracking snippet or a third-party widget anywhere on the page when you need something we don't cover.", icon: 'm9 8-4 4 4 4M15 8l4 4-4 4', ...TAG_LAUNCH },
     ],
   },
@@ -29,7 +29,7 @@ export const FEATURE_GROUPS: Record<FeatureGroupKey, { label: string; title: str
     title: 'Selling and taking bookings',
     body: 'Products, bookings and local payments built into the platform — with no commission taken by us on anything you sell.',
     features: [
-      { title: 'Product catalogue', plan: 'Every plan', body: 'Products with variants, stock per variant, compare-at pricing, badges and collections. Up to 100 on Growth, unlimited on Platinum.', icon: 'M4 6h2.2l2.3 9.5h9L20 8H7M9.5 20a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z', ...TAG_LAUNCH },
+      { title: 'Product catalogue', plan: 'Every plan', body: 'Products with variants, stock per variant, compare-at pricing, badges and collections. Unlimited on every plan.', icon: 'M4 6h2.2l2.3 9.5h9L20 8H7M9.5 20a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z', ...TAG_LAUNCH },
       { title: 'Local payments', plan: 'Every plan', body: 'JazzCash, Easypaisa, PayFast and cash on delivery configured from day one, plus card payments where you need them.', icon: 'M4 6h16v12H4zM4 10h16M7 14h4', ...TAG_LAUNCH },
       { title: '0% commission', plan: 'Every plan', body: "We take nothing from your sales or bookings. You pay only your payment gateway's own processing fee.", icon: 'M7 17 17 7M8.5 8.5h.01M15.5 15.5h.01M5 12a7 7 0 1 1 14 0 7 7 0 0 1-14 0Z', ...TAG_LAUNCH },
       { title: 'Bookings and reservations', plan: 'Every plan', body: 'Tables, appointments or consultations, with confirmation to both sides and the booking pushed to your WhatsApp.', icon: 'M5 5.5h14v14H5zM5 10h14M9 3.5v4M15 3.5v4', ...TAG_LAUNCH },
@@ -56,7 +56,7 @@ export const FEATURE_GROUPS: Record<FeatureGroupKey, { label: string; title: str
     body: 'Domain, email, hosting, security and backups included and maintained. Nothing here is ever a separate invoice.',
     features: [
       { title: 'Custom domain', plan: 'Every plan', body: 'A .pk or .com registered in your name, or we connect one you already own and handle the DNS. It stays yours if you leave.', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM3.5 12h17M12 3.5c2.2 2.3 3.4 5.3 3.4 8.5S14.2 18.2 12 20.5', ...TAG_LAUNCH },
-      { title: 'Business email', plan: 'Every plan', body: 'you@yourbusiness.pk instead of a Gmail address. One mailbox on Launch, four on Boost and Growth, unlimited on Platinum.', icon: 'M4 6h16v12H4zM4 7l8 6 8-6', ...TAG_LAUNCH },
+      { title: 'Business email', plan: 'Every plan', body: 'you@yourbusiness.pk instead of a Gmail address. One mailbox on Launch, five on Boost, unlimited on Growth and Platinum.', icon: 'M4 6h16v12H4zM4 7l8 6 8-6', ...TAG_LAUNCH },
       { title: 'Hosting and SSL', plan: 'Every plan', body: 'Fast, secure hosting with a certificate included and renewed automatically. No separate hosting bill to manage or forget.', icon: 'M12 3.5 4.5 6.5v5c0 4.4 3.1 7.6 7.5 9 4.4-1.4 7.5-4.6 7.5-9v-5Z', ...TAG_LAUNCH },
       { title: 'Daily backups', plan: 'Every plan', body: "A restore point every day, kept for 30 days. If something breaks, we roll it back — you don't need to know how.", icon: 'M12 6.5V3.5l4 3-4 3v-3a5.5 5.5 0 1 0 5.5 5.5M4.5 12A7.5 7.5 0 0 0 12 19.5', ...TAG_LAUNCH },
       { title: 'Analytics and tracking', plan: 'Boost +', body: 'Google Analytics, Search Console, Tag Manager, Meta Pixel and TikTok tracking connected and verified for you.', icon: 'M4 18V9M9.5 18V5M15 18v-6M20.5 18v-9', ...TAG_BOOST },
@@ -94,5 +94,5 @@ export const FEATURES_FAQ: [string, string][] = [
   ['Can I switch a feature on later?', 'Yes. Bookings, a store, a blog or a gallery can be added at any time. If the feature belongs to a higher plan, upgrading applies immediately and we only charge the difference.'],
   ["What if I need something not listed here?", "Ask us. Some things we already build and haven't listed; others we'll quote as custom work on Platinum. If it isn't sensible for your business, we'll say so rather than sell it to you."],
   ['Do features work on mobile?', "Every one of them. The editor, the store, bookings and the dashboard are all designed for a phone first — most of our clients run their business from one."],
-  ['Are there limits on products or pages?', 'Launch and Boost cover a normal small-business site comfortably. Growth handles around 100 products; Platinum is unlimited on both products and pages.'],
+  ['Are there limits on products or pages?', 'No product limits on any plan. Pages: up to 10 on Launch, up to 30 on Boost, 50–100 on Growth, unlimited on Platinum.'],
 ]
