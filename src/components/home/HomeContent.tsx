@@ -90,7 +90,7 @@ const REVIEWS = [
 ]
 
 const DIY_POINTS = ['Give you a toolbox, but not a ready-to-use website', 'Require technical skills you may not have', 'Consume hours of your valuable time', 'Result in amateur-looking sites']
-const AGENCY_POINTS = ['Can be expensive (Rs. 50,000–200,000+)', 'You still have to learn how to manage your site afterward', 'Long timelines (weeks or months)', 'Ongoing dependency on the agency for changes']
+const AGENCY_POINTS = ['Can be expensive (from about Rs. 25,000 for a small business website)', 'You still have to learn how to manage your site afterward', 'Long timelines (weeks or months)', 'Ongoing dependency on the agency for changes']
 
 const BUILT_WITH = [
   ['Built-for-you website', 'Custom design and content tailored for your business'],
@@ -119,7 +119,7 @@ const WHY_CHOOSE = [
   { title: 'Grow Your Business with Ease', pitch: 'Your all-in-one solution to attract and convert customers.', body: "MatjarX isn't just a website builder—it's your complete business toolkit. From online sales to customer bookings to reputation management, we give you the tools to turn visitors into customers.", icon: 'M12 4l2.4 5.2 5.6.5-4.3 3.7 1.3 5.6L12 16l-5 3 1.3-5.6L4 9.7l5.6-.5Z' },
   { title: 'Save Time and Reduce Costs', pitch: 'Save yourself the time and frustration of building your own website. Save the cost of hiring an expensive agency.', body: 'MatjarX provides the solution for small business: agency-like quality at the price of a DIY platform, with a team here to help you build your online presence. No learning curves. No expensive retainers. Just results.', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 8v4.5l3 2' },
   { title: 'Reach New Customers Effortlessly', pitch: 'Whether you sell products or offer services, MatjarX makes it easy for your business to get found online.', body: 'This starts with your website and extends to your online reviews, social media, and ranking on Google. Our team works with you so that you can attract visitors and convert them into customers.', icon: 'M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM16 16l4.5 4.5' },
-  { title: 'Sell Anywhere, Anytime', pitch: 'Our websites are built with powerful e-commerce tools.', body: 'Multi-item shopping carts, flexible shipping, collection management, and multiple payment methods (JazzCash, EasyPaisa, SadaPay, PayFast, credit cards). Automatically sync your shop with Google Shopping, Facebook Marketplace, and Instagram Shopping, making it easy for shoppers to find and buy from you.', icon: 'M4 6h2.2l2.3 9.5h9L20 8H7M9.5 20a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Zm7.5 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z' },
+  { title: 'Sell Anywhere, Anytime', pitch: 'Our websites are built with powerful e-commerce tools.', body: 'Multi-item shopping carts, flexible shipping, collection management, and multiple payment methods (JazzCash, EasyPaisa, SadaPay, PayFast, credit cards). Sync your products to Facebook and Instagram, making it easy for shoppers to find and buy from you.', icon: 'M4 6h2.2l2.3 9.5h9L20 8H7M9.5 20a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Zm7.5 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z' },
   { title: 'Accept Bookings Seamlessly', pitch: 'Allow customers to book your services 24/7/365.', body: 'Get notified instantly by email, SMS, or WhatsApp when you have a new booking. Manage your bookings through your Business Hub. Sync MatjarX appointments with your calendar or connect a third-party booking solution to your MatjarX website.', icon: 'M5 5.5h14v14H5zM5 10h14M9 3.5v4M15 3.5v4' },
   { title: 'Strengthen Your Brand', pitch: 'A custom domain, business email accounts, professional design, five-star reviews, and social media posts to make you stand out.', body: 'Manage your reputation across trusted platforms and review sites from one place. Making your brand look more professional is only a few clicks away.', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM3.5 12h17M12 3.5c2.2 2.3 3.4 5.3 3.4 8.5S14.2 18.2 12 20.5' },
   { title: 'Accelerate Business Growth', pitch: 'Need help with marketing but not sure where to start?', body: 'MatjarX offers an affordable 1-on-1 Growth Plan to launch your online marketing, social media advertising, SEO, and online reputation management. Benefit from the experience of digital marketing professionals just like the big brands do.', icon: 'M4 18V9M9.5 18V5M15 18v-6M20.5 18v-9' },
@@ -128,10 +128,10 @@ const WHY_CHOOSE = [
 
 export const DEFAULT_FAQ_DATA = [
   { question: 'How does it actually work?', answer: 'Pick a plan and check out. You fill in a short questionnaire about your business, our team builds the whole site in seven days, then we launch it with you on a live call and show you how to edit it yourself.' },
-  { question: 'Which plan is right for me?', answer: 'Launch gets you online with a professional site, domain, email and hosting. Boost adds unlimited edits done by us for the first 30 days, advanced SEO and selling on Google, Facebook and Instagram. Growth is the one most businesses settle on — it adds a dedicated team, monthly 1-on-1 marketing sessions and 3 blog posts written for you every month. Platinum is a fully custom build for serious e-commerce.' },
-  { question: 'Can I edit the website myself afterwards?', answer: "Yes. Every site comes with our own editor — change photos, text, prices and products from any device, no technical skill needed. Boost and Growth include edits by our team for the first 30 days, and Platinum includes unlimited edits." },
-  { question: 'Are hosting, domain and email included?', answer: 'Yes, in every plan: a custom domain (or connect one you already own), matching business email, fast secure hosting and an SSL certificate. There are no separate charges for these.' },
-  { question: "What if I don't like the website?", answer: "You review and approve the design before it goes live, and we make adjustments then. After launch you can edit it yourself. Boost and Growth include edits by our team for the first 30 days, and Platinum includes unlimited edits. The setup fee itself isn't refundable once work has started, but there's no long-term contract: cancel your plan at any time with 30 days' notice." },
+  { question: 'Which plan is right for me?', answer: 'Launch gets you online with a professional site, domain, email and hosting. Boost adds unlimited done-for-you edits, advanced SEO and selling on Facebook and Instagram. Growth is the one most businesses settle on — it adds a dedicated team, monthly 1-on-1 marketing sessions and 3 blog posts written for you every month. Platinum is a fully custom build for serious e-commerce.' },
+  { question: 'Can I edit the website myself afterwards?', answer: "Yes. Every site comes with our own editor — change photos, text, prices and products from any device, no technical skill needed. Boost, Growth and Platinum all include unlimited done-for-you edits." },
+  { question: 'Are hosting, domain and email included?', answer: 'Hosting is included in every plan. Your domain is registered in your name, in your own account; you pay the registrar directly and we set it up. Matching business email is included too, at no separate charge.' },
+  { question: "What if I don't like the website?", answer: "You review and approve the design before it goes live, and we make adjustments then. After launch you can edit it yourself. Boost, Growth and Platinum all include unlimited done-for-you edits. The setup fee itself isn't refundable once work has started, but there's no long-term contract: cancel your plan at any time with 30 days' notice." },
   { question: 'Do you work with businesses outside Pakistan?', answer: 'Yes — we serve clients across the Gulf as well. Pricing is quoted in AED for UAE, Saudi and Qatar businesses, and your concierge works your time zone.' },
 ]
 
@@ -173,13 +173,13 @@ const DARK_PLAN_THEME = {
 // page) are layered on here, same as HomeMobileContent already does.
 const PLAN_ROWS: { name: string; pitch: string; price: string; setup: string; cta: string; theme: typeof LIGHT_PLAN_THEME; tag: string; href: string; features: string[] }[] = [
   { ...ALL_PLANS.launch, cta: 'Choose Launch', theme: LIGHT_PLAN_THEME, tag: '', href: appSignup('launch'),
-    features: ['Multi-page site, written for you', 'Domain + 1 business email', 'Google Business Profile set up', 'Live chat support'] },
+    features: ['Multi-page site, written for you', 'Your own domain + 1 business email', 'Google Business Profile set up', 'WhatsApp chat support, 24/7'] },
   { ...ALL_PLANS.boost, cta: 'Choose Boost', theme: LIGHT_PLAN_THEME, tag: '', href: appSignup('boost'),
-    features: ['Everything in Launch', '4 business emails', 'Unlimited edits for 30 days, done by us', 'Advanced SEO + custom logo', 'Sell on Google, Facebook, Instagram'] },
+    features: ['Everything in Launch', '5 business emails', 'Unlimited done-for-you edits', 'Advanced SEO', 'Sell on Facebook, Instagram'] },
   { ...ALL_PLANS.growth, cta: 'Choose Growth', theme: DARK_PLAN_THEME, tag: 'Most popular', href: appSignup('growth'),
     features: ['Everything in Boost', 'Dedicated growth team', 'Monthly 1-on-1 marketing session', '3 blog posts a month'] },
   { ...ALL_PLANS.platinum, cta: 'Talk to us', theme: PREMIUM_PLAN_THEME, tag: '', href: appSignup('platinum'),
-    features: ['Everything in Growth', 'Custom design in our own tool', 'Full webstore, unlimited products', 'Subscriptions & digital products', 'Multi-seat bookings'] },
+    features: ['Everything in Growth', 'Custom design', 'Full webstore, unlimited products', 'Subscriptions & digital products', 'Multi-seat bookings'] },
 ]
 
 // /home-mobile (a noindex design-review surface, not the canonical page)
@@ -368,7 +368,7 @@ export default function HomeContent({ content = DEFAULT_CONTENT }: { content?: H
                   </span>
                 ))}
               </div>
-              <span style={{ marginTop: 8, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 700, fontSize: 15, color: dark ? 'var(--terracotta-light)' : '#8A5B3C' }}>{inText('Rs. 420,000')}–{inText('Rs. 840,000')} + upkeep</span>
+              <span style={{ marginTop: 8, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 700, fontSize: 15, color: dark ? 'var(--terracotta-light)' : '#8A5B3C' }}>From {inText('Rs. 25,000')} + upkeep</span>
             </div>
             <div style={{ padding: '30px 28px', borderRadius: 22, background: 'var(--navy)', display: 'flex', flexDirection: 'column', gap: 12, boxShadow: '0 24px 50px rgba(var(--navy-rgb), 0.28)' }}>
               <span style={{ fontSize: 12, letterSpacing: '1.6px', textTransform: 'uppercase', color: 'var(--butter)', fontWeight: 600 }}>Option three</span>

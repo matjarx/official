@@ -7,6 +7,7 @@
 // rather than a fixed monthly fee.
 
 import { routes } from './routes'
+import { PLAN_FACTS } from '@/lib/plans'
 
 export type PlanKey = 'launch' | 'boost' | 'growth' | 'platinum' | 'custom'
 
@@ -65,12 +66,12 @@ export const PLAN_DATA: Record<PlanKey, {
     ],
     compareWith: 'Boost',
     compareTitle: 'Launch gets you online. Boost keeps you growing.',
-    compareBody: 'If you expect to change your site regularly, or you want to be found on Google rather than just be findable, Boost is the better value — it adds unlimited done-for-you edits for the first 30 days and advanced SEO.',
+    compareBody: 'If you expect to change your site regularly, or you want to be found on Google rather than just be findable, Boost is the better value — it adds unlimited done-for-you edits and advanced SEO.',
     deltas: [
-      { label: 'Launch: 1 business email — Boost: 4', icon: ICONS.plus, ink: 'var(--moss-light)' },
-      { label: 'Launch: you make your own edits — Boost: unlimited edits done by us for the first 30 days', icon: ICONS.plus, ink: 'var(--moss-light)' },
+      { label: 'Launch: 1 business email — Boost: 5', icon: ICONS.plus, ink: 'var(--moss-light)' },
+      { label: 'Launch: you make your own edits — Boost: unlimited done-for-you edits', icon: ICONS.plus, ink: 'var(--moss-light)' },
       { label: 'Launch: Google Business Profile — Boost: advanced SEO and Maps', icon: ICONS.plus, ink: 'var(--moss-light)' },
-      { label: 'Launch: live chat support — Boost: VIP phone support', icon: ICONS.plus, ink: 'var(--moss-light)' },
+      { label: 'Launch: WhatsApp chat 24/7 — Boost: WhatsApp chat 24/7, plus 1 call a month', icon: ICONS.plus, ink: 'var(--moss-light)' },
     ],
     otherHref: routes.plan('boost'), otherLabel: 'See the Boost plan',
     faqs: [
@@ -83,16 +84,16 @@ export const PLAN_DATA: Record<PlanKey, {
   boost: {
     tag: 'Hands off, once it is live', tagBg: 'rgba(198,203,138,0.4)', tagLine: 'rgba(198,203,138,0.7)', tagInk: '#3D4A16', tagDot: 'var(--olive)',
     headline: 'More Pages, More SEO, More Growth',
-    subhead: 'Everything in Launch, plus unlimited edits done by our team for the first 30 days, advanced SEO to rank on Google, and your products promoted across Google, Facebook and Instagram.',
+    subhead: 'Everything in Launch, plus unlimited done-for-you edits, advanced SEO to rank on Google, and your products synced to Facebook and Instagram.',
     ctaLabel: 'Choose Boost',
-    heroTicks: ['Unlimited done-for-you edits (first 30 days)', 'Advanced SEO', 'VIP phone support'],
+    heroTicks: [PLAN_FACTS.boost.edits, 'Advanced SEO', '1 support call a month'],
     inherits: 'Everything in Launch, plus:',
-    features: ['4 business email addresses', 'Advanced SEO to rank on Google', 'Unlimited done-for-you edits (first 30 days)', 'Live chat, lead forms and multimedia added for you', 'Promote products on Google, Facebook and Instagram', 'Google Maps listing created and verified', 'Review collection and replies', 'VIP phone support', 'Seasonal campaigns set up for you', 'Analytics and tracking connected'],
+    features: ['5 business email addresses', 'Advanced SEO to rank on Google', PLAN_FACTS.boost.edits, 'Live chat, lead forms and multimedia added for you', 'Sync your products to Facebook and Instagram', 'Google Maps listing created and verified', 'Review collection and replies', '1 support call a month to go through your report', 'Seasonal campaigns set up for you', 'Analytics and tracking connected'],
     forTitle: 'Boost is right if your website needs to work, not just exist',
     audiences: [
-      { title: 'You change things often', body: "New stock, new prices, Ramzan offers, a seasonal banner. Message your concierge and it's done inside four working hours — unlimited, at no extra cost.", icon: ICONS.spark },
+      { title: 'You change things often', body: "New stock, new prices, Ramzan offers, a seasonal banner. Message your concierge and it's done — unlimited, at no extra cost, with a reply within 30 minutes (Monday to Friday, 10am–8pm).", icon: ICONS.spark },
       { title: 'You want to be found on Google', body: 'Advanced on-page SEO, a verified Maps listing and steady review collection. This is what turns a website into an enquiry source.', icon: ICONS.search },
-      { title: 'You sell across channels', body: 'Your products syndicated to Google Shopping, Facebook and Instagram, kept in step with your site automatically.', icon: ICONS.shop },
+      { title: 'You sell across channels', body: 'Your products synced to Facebook and Instagram, kept in step with your site automatically.', icon: ICONS.shop },
     ],
     compareWith: 'Growth',
     compareTitle: 'Boost manages your presence. Growth actively grows it.',
@@ -105,8 +106,8 @@ export const PLAN_DATA: Record<PlanKey, {
     ],
     otherHref: routes.plan('growth'), otherLabel: 'See the Growth plan',
     faqs: [
-      ['What counts as an edit?', "Anything on your site: text, photos, prices, a new section, a seasonal banner, a new product range. For the first 30 days there's no cap and no per-change fee. After that, major structural changes may carry additional fees."],
-      ['How fast are edits done?', 'Your concierge replies within four working hours and most changes are live the same day. Larger requests get a stated timeline up front.'],
+      ['What counts as an edit?', 'Anything on your site: text, photos, prices, a new section, a seasonal banner, a new product range. Unlimited, with no cap and no per-change fee for ordinary edits.'],
+      ['How fast are edits done?', 'Your concierge replies within 30 minutes (Monday to Friday, 10am–8pm) and tells you when each change will be done. Most small edits are quick; bigger changes are scheduled with you.'],
       ['Is the SEO work ongoing?', "Yes. On-page optimisation, technical fixes, Maps and review management continue every month — it isn't a one-off setup."],
       ['What does Boost add over Launch?', "Launch gets you online. Boost means you never think about the site again — we make the edits, we do the SEO, and your products go out across Google, Facebook and Instagram."],
     ],
@@ -118,7 +119,7 @@ export const PLAN_DATA: Record<PlanKey, {
     ctaLabel: 'Choose Growth',
     heroTicks: ['Dedicated growth team', 'Monthly 1-on-1 session', 'Content written for you'],
     inherits: 'Everything in Boost, plus:',
-    features: ['Dedicated VIP growth team', 'A marketing plan built for your business', '1-on-1 monthly marketing sessions', '3 blog posts written for you every month', 'Advice on email, social, ads, SEO and reputation', 'Ads advice from your growth team', 'Monthly SEO audit report', 'Competitor insight for your city and category', 'Reputation management', 'Advanced e-commerce features'],
+    features: ['Dedicated growth team', 'A marketing plan built for your business', '1-on-1 monthly marketing sessions', '3 blog posts written for you every month', 'Advice on email, social, ads, SEO and reputation', 'Ads advice from your growth team', 'Monthly SEO audit report', 'Competitor insight for your city and category', 'Reputation management', 'Phone support and an emergency line', 'Advanced e-commerce features'],
     forTitle: 'Growth is right if the website is working and you want more',
     audiences: [
       { title: 'You have demand and want more', body: "Enquiries are coming in and you want to increase them deliberately — with a plan, a budget and someone accountable for the result.", icon: ICONS.chart },
@@ -129,10 +130,10 @@ export const PLAN_DATA: Record<PlanKey, {
     compareTitle: 'Growth grows your business. Platinum rebuilds it from scratch.',
     compareBody: "Growth runs on our themes, tuned for your brand. If you need a fully custom design, a full webstore with unlimited products, subscriptions or multi-seat bookings, that's Platinum.",
     deltas: [
-      { label: 'Growth: theme-based design — Platinum: custom design in our own tool', icon: ICONS.plus, ink: 'var(--moss-light)' },
+      { label: 'Growth: theme-based design — Platinum: custom design', icon: ICONS.plus, ink: 'var(--moss-light)' },
       { label: 'Growth: advanced store — Platinum: full webstore, unlimited products', icon: ICONS.plus, ink: 'var(--moss-light)' },
       { label: 'Growth: bookings — Platinum: multi-seat bookings and subscriptions', icon: ICONS.plus, ink: 'var(--moss-light)' },
-      { label: 'Growth: 4 business emails — Platinum: unlimited', icon: ICONS.plus, ink: 'var(--moss-light)' },
+      { label: 'Growth: unlimited business emails — Platinum: unlimited business emails', icon: ICONS.plus, ink: 'var(--moss-light)' },
     ],
     otherHref: routes.plan('platinum'), otherLabel: 'See the Platinum plan',
     faqs: [
@@ -145,11 +146,11 @@ export const PLAN_DATA: Record<PlanKey, {
   platinum: {
     tag: '', tagBg: 'rgba(244,242,174,0.5)', tagLine: 'rgba(244,242,174,0.8)', tagInk: '#3D3A08', tagDot: '#8A7A12',
     headline: 'A Custom Store, Built To Scale',
-    subhead: 'Everything in Growth, plus a fully custom design created in our own tool, a complete webstore with unlimited products, subscriptions, digital goods and multi-seat bookings, plus social media management.',
+    subhead: 'Everything in Growth, plus a fully custom design, a complete webstore with unlimited products, subscriptions, digital goods and multi-seat bookings, plus social media management.',
     ctaLabel: 'Talk to us about Platinum',
     heroTicks: ['Fully custom design', 'Unlimited products', 'Unlimited edits'],
     inherits: 'Everything in Growth, plus:',
-    features: ['Custom design built in our own tool', 'Full webstore built for you', 'Social media management', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)', 'Unlimited products and unlimited edits', 'Sell subscriptions and digital products', 'Manage multi-seat bookings', 'Unlimited business email addresses', 'Enhanced marketing integrations', 'Direct line to our build team', 'Quarterly business review', 'Priority build and support queue'],
+    features: ['Custom design', 'Full webstore built for you', 'Social media management', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)', 'Unlimited products and unlimited edits', 'Sell subscriptions and digital products', 'Manage multi-seat bookings', 'Unlimited business email addresses', 'Enhanced marketing integrations', 'Direct line to our build team', 'Quarterly business review', 'Priority build and support queue', 'Phone support and an emergency line'],
     forTitle: "Platinum is right if a theme can't carry your business",
     audiences: [
       { title: 'You run real e-commerce', body: 'Hundreds of products, variants, bundles and stock to keep straight. You need a store designed around your catalogue, not fitted to a template.', icon: ICONS.shop },
@@ -160,7 +161,7 @@ export const PLAN_DATA: Record<PlanKey, {
     compareTitle: 'Not sure you need Platinum yet?',
     compareBody: "Most businesses should start on Growth and move up when the catalogue or the booking rules outgrow a theme. We'll tell you honestly which side of that line you're on — Platinum is a considerably larger setup fee.",
     deltas: [
-      { label: 'Start on Growth if your catalogue is under 100 products', icon: ICONS.dash, ink: 'rgba(226,236,245,0.5)' },
+      { label: 'Start on Growth if a theme still fits your catalogue', icon: ICONS.dash, ink: 'rgba(226,236,245,0.5)' },
       { label: 'Start on Growth if bookings are single-seat', icon: ICONS.dash, ink: 'rgba(226,236,245,0.5)' },
       { label: 'Choose Platinum for subscriptions or digital products', icon: ICONS.check, ink: 'var(--moss-light)' },
       { label: 'Choose Platinum when the design has to be yours alone', icon: ICONS.check, ink: 'var(--moss-light)' },
@@ -168,7 +169,7 @@ export const PLAN_DATA: Record<PlanKey, {
     otherHref: routes.plan('growth'), otherLabel: 'See the Growth plan',
     faqs: [
       ['Why is the setup fee higher?', 'Because nothing is templated. Discovery, custom design, a bespoke store build and data migration are all included in the Rs. 140,000 — an agency would quote several times that.'],
-      ['How long does a Platinum build take?', 'Four to six weeks typically, depending on catalogue size. We give you a dated schedule before you commit, not an estimate.'],
+      ['How long does a Platinum build take?', 'Up to 10 business days typically, depending on catalogue size. We give you a dated schedule before you commit, not an estimate.'],
       ['Can you migrate an existing store?', 'Yes — products, customers, orders and URL redirects, so your Google rankings follow you across.'],
       ['Do I still get unlimited edits?', 'Yes, and a direct line to the team that built your store rather than a general queue.'],
     ],

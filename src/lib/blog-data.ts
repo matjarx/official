@@ -995,7 +995,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { t: "h", text: "Will automation feel impersonal to customers?" },
       { t: "p", text: "Not if messages are friendly and simple, like a human reply." },
       { t: "h", text: "Can I integrate payments through WhatsApp?" },
-      { t: "p", text: "Yes, MatjarX can connect your website checkout and payment links to WhatsApp messages." },
+      { t: "p", text: "Not as a built-in checkout feature. You can share order confirmations and payment links over WhatsApp manually, and your concierge can help you set up a simple process for it." },
       { t: "h", text: "Conclusion: Automate Your Business with WhatsApp" },
       { t: "p", text: "WhatsApp automation helps your business:" },
       { t: 'l', items: ["Handle queries instantly and efficiently", "Convert leads into sales more effectively", "Engage and retain customers seamlessly"] },

@@ -76,12 +76,12 @@ export const DFY: ServiceDetail = {
       { sub: [{ h: 'SSL Certificate & Security', items: ['SSL certificate (the "lock" showing your site is secure)', 'Automatically renewed — no action needed', 'Fast, secure hosting on premium servers', 'Daily backups of all your data', 'SSL on every site, plus security and platform updates.'] }] },
     ] },
     { title: '💰 E-Commerce Ready', blocks: [
-      { sub: [{ h: 'Unlimited Sales with 0% Commission', items: ['Shopping cart built into your website', 'Unlimited products (no restrictions on inventory)', 'Multiple payment methods: credit/debit cards, PayPal, JazzCash, EasyPaisa, SadaPay, PayFast', '0% MatjarX commission on every sale (you keep 100%)', 'Secure order processing', 'Automatic order notifications'] }] },
-      { sub: [{ h: 'Advanced E-Commerce Features', items: ['Product variations (sizes, colors, options)', 'Inventory management system', 'Buy now, pay later functionality', 'Discounts and promotional codes', 'Automatic Google Shopping integration', 'Facebook and Instagram shopping integration'] }] },
+      { sub: [{ h: 'Unlimited Sales with 0% Commission', items: ['Shopping cart built into your website', 'Unlimited products (no restrictions on inventory)', 'Multiple payment methods: credit/debit cards, JazzCash, EasyPaisa, SadaPay, PayFast', '0% MatjarX commission on every sale (you keep 100%)', 'Secure order processing', 'Automatic order notifications'] }] },
+      { sub: [{ h: 'Advanced E-Commerce Features', items: ['Product variations (sizes, colors, options)', 'Inventory management system', 'Buy now, pay later functionality', 'Discounts and promotional codes', 'Facebook and Instagram shopping integration'] }] },
     ] },
     { title: '📅 Booking System', blocks: [
       { sub: [{ h: 'Take Appointments 24/7/365', items: ['Online booking system ready from day one', 'Customers book anytime (even when you’re sleeping)', '2-step confirmation process (reduces no-shows)', 'Email reminders to customers', 'Calendar sync (your calendar stays updated automatically)'] }] },
-      { sub: [{ h: 'Business Hub Integration', items: ['View all bookings in one place', 'Send SMS or email reminders', 'Connect third-party booking systems if you prefer', 'Appointment management on desktop or mobile'] }] },
+      { sub: [{ h: 'Business Hub Integration', items: ['View all bookings in one place', 'Send email reminders (SMS available as a custom feature)', 'Connect third-party booking systems if you prefer', 'Appointment management on desktop or mobile'] }] },
     ] },
     { title: '📱 Easy-to-Use Editor', blocks: [
       { sub: [{ h: 'User-Friendly Website Editor', items: ['No coding or technical knowledge required', 'Edit text, images, and content anytime', 'Add new pages, products, or blog posts', 'Update opening hours, pricing, or promotions', 'One-click design changes for different looks'] }] },
@@ -193,8 +193,7 @@ export const SEO: ServiceDetail = {
   ] },
   faqs: { title: 'Everything You Need to Know', items: [
     { q: 'How long does it take to rank on Google Maps and Google Search?', a: 'Timeline depends on competition and keyword difficulty. We report your results every month.' },
-    { q: 'Will my business definitely rank #1?', a: 'Probably, yes — most local businesses don’t do SEO at all. If competitors aren’t optimizing, ranking #1 is achievable in 2-3 months. If there’s strong local competition, we aim for top 3-5. We’ll be honest about difficulty during our initial audit.' },
-    { q: 'Do you guarantee results?', a: 'We can’t guarantee specific rankings (no ethical SEO company can). We guarantee we’ll implement comprehensive local SEO best practices and track progress monthly.' },
+    { q: 'Do you guarantee results?', a: 'Built for search from day one. Early movement in 1–3 months, meaningful growth in 3–6 months. No guarantees — we implement comprehensive local SEO best practices and track progress monthly.' },
     { q: 'What’s the difference between Local SEO and regular SEO?', a: 'Local SEO optimizes to rank in a specific geographic area (Google Business Profile, Maps, local keywords). Regular SEO ranks nationally or globally for broader keywords. We do both.' },
     { q: 'Can you help if I already have reviews?', a: 'Absolutely — we migrate your existing reviews to your new Google Business Profile, continue collecting more, respond to all reviews professionally, and showcase them on your website.' },
     { q: 'What if my business doesn’t have a physical location?', a: 'If you serve customers at their locations, we set up your service area on Google Business Profile for "near me" visibility without a storefront. If you’re fully online, we optimize your website for keywords and focus on national/global SEO instead.' },
@@ -212,7 +211,7 @@ export const CONCIERGE: ServiceDetail = {
     { title: 'You Request a Change', body: 'Email, chat, or phone call.' },
     { title: 'We Execute', body: 'Our team updates, designs, or builds what you need.' },
     { title: 'You Review', body: 'See the changes and request adjustments if needed.' },
-    { title: 'It’s Live', body: 'Once approved, your updates go live immediately. Typical turnaround: 2-5 business days.' },
+    { title: 'It’s Live', body: 'Once approved, your updates go live. Your concierge tells you when each change will be done — most small edits are quick, bigger changes are scheduled with you.' },
   ] },
   included: { title: 'Discover MatjarX Magic: The Rich Multimedia Service', sections: [
     { title: 'Photo & Video Galleries', blocks: [{ items: ['Photo Sliders — showcase products or portfolio with elegant image transitions', 'Advanced Photo Galleries — organize by category, lightbox effects, full-screen viewing', 'Before & After Sliders — transformation galleries for salons, gyms, construction', 'Logo Banners — display trusted brand partnerships and client logos', 'Brand & Partner Sliders — rotate through partner and sponsor logos', 'Image Banners, Accordions, Carousels — multiple layout options', 'Flip Cards — hover-activated cards revealing team bios or product info', 'Image Hotspots — click on areas of an image to reveal information'] }] },
@@ -230,7 +229,7 @@ export const CONCIERGE: ServiceDetail = {
     { title: 'Track Visitor Interactions', lines: ['Google Analytics — comprehensive visitor tracking', 'Hotjar — heatmaps and recordings', 'Google AdSense — monetize your website', 'Facebook Pixel — retargeting for Facebook ads', 'HubSpot Tracking — CRM-integrated visitor and lead tracking', 'Google Tag Manager — centralized tag management'] },
     { title: 'Convert Visitors Into Customers', lines: ['Mailchimp Integration — capture emails and auto-add subscribers', 'Email Capture (Embedded) — simple signup forms', 'Email Capture (With Button) — pop-up capture on click, scroll or exit intent'] },
     { title: 'Live Chat With Customers', lines: ['Intercom — chat platform with visitor tracking and chatbots', 'Freshdesk — full helpdesk and chat solution', 'Facebook Messenger — chat via Messenger app', 'Click to Call Button — one-click phone dialing'] },
-    { title: 'What Else Can We Add?', lines: ['PayPal Donate Button', 'Age Verification', 'Accessibility Tool', 'Member Login Areas', 'Appointment Booking Integrations (Calendly, Acuity)', 'Inventory Management', 'Affiliate Marketing Tools', 'Custom API Integrations', 'Have a specific request? Ask us — if it’s technically possible, we can build it.'] },
+    { title: 'What Else Can We Add?', lines: ['Age Verification', 'Accessibility Tool', 'Member Login Areas', 'Appointment Booking Integrations (Calendly, Acuity)', 'Inventory Management', 'Affiliate Marketing Tools', 'Custom API Integrations', 'Have a specific request? Ask us — if it’s technically possible, we can build it.'] },
   ] },
   testimonials: { items: [
     { quote: 'MatjarX’s Concierge Service has been invaluable. I can focus on running my business while the team keeps my website fresh, updated, and optimized. No more delays, no more technical headaches.', name: 'Farah K., Business Owner, Karachi' },
@@ -242,13 +241,13 @@ export const CONCIERGE: ServiceDetail = {
     { h: 'Content Freshness', items: ['Update outdated information', 'Refresh testimonials and reviews', 'Update photos with new content', 'Ensure all links work', 'Update seasonal content', 'Archive old promotions'] },
     { h: 'SEO & Marketing', items: ['Update SEO content based on keyword performance', 'Refresh meta tags for search optimization', 'Monitor ranking progress', 'Update internal links', 'Add new blog content (Growth/Platinum)', 'Optimize for new keywords'] },
     { h: 'Feature Management', items: ['Monitor integrations for issues', 'Update third-party tool connections', 'Ensure all forms and systems work', 'Test checkout and payment systems', 'Monitor analytics and tracking'] },
-    { h: '✨ Agency-Level Support, Without Agency Cost', items: ['Experienced designers and developers on your team', 'Rapid response times (24-48 hours typical)', 'No 50% project markup, no long-term contracts', 'No dependency on one person, no surprise charges'] },
+    { h: '✨ Agency-Level Support, Without Agency Cost', items: ['Experienced designers and developers on your team', 'WhatsApp chat open 24/7 — your concierge replies within 30 minutes, Monday to Friday, 10am–8pm', 'No 50% project markup, no long-term contracts', 'No dependency on one person, no surprise charges'] },
     { h: '🎯 Focus on Your Business, Not Your Website', items: ['Stop worrying about updates, technical issues, security, backups', 'Start focusing on growing your business, serving customers, marketing and sales'] },
   ] },
-  access: { title: 'Speak With Us in Real Time', channels: ['Live Chat — Instant messaging Mon-Fri 9am-8pm (24/7 for Platinum)', 'Email — detailed requests with screenshots and descriptions', `Phone — ${BUSINESS_PHONE_DISPLAY} (24/7)`, 'WhatsApp — message us directly for quick updates, 24/7', 'Business Hub — submit requests through your dashboard with history tracking', 'Growth Members get a point of contact who understands your business. Platinum Members get a dedicated Concierge Manager who proactively suggests improvements.'] },
+  access: { title: 'Speak With Us in Real Time', channels: ['WhatsApp — open 24/7 for quick updates; your concierge replies within 30 minutes, Monday to Friday, 10am–8pm', 'Email — detailed requests with screenshots and descriptions', `Phone — ${BUSINESS_PHONE_DISPLAY} (Growth and Platinum, 24/7; Boost: 1 call a month to go through your report)`, 'Business Hub — submit requests through your dashboard with history tracking', 'Growth Members get a point of contact who understands your business. Platinum Members get a dedicated Concierge Manager who proactively suggests improvements.'] },
   faqs: { title: 'Everything You Need to Know About Website Management', items: [
     { q: 'What counts as an edit? Are there limits?', a: 'Edits done by our team, as agreed in your plan: anything on your website (text, images, design, features, integrations).' },
-    { q: 'How long does it take to make changes?', a: 'Typical turnaround: 2-5 business days depending on complexity. Simple text edits: 24 hours. Image updates: 1-2 days. New page creation: 3-5 days. Complex integrations: 5-10 days. Growth and Platinum members are prioritized.' },
+    { q: 'How long does it take to make changes?', a: 'Your concierge replies within 30 minutes (Monday to Friday, 10am–8pm) and tells you when each change will be done. Most small edits are quick; bigger changes are scheduled with you.' },
     { q: 'Is concierge service worth it?', a: 'Yes, if you don’t have time to manage your website, aren’t comfortable with technical updates, need frequent updates, or want a professional managing your online presence. For most owners, the time saved alone pays for itself.' },
     { q: 'Can you help with my website design refresh?', a: 'Absolutely — logo and branding updates, color scheme changes, layout modernization, mobile optimization, conversion-focused redesigns, from small tweaks to full redesigns.' },
     { q: 'What if I’m not satisfied with an edit?', a: 'We’ll redo it. If an edit doesn’t meet your expectations, we revise until you’re happy.' },
@@ -293,7 +292,7 @@ export const GROWTH: ServiceDetail = {
       { p: 'On Growth, your team advises you on ads. Ad campaign management comes with the Platinum plan (1 campaign included; more on a custom plan).' },
     ] },
     { title: 'E-Commerce & Multi-Channel Sales', blocks: [
-      { sub: [{ h: 'Facebook, Instagram & Google Shopping Setup', items: ['Sync your product catalog with Facebook, Instagram, and Google', 'Automatic product feed management', 'Multiple platform listings from one inventory', 'Real-time inventory updates'] }] },
+      { sub: [{ h: 'Facebook & Instagram Shopping Setup', items: ['Sync your product catalog to Facebook and Instagram', 'Automatic product feed management', 'Multiple platform listings from one inventory', 'Real-time inventory updates'] }] },
     ] },
     { title: 'Reputation Management: Be A 5-Star Business', blocks: [
       { p: '92% of consumers read reviews before choosing a business.' },

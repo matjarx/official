@@ -17,6 +17,7 @@ import { trackEvent } from '@/lib/analytics'
 import { amount } from '@/lib/money'
 import { useCurrency } from '@/components/CurrencyProvider'
 import { ALL_PLANS } from '@/lib/plan-data'
+import { PLAN_FACTS } from '@/lib/plans'
 import { parsePkr } from '@/lib/currency'
 import type { PricingContentShape } from '@/lib/marketing-content'
 import { FaqList } from '@/components/FaqList'
@@ -25,7 +26,7 @@ import { seoH1 } from '@/lib/seo-h1'
 import BodyLinks from '@/components/BodyLinks'
 import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
-export const DEFAULT_HERO_TICKS = ['Done-for-you service', '5-star support', 'No hidden costs']
+export const DEFAULT_HERO_TICKS = ['Done-for-you service', 'Real people on WhatsApp, 24/7', 'No hidden costs']
 
 type Cell = 1 | 0 | string
 const YES = { mark: '✓', color: 'var(--olive)' }
@@ -38,7 +39,7 @@ export const COMPARE_GROUPS: { title: string; rows: [string, Cell, Cell, Cell, C
   { title: 'Done-for-you website', rows: [
     ['Multi-page website built by our team', 1, 1, 1, 1],
     ['Copywriting and image selection', 1, 1, 1, 1],
-    ['Custom domain and business email', '1 inbox', '4 inboxes', '4 inboxes', 'Unlimited'],
+    ['Custom domain and business email', `${PLAN_FACTS.launch.inboxes} inbox`, `${PLAN_FACTS.boost.inboxes} inboxes`, PLAN_FACTS.growth.inboxes, PLAN_FACTS.platinum.inboxes],
     ['Live in 7 days', 1, 1, 1, 1],
     ['No long-term contract', 1, 1, 1, 1],
   ] },
@@ -58,9 +59,9 @@ export const COMPARE_GROUPS: { title: string; rows: [string, Cell, Cell, Cell, C
   ] },
   { title: 'Concierge service', rows: [
     ['Live chat support', 1, 1, 1, 1],
-    ['Unlimited done-for-you edits', 0, 'First 30 days', 'First 30 days', 1],
-    ['VIP phone support', 0, 1, 1, 1],
-    ['Named concierge, replies in 4 hours', 0, 0, 1, 1],
+    [PLAN_FACTS.boost.edits, 0, 1, 1, 1],
+    ['Phone support', 0, '1 call/mo', 1, 1],
+    ['Named concierge, replies within 30 min', 0, 0, 1, 1],
   ] },
   { title: 'Growth marketing service', rows: [
     ['Marketing plan for your business', 0, 0, 1, 1],
@@ -83,17 +84,18 @@ export const DEFAULT_TESTIMONIALS = [
 ]
 
 export const DEFAULT_HOW_TO_CHOOSE = [
-  { q: 'Starting your online presence?', a: 'Boost gets you a professional website with SEO fundamentals and monthly content. Perfect for first-time builders and businesses testing the market.' },
+  { q: 'Just getting started?', a: 'Launch is for first-time builders: a complete, professionally built website to get your business online properly.' },
+  { q: 'Starting your online presence?', a: 'Boost gets you a professional website with SEO fundamentals, monthly content and unlimited done-for-you edits.' },
   { q: 'Ready to generate leads?', a: 'Growth pairs your website with a marketing expert who helps you acquire customers. Best for businesses that have proof of concept and want to scale.' },
   { q: 'Serious about digital dominance?', a: 'Platinum gives you a complete team. Best for online sellers, franchises, and businesses treating digital growth as a core business function.' },
   { q: 'Have unique needs?', a: "Custom plans start with a conversation about your business. We'll design something that fits." },
 ]
 
 export const DEFAULT_FAQ_DATA = [
-  { question: 'Which plan is right for me?', answer: 'Launch gets you online with a professional website, domain, email and hosting. Boost is our most popular — it adds unlimited edits done by us for the first 30 days, advanced SEO and selling on Google, Facebook and Instagram. Growth adds a dedicated team and monthly marketing sessions. Platinum is a fully custom build for serious e-commerce.' },
-  { question: 'How many pages do I get on each plan?', answer: 'Launch: up to 10 pages. Boost: 20–30 pages. Growth: up to 50 pages. Platinum: unlimited pages. If you need more than your plan includes, we’ll tell you before you pay.' },
+  { question: 'Which plan is right for me?', answer: 'Launch gets you online with a professional website, domain, email and hosting. Boost adds unlimited done-for-you edits, advanced SEO and selling on Facebook and Instagram. Growth is our most popular plan — it adds a dedicated team and monthly marketing sessions. Platinum is a fully custom build for serious e-commerce.' },
+  { question: 'How many pages do I get on each plan?', answer: 'Launch: up to 10 pages. Boost: up to 30 pages. Growth: 50–100 pages. Platinum: unlimited pages. If you need more than your plan includes, we’ll tell you before you pay.' },
   { question: 'How do I get started?', answer: 'Pick a plan and check out. You fill in a short questionnaire about your business, we build the whole site in seven days, then we launch it with you on a live call.' },
-  { question: 'How does this all work?', answer: "Our team designs, writes and builds your site — you don't touch a builder. Once live, you can edit anything yourself in our editor. Boost and Growth include edits by our team for the first 30 days, and Platinum includes unlimited edits." },
+  { question: 'How does this all work?', answer: "Our team designs, writes and builds your site — you don't touch a builder. Once live, you can edit anything yourself in our editor. Boost, Growth and Platinum all include unlimited done-for-you edits." },
   { question: 'Can I switch plans?', answer: 'Yes, any time. Upgrading applies immediately and we only charge the difference. Downgrading takes effect at your next billing date.' },
   { question: 'How do I cancel?', answer: "Message your concierge or email office@matjarx.com with 30 days' written notice. There's no long-term contract — your site stays active through the notice period and isn't renewed after it, with no exit fee." },
   { question: 'Is the setup fee charged every year?', answer: 'No. The setup fee is one-time and covers the full build — design, copy, images, SEO and launch. After that you only pay the monthly plan fee.' },
@@ -126,15 +128,15 @@ export const DEFAULT_PLAN_ROWS = [
     features: ['Built-for-you website or online store', 'Personalised design, made for your trade', 'Fast loading, structured to rank on Google', 'Ready in 7 days', 'Custom domain, or connect one you own', 'Professional business email address', 'Easy-to-use editor', '0% fees on sales and bookings', '1-on-1 launch and training call', 'Secure hosting and SSL certificate', 'No long-term contract'],
     bestFor: 'Perfect for: first-time builders and businesses testing the market.' },
   { ...ALL_PLANS.boost, base: 15600, setup: '22,500', cta: 'Choose Boost', theme: LIGHT_THEME, tag: '', inherits: 'Everything in Launch, plus:', href: appSignup('boost'),
-    features: ['4 business email addresses', 'Advanced SEO to rank on Google', 'Unlimited done-for-you edits (first 30 days)', 'Live chat, lead forms and multimedia added for you', 'Promote products on Google, Facebook and Instagram', 'VIP phone support'],
+    features: ['5 business email addresses', 'Advanced SEO to rank on Google', PLAN_FACTS.boost.edits, 'Live chat, lead forms and multimedia added for you', 'Promote products on Facebook and Instagram', '1 call a month to go through your report'],
     why: 'Why Boost works: if your launch website is getting you started but you need more content, better search rankings, and advanced features to attract customers — Boost adds dedicated marketing content and SEO power to compete in your local market.',
     bestFor: 'Best for: restaurants wanting online menus, real estate agents expanding listings, service businesses building credibility, shops selling more products.' },
   { ...ALL_PLANS.growth, base: 27000, setup: '22,500', cta: 'Choose Growth', theme: DARK_THEME, tag: 'Most popular', inherits: 'Everything in Boost, plus:', href: appSignup('growth'),
-    features: ['Dedicated VIP growth team', 'A marketing plan built for your business', '1-on-1 monthly marketing sessions', 'Advice on email, social, ads, SEO and reputation', '3 blog posts written for you every month'],
+    features: ['Dedicated growth team', 'A marketing plan built for your business', '1-on-1 monthly marketing sessions', 'Advice on email, social, ads, SEO and reputation', '3 blog posts written for you every month', 'Phone support and an emergency line'],
     why: "Why Growth wins: you're not just getting a website — you're getting a part-time marketing team. A dedicated expert works with you monthly, creating a personalised growth strategy and content plan that turns your website from a digital brochure into a lead-generating machine.",
     bestFor: 'Best for: law firms building reputation, clinics acquiring patients, consultants attracting clients, agencies managing growth — any business serious about generating consistent leads.' },
   { ...ALL_PLANS.platinum, base: 55000, setup: '140,000', cta: 'Talk to us', theme: LIGHT_THEME, tag: '', inherits: 'Everything in Growth, plus:', href: appSignup('platinum'),
-    features: ['Custom design built in our own tool', 'Full webstore built for you', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)', 'Unlimited products and unlimited edits', 'Sell subscriptions and digital products', 'Manage multi-seat bookings', 'Enhanced marketing integrations'],
+    features: ['Custom design', 'Full webstore built for you', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)', 'Unlimited products and unlimited edits', 'Sell subscriptions and digital products', 'Manage multi-seat bookings', 'Enhanced marketing integrations'],
     why: "Why Platinum scales: it isn't just for e-commerce — it's for any business serious about owned-channel marketing and growth. You get a complete team of designers, content creators, SEO experts and social media strategists working together to grow your business.",
     bestFor: 'Best for: online stores, subscription businesses, agencies, courses, digital products, multi-location businesses, franchises — anyone serious about digital dominance.' },
 ]
@@ -439,7 +441,7 @@ export default function PricingContent({ content }: { content: PricingContentSha
             <span style={{ width: 1, height: 26, background: 'rgba(var(--scrim-rgb), 0.12)' }} />
             <span style={{ fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 17, color: 'var(--ink-1)' }}>4.1 / 5</span>
             <span style={{ fontSize: 14, letterSpacing: '2px', color: 'var(--trustpilot)' }}>★★★★★</span>
-            <span style={{ fontSize: 13, color: 'var(--ink-muted)' }}>Rated &lsquo;Excellent&rsquo; by our clients</span>
+            <span style={{ fontSize: 13, color: 'var(--ink-muted)' }}>Rated &lsquo;Great&rsquo; on Trustpilot</span>
           </div>
         </div>
       </section>

@@ -24,7 +24,6 @@ export const INTEGRATION_ICONS: FeatureIcon[] = [
   { src: '/features/intercom.webp', label: 'Intercom logo', width: 357, height: 358 },
   { src: '/features/freshdesk.webp', label: 'Freshdesk logo', width: 357, height: 357 },
   { src: '/features/facebook-messenger.webp', label: 'Facebook Messenger logo', width: 357, height: 357 },
-  { src: '/features/paypal-new.webp', label: 'PayPal', width: 400, height: 306 },
   { src: '/features/call-button.webp', label: 'Click-to-call button', width: 357, height: 357 },
 ]
 

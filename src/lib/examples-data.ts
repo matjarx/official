@@ -151,7 +151,7 @@ export const EXAMPLES: ExampleSite[] = [
     result: 'Mobile plans & devices', tint: 'linear-gradient(150deg, #0A3D62, #041B2E)' },
   { name: 'FIVI Communication', brand: 'FIVI', domain: 'fivicomm.com', category: 'Telecommunications', cat: 'Telecommunications',
     nav: ['Internet', 'IPTV', 'CCTV'], cta: 'Get Connected', ctaBg: '#8A6D1E', ctaInk: '#FFFFFF',
-    heroLine: 'Connectivity, done reliably.', heroBlurb: 'Internet, IPTV and CCTV services for homes and businesses in Chakwal and Talagang.',
+    heroLine: 'Connectivity, done reliably.', heroBlurb: 'Internet, IPTV and CCTV services for homes and businesses in Islamabad.',
     result: 'Reliable local connectivity', tint: 'linear-gradient(150deg, #2B2410, #0F0C04)' },
   { name: 'Entertainment.com.au', brand: 'ENTERTAINMENT', domain: 'entertainment.com.au', category: 'Media & Entertainment', cat: 'Media & Entertainment',
     nav: ['Offers', 'App', 'Sign Up'], cta: 'Get The App', ctaBg: '#E8B4C8', ctaInk: '#2A0F1A',

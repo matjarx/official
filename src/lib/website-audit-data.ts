@@ -210,7 +210,7 @@ export const AUDIT_FAQS: [string, string][] = [
   ["What's included in the strategy call?", 'A 30-minute conversation covering report highlights and findings, questions and clarifications, priority recommendations, implementation options, next steps, and pricing if interested in MatjarX services. Not a sales pitch — a genuine strategy discussion.'],
   ['Can you re-audit my site later?', 'Yes. Many clients get re-audits every 6-12 months to track improvement progress, identify new opportunities, benchmark against updated competitors, and adjust strategy based on results.'],
   ['Do you offer audit credits or discounts?', 'Sometimes, yes — ask us about current promotions when you request your audit.'],
-  ["What if I don't like the audit?", "We stand behind our work. If you're unsatisfied, we'll review your concerns, discuss the findings, make clarifications as needed, and address any questions. We've done 1000+ audits — clients typically find them incredibly valuable."],
+  ["What if I don't like the audit?", "We stand behind our work. If you're unsatisfied, we'll review your concerns, discuss the findings, make clarifications as needed, and address any questions. We've done 2,500+ audits — clients typically find them incredibly valuable."],
 ]
 
 export const CHANNELS = {

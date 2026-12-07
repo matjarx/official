@@ -1,4 +1,5 @@
 import { BUSINESS_PHONE_DISPLAY } from '@/lib/contact-details'
+import { SAVINGS_TABLES, DOMAIN_PKNIC_NOTE, UPGRADE_RULE, WHATSAPP_247 } from '@/lib/plans'
 // Full-fidelity content for the 5 plan pages, from files/matjarx_{launch,
 // boost,growth,platinum,custom}_plan_page.md — verbatim. plan-data.ts (the
 // original PLAN_DATA) stays as-is and still drives the compact hero/feature-
@@ -13,7 +14,7 @@ import { BUSINESS_PHONE_DISPLAY } from '@/lib/contact-details'
 export type Block = { h?: string; p?: string; items?: string[]; sub?: { h: string; items: string[] }[] }
 export type Section = { title: string; blocks: Block[] }
 export type GlanceRow = [string, string]
-export type SavingsRow = [string, string, string, string]
+export type SavingsRow = [string, string, string, string, string]
 export type BestForGroup = { title: string; items: string[] }
 export type RealExample = { title: string; lines: string[] }
 export type ProcessPhase = { title: string; items: string[] }
@@ -52,7 +53,7 @@ export const LAUNCH: StandardPlanDetail = {
   quickOverview: {
     title: 'Perfect for Getting Started Online',
     intro: 'The Launch Plan is designed for businesses that are just beginning their online journey.',
-    ticks: ['Quick launch (7 business days)', 'Professional design', 'SEO-ready website', 'Hosting and domain included', 'Email accounts included', 'Full support included'],
+    ticks: ['Quick launch (7 business days)', 'Professional design', 'SEO-ready website', 'Hosting included, domain registered in your name', '1 business email account', 'Full support included'],
     setupFee: 'PKR 22,500', monthlyFee: 'PKR 4,500', totalFirstMonth: 'PKR 27,000',
   },
   whatYouGet: {
@@ -64,8 +65,8 @@ export const LAUNCH: StandardPlanDetail = {
         { sub: [{ h: 'Professional Design', items: ['Mobile-responsive theme', 'Brand-aligned colors and layout', 'Professional typography', 'Fast-loading pages'] }] },
       ] },
       { title: 'Domain & Email', blocks: [
-        { sub: [{ h: 'Free Domain Registration', items: ['.com.pk or .pk domain (included for first year)', 'Domain privacy protection', 'Domain management'] }] },
-        { sub: [{ h: 'Professional Email Accounts', items: ['5 email accounts included', 'Your-name@yourcompany.com', 'Email forwarding', 'Webmail access'] }] },
+        { sub: [{ h: 'Your Own Domain', items: ['Registered in your own name, in your own account', 'You pay the registrar directly; we set it up', '.pk domains are registered for 2 years at a time (PKNIC)'] }] },
+        { sub: [{ h: 'Professional Email Account', items: ['1 email account included', 'Your-name@yourcompany.com', 'Email forwarding', 'Webmail access'] }] },
       ] },
       { title: 'Website Features', blocks: [
         { sub: [{ h: 'Content Management', items: ['Easy-to-use website editor', 'Photo and video uploads', 'SEO optimization tools', 'Backup and security'] }] },
@@ -77,16 +78,16 @@ export const LAUNCH: StandardPlanDetail = {
         { sub: [{ h: 'Website Maintenance', items: ['Plugin and theme updates', 'Security patches', 'Backup management', 'Malware scanning'] }] },
       ] },
       { title: 'Support', blocks: [
-        { sub: [{ h: 'Email & WhatsApp Support', items: ['Dedicated support team', 'Response within 24 hours', 'Technical assistance', 'Non-emergency support'] }] },
-        { sub: [{ h: 'Support Hours', items: ['24/7', 'WhatsApp and email support', 'Average response: 24 hours'] }] },
+        { sub: [{ h: 'WhatsApp Support', items: ['WhatsApp chat is open 24/7', 'Technical assistance', 'Non-emergency support', 'No phone support on Launch'] }] },
+        { sub: [{ h: 'Support Hours', items: ['24/7 on WhatsApp'] }] },
       ] },
     ],
   },
   glance: { title: 'Launch Plan at a Glance', rows: [
-    ['Pages', 'Up to 10 pages'], ['Professional Design', '✅ Yes'], ['Mobile Responsive', '✅ Yes'], ['Domain Included', '✅ Yes (1 year)'],
-    ['Email Accounts', '✅ 5 included'], ['SSL Certificate', '✅ Yes'], ['SEO Optimization', '✅ Basic'], ['Google Analytics', '✅ Yes'],
-    ['Contact Forms', '✅ Yes'], ['Monthly Backups', '✅ Yes'], ['Monthly Maintenance', '✅ Yes'], ['Support', '✅ Email/WhatsApp'],
-    ['VIP Phone Support', '❌ Not included'], ['Blog Posts', '❌ Not included'], ['SEO Services', '❌ Not included'], ['Marketing Services', '❌ Not included'],
+    ['Pages', 'Up to 10 pages'], ['Professional Design', '✅ Yes'], ['Mobile Responsive', '✅ Yes'], ['Domain', '✅ Registered in your own name'],
+    ['Email Accounts', '✅ 1 included'], ['SSL Certificate', '✅ Yes'], ['SEO Optimization', '✅ Basic'], ['Google Analytics', '✅ Yes'],
+    ['Contact Forms', '✅ Yes'], ['Monthly Backups', '✅ Yes'], ['Monthly Maintenance', '✅ Yes'], ['Support', '✅ WhatsApp, 24/7'],
+    ['Phone Support', '❌ Not included'], ['Blog Posts', '❌ Not included'], ['SEO Services', '❌ Not included'], ['Marketing Services', '❌ Not included'],
   ] },
   bestFor: { title: 'Who Is the Launch Plan Perfect For?', groups: [
     { title: 'Startups Getting Online', items: ['Brand new businesses with no website', 'Starting your first online presence', 'Need to launch quickly and affordably', 'Limited budget for web development'] },
@@ -97,10 +98,8 @@ export const LAUNCH: StandardPlanDetail = {
   pricing: {
     setupFee: 'PKR 22,500', setupItems: ['Website design and setup', 'Domain registration', 'Email account setup', 'Content entry', 'Testing and launch'],
     monthlyFee: 'PKR 4,500', monthlyItems: ['Hosting and servers', 'Maintenance and updates', 'Security and backups', 'Support and assistance'],
-    savings: { headers: ['Payment Plan', 'Setup', 'Monthly', 'Annual Total', 'You Save'], rows: [
-      ['Monthly', '22,500', '4,500', '76,500'], ['Annual (Pay Yearly)', '22,500', '54,000', '76,500'], ['Two-Year (Pay Upfront)', '22,500', '108,000', '130,500'],
-    ] },
-    notIncluded: ['Blog posts (add later)', 'SEO services (upgrade to Boost or Growth)', 'Social media management (upgrade to Growth)', 'Phone support (available on Boost+)', 'Marketing services (upgrade to Growth)', 'Ecommerce features (available on Platinum)'],
+    savings: SAVINGS_TABLES.launch,
+    notIncluded: ['Blog posts (add later)', 'SEO services (upgrade to Boost or Growth)', 'Social media management (upgrade to Growth)', 'Phone support (available on Growth and Platinum; Boost gets 1 call a month)', 'Marketing services (upgrade to Growth)'],
   },
   process: { title: 'How Your Website Gets Built', phases: [
     { title: 'Phase 1: Initial Setup (Day 1)', items: ['Collect your information and requirements', 'Choose domain name and colors', 'Design initial layout'] },
@@ -110,12 +109,12 @@ export const LAUNCH: StandardPlanDetail = {
   ], closing: 'Your website is live and ready to serve customers.' },
   faqs: [
     { q: 'How many pages are included?', a: 'Up to 10 professional pages. This typically includes:', items: ['Home page', 'About page', 'Services/Products page', 'Contact page', 'Blog page (optional)', 'FAQ page (optional)', '1-3 additional pages based on your needs'] },
-    { q: 'Can I add pages later?', a: 'Yes. You add and edit pages yourself with the theme editor, and we show you how on your launch training call. If you want our team to make changes for you: Boost and Growth include edits by our team for the first 30 days, and Platinum includes unlimited edits.' },
-    { q: 'What about the domain cost after the first year?', a: 'First year included. Year 2+ requires annual renewal (typically PKR 1,500-3,500 depending on domain). Paid through your MatjarX account.' },
-    { q: 'Can I upgrade to a higher plan?', a: 'Yes, anytime. If you upgrade to Boost or Growth:', items: ['New setup fee applies for new plan', 'Old plan cancels', 'Previous work transfers'] },
-    { q: 'Is hosting really included?', a: '100% included. No separate hosting fees. Everything is included:', items: ['Server costs', 'Domain costs', 'Email hosting', 'SSL certificate', 'Backups and security'] },
-    { q: 'What if I need more email accounts?', a: 'First 5 are included. Additional email accounts (6+) are PKR 500/month each. Contact support to add.' },
-    { q: 'Do you offer phone support?', a: 'Not on Launch Plan. Email and WhatsApp support included. Upgrade to Boost or Growth for VIP phone support.' },
+    { q: 'Can I add pages later?', a: 'Yes. You add and edit pages yourself with the theme editor, and we show you how on your launch training call. If you want our team to make changes for you: Boost, Growth and Platinum all include unlimited done-for-you edits.' },
+    { q: 'What about the domain?', a: `Your domain is registered in your name, in your own account; you pay the registrar directly and we set it up. ${DOMAIN_PKNIC_NOTE}` },
+    { q: 'Can I upgrade to a higher plan?', a: `Yes, anytime. ${UPGRADE_RULE}` },
+    { q: 'Is hosting really included?', a: '100% included. No separate hosting fees. Everything is included:', items: ['Server costs', 'Email hosting', 'SSL certificate', 'Backups and security'] },
+    { q: 'What if I need more email accounts?', a: '1 account is included. Additional email accounts are PKR 500/month each. Contact support to add.' },
+    { q: 'Do you offer phone support?', a: `Not on Launch. ${WHATSAPP_247} Phone support is included on Growth and Platinum; Boost gets 1 call a month to go through your report.` },
     { q: 'Can I get blog posts with Launch?', a: 'No blog posts included. Launch is basic web presence. If you need blog posts, upgrade to Boost (1 blog/month) or Growth (3 blogs/month).' },
     { q: 'What if I cancel?', a: 'Cancel anytime. Provide 30 days written notice via email. Refund policy applies; setup fees are non-refundable once work starts.' },
     { q: 'Can I get a refund?', a: "The setup fee is refundable within 24 hours of payment if work hasn't started. Monthly fees aren't refundable once a billing cycle starts. You can cancel any time with 30 days' written notice." },
@@ -129,14 +128,14 @@ export const LAUNCH: StandardPlanDetail = {
   compareTitle: 'Launch vs. Other Plans',
   compareTable: { headers: ['Need', 'Launch', 'Boost', 'Growth', 'Platinum'], rows: [
     ['Just starting out', '✅ Perfect', '—', '—', '—'], ['Simple web presence', '✅ Yes', '✅ Yes', '✅ Yes', '✅ Yes'], ['Under 10 pages', '✅ Yes', '—', '—', '—'],
-    ['20-30 pages', '❌ No', '✅ Yes', '✅ Yes', '✅ Yes'], ['31–50 pages', '❌ No', '❌ No', '✅ Yes', '✅ Yes'], ['Blog content', '❌ No', '✅ 1/mo', '✅ 3/mo', '✅ 10/mo'],
-    ['SEO services', '❌ No', '✅ Yes', '✅ Yes', '✅ Yes'], ['Marketing team', '❌ No', '❌ No', '✅ Yes', '✅ Yes'], ['Phone support', '❌ No', '✅ VIP', '✅ VIP', '✅ VIP'], ['Ecommerce', '❌ No', '❌ No', '❌ No', '✅ Yes'],
+    ['Up to 30 pages', '❌ No', '✅ Yes', '✅ Yes', '✅ Yes'], ['50–100 pages', '❌ No', '❌ No', '✅ Yes', '✅ Yes'], ['Blog content', '❌ No', '✅ 1/mo', '✅ 3/mo', '✅ 10/mo'],
+    ['SEO services', '❌ No', '✅ Yes', '✅ Yes', '✅ Yes'], ['Marketing team', '❌ No', '❌ No', '✅ Yes', '✅ Yes'], ['Phone support', '❌ No', '✅ 1 call/mo', '✅ Yes', '✅ Yes'], ['Selling online', '✅ Basic', '✅ Yes', '✅ Yes', '✅ Full webstore'],
   ] },
   upgradeGroups: [
     { title: 'Stay on Launch if:', items: ['You have fewer than 10 pages', "You don't need blog content", "You don't need SEO services", 'You want the lowest price', "You're just getting started"] },
-    { title: 'Upgrade to Boost if:', items: ['You need 20-30 pages', 'You want monthly blog content', 'You want SEO optimization', 'You want VIP phone support', "You're established and growing"] },
-    { title: 'Upgrade to Growth if:', items: ['You need 31–50 pages', 'You want aggressive growth', 'You want dedicated marketing team', 'You want 3 blogs/month', 'You want monthly strategy calls'] },
-    { title: 'Choose Platinum if:', items: ["You're selling products online", 'You need ecommerce features', 'You want unlimited pages/products', 'You want complete management', 'You want 1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)'] },
+    { title: 'Upgrade to Boost if:', items: ['You need up to 30 pages', 'You want monthly blog content', 'You want SEO optimization', 'You want a monthly call with your concierge', "You're established and growing"] },
+    { title: 'Upgrade to Growth if:', items: ['You need 50–100 pages', 'You want aggressive growth', 'You want dedicated marketing team', 'You want 3 blogs/month', 'You want monthly strategy calls'] },
+    { title: 'Choose Platinum if:', items: ["You're selling products online", 'You need a full webstore', 'You want unlimited pages/products', 'You want complete management', 'You want 1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)'] },
   ],
   allPlans: [
     { name: 'Launch', desc: 'Get started affordably' }, { name: 'Boost', desc: 'More pages and services' }, { name: 'Growth', desc: 'Full marketing support' },
@@ -144,14 +143,14 @@ export const LAUNCH: StandardPlanDetail = {
   ],
   closing: { eyebrow: 'Ready to Launch?', title: 'Get Your Professional Website in 7 Days', priceLines: ['Setup: PKR 22,500 (one-time)', 'Monthly: PKR 4,500'], cta: 'Start Your Website Today',
     steps: ['Click "Get Started"', 'Tell us about your business', 'We build your website in 7 days', 'Your site goes live and starts working for you'], scheduleCta: 'Schedule a Quick Call' },
-  bottomLine: { title: 'Launch Your Website This Week', body: ['For just PKR 4,500/month, you get a complete professional website, domain, email, hosting, and support.', 'No hidden fees. No surprises. Everything included.'], cta: 'Start with Launch Plan Now' },
+  bottomLine: { title: 'Launch Your Website This Week', body: ['For just PKR 4,500/month, you get a complete professional website, email, hosting and support — plus your own domain, registered in your name.', 'No hidden fees. No surprises. Everything included.'], cta: 'Start with Launch Plan Now' },
 }
 
 export const BOOST: StandardPlanDetail = {
   quickOverview: {
     title: 'For Businesses That Want Their Site Looked After',
     intro: 'The Boost Plan is designed for established businesses that want serious online visibility and customer growth, without having to maintain the website themselves.',
-    ticks: ['30-page professional website', 'Monthly blog posts for SEO', 'Complete SEO optimization', 'VIP phone support', 'Unlimited edits (first 30 days)', 'Hosting and domain included'],
+    ticks: ['Up to 30 pages', 'Monthly blog posts for SEO', 'Complete SEO optimization', '1 support call a month', 'Unlimited done-for-you edits', 'Hosting included, domain registered in your name'],
     setupFee: 'PKR 22,500', monthlyFee: 'PKR 15,600', totalFirstMonth: 'PKR 38,100',
   },
   whatYouGet: {
@@ -159,7 +158,7 @@ export const BOOST: StandardPlanDetail = {
     intro: '',
     sections: [
       { title: 'Comprehensive Website', blocks: [
-        { sub: [{ h: '30-Page Professional Website', items: ['Complete site structure', 'Home, About, Services/Products', 'Team pages, testimonials', 'Blog hub and individual posts', 'Contact and lead capture', 'FAQ and resource pages', 'City/location pages (if applicable)'] }] },
+        { sub: [{ h: 'Up to 30 Pages', items: ['Complete site structure', 'Home, About, Services/Products', 'Team pages, testimonials', 'Blog hub and individual posts', 'Contact and lead capture', 'FAQ and resource pages', 'City/location pages (if applicable)'] }] },
         { sub: [{ h: 'Professional Design', items: ['Custom theme based on brand', 'Mobile-responsive design', 'Fast-loading optimization', 'Professional layout', 'Brand-aligned colors and fonts'] }] },
       ] },
       { title: 'SEO & Content Strategy', blocks: [
@@ -167,8 +166,8 @@ export const BOOST: StandardPlanDetail = {
         { sub: [{ h: 'Monthly Blog Content', items: ['1 professional blog post per month', 'Keyword-researched topics', '1,000-2,000 word articles', 'SEO-optimized content', 'Social media promotion'] }] },
       ] },
       { title: 'Domain & Email', blocks: [
-        { sub: [{ h: 'Professional Domain', items: ['Free .com.pk or .pk domain (1 year)', 'Domain privacy', 'Domain management'] }] },
-        { sub: [{ h: 'Professional Email', items: ['10 professional email accounts', 'Custom branded emails', 'Email forwarding', 'Webmail access'] }] },
+        { sub: [{ h: 'Your Own Domain', items: ['Registered in your own name, in your own account', 'You pay the registrar directly; we set it up', '.pk domains are registered for 2 years at a time (PKNIC)'] }] },
+        { sub: [{ h: 'Professional Email', items: ['5 professional email accounts', 'Custom branded emails', 'Email forwarding', 'Webmail access'] }] },
       ] },
       { title: 'Advanced Features', blocks: [
         { sub: [{ h: 'Lead Capture & Forms', items: ['Advanced contact forms', 'Lead capture system', 'Form notifications', 'Lead storage and tracking', 'Email autoresponders'] }] },
@@ -183,19 +182,19 @@ export const BOOST: StandardPlanDetail = {
         { sub: [{ h: 'Ongoing Maintenance', items: ['Monthly updates', 'Plugin management', 'Security patches', 'Malware scanning', 'Performance optimization'] }] },
       ] },
       { title: 'Support & Phone Access', blocks: [
-        { sub: [{ h: 'Premium Support', items: ['Email and WhatsApp support', 'VIP phone support (1 call/month included)', 'Priority response times', 'Dedicated account manager', '24-hour emergency support for critical issues'] }] },
-        { sub: [{ h: 'Support Hours', items: ['24/7', 'Phone support available', 'Average response: 4-8 hours'] }] },
+        { sub: [{ h: 'Concierge Support', items: ['WhatsApp chat open 24/7', '1 support call a month included', 'Dedicated account manager', '24-hour emergency support for critical issues'] }] },
+        { sub: [{ h: 'Support Hours', items: ['WhatsApp: 24/7', 'Concierge replies within 30 minutes, Monday to Friday, 10am–8pm'] }] },
       ] },
     ],
   },
   extraSections: [
     { title: 'Why Clients Love Boost', blocks: [
-      { h: '1. Complete Professional Website', p: 'Thirty pages is enough to establish authority and serve different customer needs. Not too big to manage, not too small to be effective.' },
-      { h: '2. Monthly Blog Content', p: 'One blog post per month = 12 new pages per year. More pages = more ranking opportunities = more organic traffic.', items: ['Real math: 12 blog posts/year × 1,200 monthly searches per blog topic = 14,400 additional search impressions/year'] },
+      { h: '1. Complete Professional Website', p: 'Up to 30 pages is enough to establish authority and serve different customer needs. Not too big to manage, not too small to be effective.' },
+      { h: '2. Monthly Blog Content', p: 'One blog post per month = 12 new pages per year. More pages = more ranking opportunities = more organic traffic.' },
       { h: '3. SEO Optimization Built-In', p: 'Not an add-on. SEO is core to Boost Plan:', items: ['Keyword research', 'On-page optimization', 'Technical SEO', 'Content optimization', 'Monthly reporting'] },
-      { h: '4. VIP Phone Support', p: 'Talk to an expert. One phone call/month included to discuss:', items: ['Website performance', 'Traffic and rankings', "Next month's blog topic", 'Marketing strategy', 'Questions and issues'] },
+      { h: '4. A Monthly Call With Your Concierge', p: 'Talk to an expert. One phone call/month included to discuss:', items: ['Website performance', 'Traffic and rankings', "Next month's blog topic", 'Marketing strategy', 'Questions and issues'] },
       { h: '5. Monthly Reports', p: 'Know exactly how your website is performing:', items: ['Traffic trends', 'Top pages', 'Search keywords', 'Ranking improvements', 'Visitor behavior'] },
-      { h: '6. Professional Email', p: '10 email accounts with your domain. Builds credibility and keeps communication professional.' },
+      { h: '6. Professional Email', p: '5 email accounts with your domain. Builds credibility and keeps communication professional.' },
     ] },
     { title: 'How the Monthly Blog Works', blocks: [
       { h: 'Month 1: Topic Selection', items: ['Our team researches high-value keywords', 'We identify topics that match your business', 'We get your approval', 'We create content brief'] },
@@ -204,71 +203,69 @@ export const BOOST: StandardPlanDetail = {
     ] },
   ],
   glance: { title: 'Boost Plan at a Glance', rows: [
-    ['Pages', '20–30 pages'], ['Professional Design', '✅ Yes'], ['Mobile Responsive', '✅ Yes'], ['SEO Optimization', '✅ Complete'], ['Blog Posts/Month', '✅ 1 post/month'],
-    ['Keyword Research', '✅ Yes'], ['Domain Included', '✅ Yes (1 year)'], ['Email Accounts', '✅ 10 accounts'], ['SSL Certificate', '✅ Yes'], ['Google Analytics', '✅ Yes with reports'],
-    ['Contact Forms', '✅ Advanced forms'], ['Monthly Maintenance', '✅ Yes'], ['VIP Phone Support', '✅ Yes (1 call/mo)'], ['Social Media Integration', '✅ Yes'], ['Review Management', '✅ Yes'],
-    ['Monthly Reports', '✅ Yes'], ['SEO Services', '✅ Included'], ['Marketing Team', '❌ Not included'], ['Ecommerce', '❌ Not included'],
+    ['Pages', 'Up to 30 pages'], ['Professional Design', '✅ Yes'], ['Mobile Responsive', '✅ Yes'], ['SEO Optimization', '✅ Complete'], ['Blog Posts/Month', '✅ 1 post/month'],
+    ['Keyword Research', '✅ Yes'], ['Domain', '✅ Registered in your own name'], ['Email Accounts', '✅ 5 accounts'], ['SSL Certificate', '✅ Yes'], ['Google Analytics', '✅ Yes with reports'],
+    ['Contact Forms', '✅ Advanced forms'], ['Monthly Maintenance', '✅ Yes'], ['Phone Support', '✅ 1 call/mo'], ['Social Media Integration', '✅ Yes'], ['Review Management', '✅ Yes'],
+    ['Monthly Reports', '✅ Yes'], ['SEO Services', '✅ Included'], ['Marketing Team', '❌ Not included'], ['Selling Online', '✅ Included'],
   ] },
   bestFor: { title: 'Who Should Choose the Boost Plan?', groups: [
     { title: 'Established Local Businesses', items: ['Restaurants, salons, clinics, gyms', 'Real estate agents, lawyers, consultants', 'Local service providers', 'Want to dominate local search', 'Need lead generation'] },
     { title: 'Professional Services', items: ['Accountants, attorneys, consultants', 'Healthcare providers', 'Coaches and trainers', 'Agencies and studios', 'Want credibility and leads'] },
-    { title: 'E-commerce (Under 30 Products)', items: ['Online retailers', 'Dropshipping businesses', 'Selling services online', 'Low to medium product volume', 'Want basic online store'] },
-    { title: 'Growing Small Businesses', items: ['Established 2+ years', 'Revenue PKR 500K+/month', 'Ready to invest in growth', 'Want professional online presence', 'Serious about digital marketing'] },
+    { title: 'Selling Online', items: ['Online retailers', 'Dropshipping businesses', 'Selling services online', 'Low to medium product volume', 'Want a basic online store'] },
+    { title: 'Growing Small Businesses', items: ['Established 2+ years', 'Ready to invest in growth', 'Want professional online presence', 'Serious about digital marketing'] },
     { title: 'Nonprofits & Associations', items: ['Trade associations', 'Nonprofits with budget', 'Community organizations', 'Want donation capability', 'Need membership features'] },
   ] },
   pricing: {
     setupFee: 'PKR 22,500', setupItems: ['Website design and development', 'Domain and email setup', 'SEO configuration', 'Content entry', 'Launch and testing'],
     monthlyFee: 'PKR 15,600', monthlyItems: ['Hosting and servers', '1 monthly blog post (SEO content)', 'Ongoing SEO optimization', 'Maintenance and updates', 'Security and backups', 'Support and assistance', 'Phone support (1 call/month)'],
     blogNote: { included: '1 blog post/month', extra: 'PKR 3,500 each', whyMatters: ['Fresh content = better Google rankings', 'More pages = more ranking opportunities', 'Blog = lead generation machine', 'Establishes authority', 'Drives organic traffic'] },
-    savings: { headers: ['Payment Plan', 'Setup', 'Monthly', 'Annual Total', 'You Save'], rows: [
-      ['Monthly', '22,500', '15,600', '209,700'], ['Annual (Pay Yearly)', '22,500', '187,200', '209,700'], ['Two-Year (Pay Upfront)', '22,500', '374,400', '396,900'],
-    ] },
-    notIncluded: ['Additional blog posts (available at PKR 3,500 each)', 'Advanced SEO services (upgrade to Growth)', 'Dedicated marketing manager (upgrade to Growth)', 'Multiple phone calls (upgrade to Growth for unlimited)', 'Ecommerce management (upgrade to Platinum)', 'Social media management (available in Growth)'],
+    savings: SAVINGS_TABLES.boost,
+    notIncluded: ['Additional blog posts (available at PKR 3,500 each)', 'Advanced SEO services (upgrade to Growth)', 'Dedicated marketing manager (upgrade to Growth)', 'Additional phone calls (upgrade to Growth for unlimited phone support)', 'Social media management (available in Growth)'],
   },
   process: { title: 'How Your Website Gets Built', phases: [
-    { title: 'Week 1: Planning & Strategy', items: ['Discuss your business and goals', 'Keyword research and strategy', 'Site structure planning', 'Design direction'] },
-    { title: 'Week 2-3: Design & Development', items: ['Website design and development', 'Page structure and layout', 'Feature implementation', 'Email setup'] },
-    { title: 'Week 4: Content & Optimization', items: ['Content entry and optimization', 'SEO configuration', 'Analytics setup', 'Testing and review'] },
-    { title: 'Week 5-6: Launch', items: ['Final approval', 'Deploy to live servers', 'Google Search Console setup', 'Initial promotion'] },
+    { title: 'Day 1: Planning & Strategy', items: ['Discuss your business and goals', 'Keyword research and strategy', 'Site structure planning', 'Design direction'] },
+    { title: 'Days 2-3: Design & Development', items: ['Website design and development', 'Page structure and layout', 'Feature implementation', 'Email setup'] },
+    { title: 'Days 4-5: Content & Optimization', items: ['Content entry and optimization', 'SEO configuration', 'Analytics setup', 'Testing and review'] },
+    { title: 'Days 6-7: Launch', items: ['Final approval', 'Deploy to live servers', 'Google Search Console setup', 'Initial promotion'] },
   ], closing: 'Your website is live. Organic traffic begins.' },
   faqs: [
-    { q: 'How many pages do I actually get?', a: '20–30 professional pages, including:', items: ['Homepage (1 page)', 'Core pages (5-7 pages: About, Services, Contact, FAQ, Team, etc.)', 'Service/Product pages (5-8 pages)', 'Blog hub and initial blog posts (3-5 pages)', 'Location/city pages (if applicable, 5-10 pages)', 'Additional custom pages (remaining space)', 'More pages needed? Upgrade to Growth (50 pages).'] },
-    { q: 'Can I add pages after launch?', a: "Yes. Add pages anytime through the editor or request our team's help. First 30 days include unlimited edits; after that, major structural changes may require additional fees." },
+    { q: 'How many pages do I actually get?', a: 'Up to 30 professional pages, including:', items: ['Homepage (1 page)', 'Core pages (5-7 pages: About, Services, Contact, FAQ, Team, etc.)', 'Service/Product pages (5-8 pages)', 'Blog hub and initial blog posts (3-5 pages)', 'Location/city pages (if applicable, 5-10 pages)', 'Additional custom pages (remaining space)', 'More pages needed? Upgrade to Growth (50–100 pages).'] },
+    { q: 'Can I add pages after launch?', a: "Yes. Add pages anytime through the editor or request our team's help — unlimited done-for-you edits are included, with no 30-day cap." },
     { q: 'What if I want more blog posts?', a: 'Included: 1 blog post/month. Additional posts: PKR 3,500 per post. Many clients add 1-2 extra blog posts/month as they see results.' },
     { q: 'Do I own the blog content?', a: 'Yes, 100%. You own all content created for your website, including blog posts. You can:', items: ['Republish elsewhere', 'Modify as needed', 'Remove content', 'Export everything'] },
-    { q: 'What about SEO—is it guaranteed?', a: 'No guarantees, but excellent results. We apply industry best practices, but SEO depends on competition level, your niche, market size, backlink authority and content quality. We report your results every month.' },
-    { q: 'Can I upgrade or downgrade?', a: 'Yes, anytime. Want to upgrade to Growth for marketing team? Downgrade to Launch? No problem. New pricing applies on renewal date.' },
+    { q: 'What about SEO—is it guaranteed?', a: 'No guarantees. Built for search from day one: early movement in 1–3 months, meaningful growth in 3–6 months. We apply industry best practices, but SEO depends on competition level, your niche, market size, backlink authority and content quality. We report your results every month.' },
+    { q: 'Can I upgrade or downgrade?', a: 'Yes, anytime. Upgrades take effect immediately and only change your monthly fee — no rebuild needed.' },
     { q: "What's included in the monthly report?", a: 'Your monthly report includes:', items: ['Traffic overview and trends', 'Top pages and content', 'Search keywords and rankings', 'User behavior and engagement', 'Conversion tracking (if set up)', 'Recommendations and next steps'] },
-    { q: 'How often can I call for phone support?', a: 'Included: 1 call/month (30 minutes). Additional calls: PKR 2,500 per call. Most clients schedule their call to discuss the next month’s blog topic.' },
+    { q: 'How often can I call for phone support?', a: 'Included: 1 call a month to go through your report. Additional calls: PKR 2,500 per call.' },
     { q: 'Can I cancel anytime?', a: 'Yes. Provide 30 days written notice via email. Current month services remain active. Refund policy applies.' },
-    { q: 'What if I need ecommerce features?', a: 'Not included in Boost. For ecommerce: basic upgrade to Platinum; simple products can be added manually to Boost; advanced shopping requires upgrading to Platinum.' },
+    { q: 'What if I need more e-commerce features?', a: 'Boost includes selling online. For a full webstore with unlimited products, subscriptions and multi-seat bookings, upgrade to Platinum.' },
     { q: 'Does this include social media management?', a: 'No social media posting. Included: social media links, social sharing buttons, blog-to-social automation. Want social media posting? Upgrade to Growth Plan.' },
     { q: 'How much traffic increase should I expect?', a: 'Results vary. Factors: starting point, competition level, blog consistency, backlink building, your market size. We report your results every month.' },
     { q: "What if the design doesn't match my vision?", a: 'Design included: one professional theme-based design with color and font customization. Want custom design? Custom plans available (contact us for pricing).' },
-    { q: 'Is phone support really included?', a: '100% included. One 30-minute call per month with your account manager to discuss website performance, traffic and ranking progress, next month’s blog topic, marketing questions, and technical issues.' },
+    { q: 'Is phone support really included?', a: '100% included. One call a month with your account manager to discuss website performance, traffic and ranking progress, next month’s blog topic, marketing questions, and technical issues.' },
     { q: 'What happens if my website gets hacked?', a: 'We monitor for security issues. If compromised: immediate security scan, malware removal, website recovery, data restoration, security hardening. Emergency support applies — no additional fee for security incidents.' },
     { q: 'Can I export my website if I leave?', a: 'Yes. Upon full payment and after proper notice: export all content, download website files, migrate domain, take complete ownership.' },
   ],
   compareTitle: 'Should You Upgrade to Boost?',
   compareTable: { headers: ['Need', 'Launch', 'Boost'], rows: [
-    ['Pages', 'Up to 10', '20–30'], ['Blog posts', 'None', '1/month'], ['SEO optimization', 'Basic', 'Complete'], ['Phone support', 'No', '1 call/mo'], ['Monthly reports', 'No', 'Yes'], ['Email accounts', '5', '10'], ['Price/month', '4,500', '15,600'],
+    ['Pages', 'Up to 10', 'Up to 30'], ['Blog posts', 'None', '1/month'], ['SEO optimization', 'Basic', 'Complete'], ['Phone support', 'No', '1 call/mo'], ['Monthly reports', 'No', 'Yes'], ['Email accounts', '1', '5'], ['Price/month', '4,500', '15,600'],
   ] },
   upgradeIntro: 'Upgrade to Boost if you:',
-  upgradeGroups: [{ title: 'Upgrade to Boost if you:', items: ['Need more than 10 pages', 'Want blog content for rankings', 'Want dedicated SEO optimization', 'Want professional phone support', 'Want monthly performance reports', 'Serious about online growth'] }],
+  upgradeGroups: [{ title: 'Upgrade to Boost if you:', items: ['Need more than 10 pages', 'Want blog content for rankings', 'Want dedicated SEO optimization', 'Want a monthly call with your concierge', 'Want monthly performance reports', 'Serious about online growth'] }],
   allPlans: [
-    { name: 'Launch', desc: 'Up to 10 pages, affordable start' }, { name: 'Boost', desc: '20–30 pages with SEO and blog' }, { name: 'Growth', desc: 'Up to 50 pages with marketing team' },
-    { name: 'Platinum', desc: 'Unlimited pages with ecommerce' }, { name: 'Custom', desc: 'Enterprise solutions' },
+    { name: 'Launch', desc: 'Up to 10 pages, affordable start' }, { name: 'Boost', desc: 'Up to 30 pages with SEO and blog' }, { name: 'Growth', desc: '50–100 pages with marketing team' },
+    { name: 'Platinum', desc: 'Unlimited pages with a full webstore' }, { name: 'Custom', desc: 'Enterprise solutions' },
   ],
   closing: { eyebrow: 'Ready to Boost?', title: 'Start Growing Your Online Visibility', priceLines: ['Setup: PKR 22,500 (one-time)', 'Monthly: PKR 15,600', '1 blog post included each month'], cta: 'Start Your Boost Plan',
-    steps: ['Click "Get Started"', 'Tell us about your business', 'We build your 30-page website + blog strategy', 'You start ranking and getting customers'], scheduleCta: 'Schedule a Phone Consultation' },
-  bottomLine: { title: 'Online, Ranking, And Off Your Desk', body: ['30-page website. Monthly blog content. SEO optimization. VIP phone support.', 'Everything you need to dominate Google and grow your business.'], cta: 'Start Boosting Today' },
+    steps: ['Click "Get Started"', 'Tell us about your business', 'We build your up-to-30-page website + blog strategy', 'You start ranking and getting customers'], scheduleCta: 'Schedule a Phone Consultation' },
+  bottomLine: { title: 'Online, Ranking, And Off Your Desk', body: ['A website of up to 30 pages. Monthly blog content. SEO optimization. 1 support call a month.', 'Everything you need to dominate Google and grow your business.'], cta: 'Start Boosting Today' },
 }
 
 export const GROWTH: StandardPlanDetail = {
   quickOverview: {
     title: 'Our Most Popular Plan for Ambitious Businesses',
     intro: 'The Growth Plan is built for businesses that want to scale fast and need expert marketing guidance — and it is the plan most of our clients settle on.',
-    ticks: ['50-page professional website', 'Dedicated marketing expert (just for you)', '3 blog posts per month', 'Monthly 1-on-1 growth strategy calls', 'VIP phone support', 'Complete SEO and marketing services'],
+    ticks: ['50–100 page professional website', 'Dedicated marketing expert (just for you)', '3 blog posts per month', 'Monthly 1-on-1 growth strategy calls', 'Phone support and an emergency line', 'Complete SEO and marketing services'],
     setupFee: 'PKR 22,500', monthlyFee: 'PKR 27,000', totalFirstMonth: 'PKR 49,500',
   },
   whatYouGet: {
@@ -276,7 +273,7 @@ export const GROWTH: StandardPlanDetail = {
     intro: '',
     sections: [
       { title: 'Comprehensive Website', blocks: [
-        { sub: [{ h: '50-Page Professional Website', items: ['Complete site structure', 'All core business pages', 'Detailed service/product pages', 'Team and credentials pages', 'Blog hub and archive', 'Case studies and testimonials', 'Multiple location/city pages', 'Resource and educational content', 'Advanced lead capture system'] }] },
+        { sub: [{ h: '50–100 Page Professional Website', items: ['Complete site structure', 'All core business pages', 'Detailed service/product pages', 'Team and credentials pages', 'Blog hub and archive', 'Case studies and testimonials', 'Multiple location/city pages', 'Resource and educational content', 'Advanced lead capture system'] }] },
         { sub: [{ h: 'Professional Design & UX', items: ['Custom theme based on brand', 'Mobile-responsive design', 'Conversion-optimized layout', 'Professional typography', 'Fast-loading optimization', 'Accessibility compliance'] }] },
       ] },
       { title: 'Advanced Content Strategy', blocks: [
@@ -298,15 +295,15 @@ export const GROWTH: StandardPlanDetail = {
       ] },
       { title: 'Domain & Professional Email', blocks: [
         { sub: [{ h: 'Professional Domain', items: ['Free .com.pk or .pk domain (1 year)', 'Domain privacy protection', 'Domain management'] }] },
-        { sub: [{ h: 'Professional Email', items: ['15 professional email accounts', 'Custom branded emails', 'Email forwarding', 'Team collaboration'] }] },
+        { sub: [{ h: 'Professional Email', items: ['Unlimited professional email accounts', 'Custom branded emails', 'Email forwarding', 'Team collaboration'] }] },
       ] },
       { title: 'Hosting & Maintenance', blocks: [
         { sub: [{ h: 'Premium Hosting', items: ['High-performance servers', '99.99% uptime guarantee', 'SSL certificate (HTTPS)', 'Daily backups', 'CDN for global speed', 'DDoS protection'] }] },
         { sub: [{ h: 'Comprehensive Maintenance', items: ['Weekly updates and monitoring', 'Security patches and hardening', 'Performance optimization', 'Malware scanning', 'Monthly performance tune-ups'] }] },
       ] },
       { title: 'Expert Support', blocks: [
-        { sub: [{ h: 'Dedicated Marketing Expert', items: ['Your personal marketing advisor', 'Monthly 1-on-1 strategy calls', 'Email and WhatsApp support', 'VIP phone support (unlimited)', 'Priority response times'] }] },
-        { sub: [{ h: 'Support Hours', items: ['24/7', 'Priority phone support', 'Average response: 2-4 hours', 'Emergency support 24/7 for critical issues'] }] },
+        { sub: [{ h: 'Dedicated Marketing Expert', items: ['Your personal marketing advisor', 'Monthly 1-on-1 strategy calls', 'WhatsApp chat open 24/7', 'Phone support and an emergency line', 'Priority response times'] }] },
+        { sub: [{ h: 'Support Hours', items: ['WhatsApp: 24/7', 'Concierge replies within 30 minutes, Monday to Friday, 10am–8pm', 'Emergency line for critical issues'] }] },
       ] },
     ],
   },
@@ -321,7 +318,7 @@ export const GROWTH: StandardPlanDetail = {
       { h: 'Business Growth Support', items: ['Market analysis and competitive intelligence', 'Growth bottleneck identification', 'Customer acquisition strategy', 'Retention and loyalty planning', 'Revenue growth recommendations'] },
     ] },
     { title: 'Your Personal Growth Advisor', blocks: [
-      { h: 'Who Is Your Dedicated Marketing Expert?', items: ['Experienced marketer (5+ years)', 'Specialist in your industry or similar', 'Expert in SEO, content, and growth', 'Available for monthly strategy calls', 'Responds to emails and WhatsApp', 'Manages your account personally'] },
+      { h: 'Who Is Your Dedicated Marketing Expert?', items: ['A growth partner who manages brands in your industry', 'Expert in SEO, content, and growth', 'Available for monthly strategy calls', 'Responds to emails and WhatsApp', 'Manages your account personally'] },
       { h: "What They'll Develop For You — 5-Month Growth Roadmap", items: ['Month 1: Assessment and strategy', 'Month 2: Foundation building', 'Month 3: Content acceleration', 'Month 4: Traffic optimization', 'Month 5: Conversion optimization'] },
       { h: 'Monthly Action Plans', items: ['Specific tasks and priorities', 'Timeline and milestones', 'Resource allocation', 'Expected results'] },
       { h: 'Quarterly Strategy Reviews', items: ['Progress against plan', 'Adjustment and optimization', 'New opportunities', 'Competitive updates'] },
@@ -329,13 +326,13 @@ export const GROWTH: StandardPlanDetail = {
     ] },
   ],
   glance: { title: 'Growth Plan at a Glance', rows: [
-    ['Pages', 'Up to 50 pages'], ['Professional Design', '✅ Yes'], ['Mobile Responsive', '✅ Yes'], ['SEO Optimization', '✅ Complete'], ['Blog Posts/Month', '✅ 3 posts/month'],
-    ['Keyword Research', '✅ Yes'], ['Dedicated Marketing Expert', '✅ Yes'], ['Monthly Strategy Calls', '✅ Yes (1-on-1)'], ['Domain Included', '✅ Yes (1 year)'], ['Email Accounts', '✅ 15 accounts'],
+    ['Pages', '50–100 pages'], ['Professional Design', '✅ Yes'], ['Mobile Responsive', '✅ Yes'], ['SEO Optimization', '✅ Complete'], ['Blog Posts/Month', '✅ 3 posts/month'],
+    ['Keyword Research', '✅ Yes'], ['Dedicated Marketing Expert', '✅ Yes'], ['Monthly Strategy Calls', '✅ Yes (1-on-1)'], ['Domain', '✅ Registered in your own name'], ['Email Accounts', '✅ Unlimited'],
     ['SSL Certificate', '✅ Yes'], ['Google Analytics', '✅ Advanced setup'], ['Monthly Reports', '✅ Detailed'], ['Email Marketing Setup', '✅ Yes'], ['Social Media Strategy', '✅ Yes'],
-    ['Phone Support', '✅ Unlimited'], ['Reputation Management', '✅ Yes'], ['SEO Services', '✅ Advanced'], ['Marketing Strategy', '✅ 5-month plan'], ['Ecommerce', '❌ Not included'],
+    ['Phone Support', '✅ Yes, plus an emergency line'], ['Reputation Management', '✅ Yes'], ['SEO Services', '✅ Advanced'], ['Marketing Strategy', '✅ 5-month plan'], ['Selling Online', '✅ Included'],
   ] },
   bestFor: { title: 'Who Should Choose the Growth Plan?', groups: [
-    { title: 'Established Businesses Ready to Scale', items: ['2+ years in business', 'Annual revenue PKR 1M+', 'Clear products or services', 'Existing customer base', 'Ready to invest in growth'] },
+    { title: 'Established Businesses Ready to Scale', items: ['2+ years in business', 'Clear products or services', 'Existing customer base', 'Ready to invest in growth'] },
     { title: 'Ambitious Entrepreneurs', items: ['Vision for significant growth', 'Willing to invest in expert guidance', 'Want to beat competitors', 'Need structured marketing plan', 'Want measurable results'] },
     { title: 'Professional Services Firms', items: ['Consultants, coaches, agencies', 'Lawyers, accountants, healthcare', 'Need client acquisition', 'Value expert guidance', 'Want strategic partnership'] },
     { title: 'Growing E-Commerce Businesses', items: ['30-300+ products', 'Established brand', 'Want to scale sales', 'Need marketing strategy', 'Need content (product descriptions, blogs)'] },
@@ -343,33 +340,27 @@ export const GROWTH: StandardPlanDetail = {
   ] },
   pricing: {
     setupFee: 'PKR 22,500', setupItems: ['Website design and development', 'Domain and email setup', 'Email marketing setup', 'Analytics and tracking setup', 'SEO configuration', 'Launch and optimization'],
-    monthlyFee: 'PKR 27,000', monthlyItems: ['Premium hosting and servers', '3 professional blog posts', 'Complete SEO services', 'Monthly performance reports', 'Dedicated marketing expert', 'Monthly strategy calls', 'VIP phone support', 'Ongoing optimization and maintenance'],
-    perMonthValue: { intro: 'For PKR 27,000/month you receive:', items: [
-      { label: '1 dedicated marketing expert (part of team)', value: '' }, { label: '3 blog posts', value: 'PKR 10,500 value' }, { label: 'Monthly strategy call', value: 'PKR 5,000 value' },
-      { label: 'SEO optimization services', value: 'PKR 5,000 value' }, { label: 'Analytics and reporting', value: 'PKR 3,000 value' }, { label: 'Hosting and maintenance', value: 'PKR 5,000 value' }, { label: 'Support and assistance', value: 'priceless' },
-    ], total: 'Total value: ~PKR 43,500+/month for PKR 27,000' },
-    savings: { headers: ['Payment Plan', 'Setup', 'Monthly', 'Annual Total', 'You Save'], rows: [
-      ['Monthly', '22,500', '27,000', '346,500'], ['Annual (Pay Yearly)', '22,500', '324,000', '346,500'], ['Two-Year (Pay Upfront)', '22,500', '648,000', '670,500'],
-    ] },
+    monthlyFee: 'PKR 27,000', monthlyItems: ['Premium hosting and servers', '3 professional blog posts', 'Complete SEO services', 'Monthly performance reports', 'Dedicated marketing expert', 'Monthly strategy calls', 'Phone support and an emergency line', 'Ongoing optimization and maintenance'],
+    savings: SAVINGS_TABLES.growth,
     notIncluded: [],
   },
   process: { title: 'How Your Growth Plan Gets Implemented', phases: [
-    { title: 'Week 1-2: Strategy & Planning', items: ['In-depth business consultation', 'Market and competitive analysis', 'Keyword research and opportunity identification', '5-month growth roadmap creation', 'Website structure planning', 'Content strategy development'] },
-    { title: 'Week 3-4: Website Building', items: ['Website design and development (50 pages)', 'Feature implementation', 'Email marketing setup', 'Analytics and tracking configuration', 'Content organization and structure'] },
-    { title: 'Week 5-6: Content & Optimization', items: ['Initial blog posts (3)', 'SEO optimization', 'Internal linking strategy', 'Conversion optimization', 'Email templates and welcome series'] },
-    { title: 'Week 7: Launch', items: ['Final testing and approval', 'Deploy to live servers', 'Google Search Console setup', 'Initial promotion', 'Analytics baseline establishment'] },
+    { title: 'Day 1: Strategy & Planning', items: ['In-depth business consultation', 'Market and competitive analysis', 'Keyword research and opportunity identification', '5-month growth roadmap creation', 'Website structure planning', 'Content strategy development'] },
+    { title: 'Days 2-4: Website Building', items: ['Website design and development (50–100 pages)', 'Feature implementation', 'Email marketing setup', 'Analytics and tracking configuration', 'Content organization and structure'] },
+    { title: 'Days 5-6: Content & Optimization', items: ['Initial blog posts (3)', 'SEO optimization', 'Internal linking strategy', 'Conversion optimization', 'Email templates and welcome series'] },
+    { title: 'Day 7: Launch', items: ['Final testing and approval', 'Deploy to live servers', 'Google Search Console setup', 'Initial promotion', 'Analytics baseline establishment'] },
     { title: 'Ongoing: Growth Phase', items: ['Monthly blog posts (3/month)', 'Monthly strategy calls', 'Ongoing SEO optimization', 'Monthly performance reporting', 'Continuous improvement'] },
   ], closing: '' },
   faqs: [
-    { q: 'What makes Growth different from Boost?', a: 'Key differences:', items: ['Pages: 30 (Boost) vs 50 (Growth)', 'Blog posts: 1/month vs 3/month', 'Marketing expert: No vs Yes', 'Strategy calls: No vs Monthly', 'Phone support: 1 call/mo vs Unlimited', 'Marketing guidance: No vs Yes', '5-month roadmap: No vs Yes', 'Email strategy: No vs Yes', 'Price/month: 15,600 vs 27,000'] },
+    { q: 'What makes Growth different from Boost?', a: 'Key differences:', items: ['Pages: Up to 30 (Boost) vs 50–100 (Growth)', 'Blog posts: 1/month vs 3/month', 'Marketing expert: No vs Yes', 'Strategy calls: No vs Monthly', 'Phone support: 1 call/mo vs Phone support + emergency line', 'Marketing guidance: No vs Yes', '5-month roadmap: No vs Yes', 'Email strategy: No vs Yes', 'Price/month: 15,600 vs 27,000'] },
     { q: 'Do I work with the same person each month?', a: 'Yes. Your dedicated marketing expert is your personal advisor. They stay with your account, understand your business deeply, and provide consistent guidance.' },
     { q: 'Can I change my dedicated expert?', a: "Yes, if needed. If you want a different expert, let us know and we'll make a change." },
     { q: "What's a typical monthly strategy call agenda?", a: '30-45 minute call covering:', items: ["Last month's performance review", 'Traffic and ranking trends', 'Blog content performance', 'Conversion analysis', "Next month's blog topics", 'Strategic opportunities', 'Questions and discussion', "Next month's action items"] },
-    { q: 'Can I call more than the monthly scheduled call?', a: 'Yes. Unlimited phone support included. You can:', items: ['Schedule additional calls (beyond monthly)', 'Quick questions via WhatsApp', 'Email support anytime', 'Priority response times'] },
+    { q: 'Can I call more than the monthly scheduled call?', a: 'Yes. Phone support and an emergency line are included. You can:', items: ['Schedule additional calls (beyond monthly)', 'Quick questions via WhatsApp', 'Email support anytime', 'Priority response times'] },
     { q: "What if I'm not happy with blog topics?", a: 'We work together. Blog topics are researched for your keywords, discussed with you before writing, approved by you before publishing, and customizable based on your feedback.' },
     { q: 'How many blog posts would I get annually?', a: '36 blog posts/year (3 per month × 12 months). That’s 36 new pages, 36 new ranking opportunities, 36 leads capture opportunities.' },
     { q: 'Can I use the blog posts elsewhere?', a: 'Yes, 100%. You own all content. You can:', items: ['Republish in email newsletters', 'Share on social media', 'Use in guides or ebooks', 'Repurpose into different formats', "Sell the content (though we'd prefer you republish and link back)"] },
-    { q: 'What if I need more than 50 pages?', a: 'Upgrade options:', items: ['Add pages individually (PKR 2,500 per page)', 'Upgrade to Platinum (unlimited pages)', 'Create new pages as blog posts'] },
+    { q: 'What if I need more than 100 pages?', a: 'Upgrade options:', items: ['Add pages individually (PKR 2,500 per page)', 'Upgrade to Platinum (unlimited pages)', 'Create new pages as blog posts'] },
     { q: 'Does this include social media posting?', a: 'No social media posting. Included: social media strategy planning, social media optimization, sharing templates, link integration. Want actual posting? Can add social media management (contact for pricing).' },
     { q: 'What about paid advertising (Facebook, Google Ads)?', a: 'Not included in Growth. Included: ad strategy recommendations, platform setup guidance, campaign structure advice, ROI analysis recommendations. Want us to manage ads? Platinum Plan or custom arrangement available.' },
     { q: 'How quickly will I see results?', a: 'We report your results every month.' },
@@ -380,23 +371,23 @@ export const GROWTH: StandardPlanDetail = {
   ],
   compareTitle: 'Should You Upgrade to Growth?',
   compareTable: { headers: ['Need', 'Boost', 'Growth'], rows: [
-    ['Pages', '30', '50'], ['Blog posts', '1/month', '3/month'], ['Marketing expert', 'No', 'Yes'], ['Strategy calls', 'No', 'Yes, monthly'], ['Phone support', 'Limited', 'Unlimited'], ['Email strategy', 'No', 'Yes'], ['Competitive analysis', 'No', 'Yes'], ['Price/month', '15,600', '27,000'],
+    ['Pages', 'Up to 30', '50–100'], ['Blog posts', '1/month', '3/month'], ['Marketing expert', 'No', 'Yes'], ['Strategy calls', 'No', 'Yes, monthly'], ['Phone support', '1 call/mo', 'Yes, plus an emergency line'], ['Email strategy', 'No', 'Yes'], ['Competitive analysis', 'No', 'Yes'], ['Price/month', '15,600', '27,000'],
   ] },
   upgradeGroups: [{ title: 'Upgrade to Growth if you:', items: ['Want aggressive growth', 'Need expert marketing guidance', 'Want monthly strategy calls', 'Need content beyond 1 blog/month', 'Want to outrank competitors', 'Serious about scaling business'] }],
   allPlans: [
-    { name: 'Launch', desc: 'Start online affordably' }, { name: 'Boost', desc: '20–30 pages with blog and SEO' }, { name: 'Growth', desc: 'Up to 50 pages with marketing expert' },
-    { name: 'Platinum', desc: 'Unlimited pages with ecommerce' }, { name: 'Custom', desc: 'Enterprise solutions' },
+    { name: 'Launch', desc: 'Start online affordably' }, { name: 'Boost', desc: 'Up to 30 pages with blog and SEO' }, { name: 'Growth', desc: '50–100 pages with marketing expert' },
+    { name: 'Platinum', desc: 'Unlimited pages with a full webstore' }, { name: 'Custom', desc: 'Enterprise solutions' },
   ],
   closing: { eyebrow: 'Ready to Scale?', title: 'Get Your Dedicated Growth Expert', priceLines: ['Setup: PKR 22,500 (one-time)', 'Monthly: PKR 27,000', 'Dedicated marketing expert included'], cta: 'Start Growing Now',
     steps: ['Click "Get Started"', 'Schedule a strategy consultation', 'We create your 5-month roadmap', 'Your expert starts guiding your growth'], scheduleCta: 'Schedule Strategy Consultation' },
-  bottomLine: { title: 'Expert-Guided Growth for Ambitious Businesses', body: ['Forget DIY marketing guessing games. Get a dedicated marketing expert managing your growth.', '50-page website. 3 blog posts/month. Expert guidance. Monthly strategy calls.', 'Results you can measure. Growth you can count on.'], cta: 'Start Your Growth Plan Today' },
+  bottomLine: { title: 'Expert-Guided Growth for Ambitious Businesses', body: ['Forget DIY marketing guessing games. Get a dedicated marketing expert managing your growth.', 'A 50–100 page website. 3 blog posts/month. Expert guidance. Monthly strategy calls.', 'Results you can measure. Growth you can count on.'], cta: 'Start Your Growth Plan Today' },
 }
 
 export const PLATINUM: StandardPlanDetail = {
   quickOverview: {
     title: 'For Serious Online Sellers',
     intro: 'The Platinum Plan is your complete e-commerce solution. No limitations. No compromises. Full support.',
-    ticks: ['Unlimited pages and products', 'Advanced e-commerce features', '10 blog posts per month', '20 social media designs', 'Full team management', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)', '30-45 day build timeline'],
+    ticks: ['Unlimited pages and products', 'Advanced e-commerce features', '10 blog posts per month', '20 social media designs', 'Full team management', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)', 'Up to 10 business day build timeline'],
     setupFee: 'PKR 140,000', monthlyFee: 'PKR 55,000', totalFirstMonth: 'PKR 195,000',
   },
   whatYouGet: {
@@ -443,7 +434,7 @@ export const PLATINUM: StandardPlanDetail = {
         { sub: [{ h: 'Security & Compliance', items: ['PCI DSS compliance', 'Regular security audits', 'Malware monitoring', 'Security patch management', 'Data protection', 'GDPR compliance (EU customers)'] }] },
       ] },
       { title: 'Professional Infrastructure', blocks: [
-        { sub: [{ h: 'Professional Domain & Email', items: ['Free premium domain (1 year)', '25 professional email accounts', 'Custom email addresses', 'Email forwarding'] }] },
+        { sub: [{ h: 'Professional Domain & Email', items: ['Domain registered in your own name, in your own account', 'Unlimited professional email accounts', 'Custom email addresses', 'Email forwarding'] }] },
         { sub: [{ h: 'Integration Capabilities', items: ['E-commerce platform integrations', 'Payment gateway integrations', 'Email marketing integrations', 'Analytics integrations', 'Accounting software integration', 'Shipping management integration'] }] },
       ] },
     ],
@@ -461,8 +452,8 @@ export const PLATINUM: StandardPlanDetail = {
   glance: { title: 'Platinum Plan at a Glance', rows: [
     ['Pages', 'Unlimited'], ['Products', 'Unlimited'], ['Professional Design', '✅ Custom Design'], ['Mobile Responsive', '✅ Yes'], ['Shopping Cart', '✅ Full e-commerce'],
     ['Payment Processing', '✅ Multiple gateways'], ['Blog Posts/Month', '✅ 10 posts/month'], ['Social Media Designs', '✅ 20 designs/month'], ['Email Marketing', '✅ Full setup'], ['Ad Campaign Management', '✅ 1 campaign (ad spend under Rs. 50,000, paid by you)'],
-    ['Domain Included', '✅ Yes (1 year)'], ['Email Accounts', '✅ 25 accounts'], ['SSL Certificate', '✅ Yes'], ['Advanced Analytics', '✅ E-commerce focused'], ['Monthly Reports', '✅ Comprehensive'],
-    ['Phone Support', '✅ Unlimited'], ['Account Manager', '✅ Dedicated'], ['SEO Services', '✅ E-commerce SEO'], ['Inventory Management', '✅ Yes'], ['Order Management', '✅ Yes'], ['Security & Compliance', '✅ PCI-DSS compliant'],
+    ['Domain', '✅ Registered in your own name'], ['Email Accounts', '✅ Unlimited'], ['SSL Certificate', '✅ Yes'], ['Advanced Analytics', '✅ E-commerce focused'], ['Monthly Reports', '✅ Comprehensive'],
+    ['Phone Support', '✅ Yes, plus an emergency line'], ['Account Manager', '✅ Dedicated'], ['SEO Services', '✅ E-commerce SEO'], ['Inventory Management', '✅ Yes'], ['Order Management', '✅ Yes'], ['Security & Compliance', '✅ PCI-DSS compliant'],
   ] },
   bestFor: { title: 'Who Should Choose the Platinum Plan?', groups: [
     { title: 'Serious E-Commerce Sellers', items: ['50+ products currently', 'Already making sales', 'Scaling to next level', 'Want to expand inventory', 'Need professional management'] },
@@ -473,29 +464,23 @@ export const PLATINUM: StandardPlanDetail = {
     { title: 'Affiliate & Content Marketers', items: ['Selling through blog content', 'Promoting products', 'Monetizing audience', 'Need professional store', 'Integrated marketing needed'] },
   ] },
   pricing: {
-    setupFee: 'PKR 140,000', setupItems: ['Custom e-commerce design', 'Domain and email setup', 'Payment gateway integration', 'Email marketing setup', 'Analytics and tracking setup', 'Initial product import', 'SEO configuration', '30-45 day build and launch'],
+    setupFee: 'PKR 140,000', setupItems: ['Custom e-commerce design', 'Domain and email setup', 'Payment gateway integration', 'Email marketing setup', 'Analytics and tracking setup', 'Initial product import', 'SEO configuration', 'Up to 10 business day build and launch'],
     monthlyFee: 'PKR 55,000', monthlyItems: ['Hosting and servers', '10 monthly blog posts', '20 monthly social designs', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)', 'Email marketing management', 'E-commerce maintenance', 'Inventory management support', 'Full team access', 'Account manager', 'Phone and email support'],
-    perMonthValue: { intro: 'For PKR 55,000/month you receive:', items: [
-      { label: 'Full team support (5+ specialists)', value: '' }, { label: '10 blog posts', value: 'PKR 35,000 value' }, { label: '20 social designs', value: 'PKR 10,000 value' },
-      { label: '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)', value: 'PKR 15,000 value' }, { label: 'Email marketing setup', value: 'PKR 5,000 value' }, { label: 'Account manager support', value: 'PKR 10,000 value' }, { label: 'Hosting and maintenance', value: 'PKR 5,000 value' }, { label: 'Plus much more', value: '' },
-    ], total: 'Total value: ~PKR 100,000+/month for PKR 55,000' },
-    savings: { headers: ['Payment Plan', 'Setup', 'Monthly', 'Annual Total', 'You Save'], rows: [
-      ['Monthly', '140,000', '55,000', '800,000'], ['Annual (Pay Yearly)', '140,000', '660,000', '800,000'], ['Two-Year (Pay Upfront)', '140,000', '1,320,000', '1,460,000'],
-    ] },
+    savings: SAVINGS_TABLES.platinum,
     notIncluded: [],
   },
   // Example case studies removed 13 Oct: none were real, named clients.
   process: { title: 'Your E-Commerce Store Launch Timeline', phases: [
-    { title: 'Phase 1: Strategy & Design (Days 1-7)', items: ['Business and product analysis', 'Market and competitive research', 'E-commerce strategy', 'Custom design mockups', 'Feature planning'] },
-    { title: 'Phase 2: Development (Days 8-25)', items: ['Website development', 'Shopping cart setup', 'Payment integration', 'Email marketing setup', 'Analytics configuration'] },
-    { title: 'Phase 3: Content & Products (Days 26-35)', items: ['Product data import', 'Product descriptions', 'Product photography optimization', 'Blog strategy and first posts', 'Social media template creation'] },
-    { title: 'Phase 4: Testing & Launch (Days 36-45)', items: ['Functionality testing', 'Payment processing testing', 'Security audit', 'Performance optimization', 'Google Shopping setup', 'Ad account setup and launch'] },
+    { title: 'Phase 1: Strategy & Design (Days 1-2)', items: ['Business and product analysis', 'Market and competitive research', 'E-commerce strategy', 'Custom design mockups', 'Feature planning'] },
+    { title: 'Phase 2: Development (Days 3-5)', items: ['Website development', 'Shopping cart setup', 'Payment integration', 'Email marketing setup', 'Analytics configuration'] },
+    { title: 'Phase 3: Content & Products (Days 6-8)', items: ['Product data import', 'Product descriptions', 'Product photography optimization', 'Blog strategy and first posts', 'Social media template creation'] },
+    { title: 'Phase 4: Testing & Launch (Days 9-10)', items: ['Functionality testing', 'Payment processing testing', 'Security audit', 'Performance optimization', 'Facebook and Instagram product sync setup', 'Ad account setup and launch'] },
   ], closing: 'Your complete e-commerce store is live and generating sales.' },
   faqs: [
     { q: 'How many products can I sell?', a: 'Unlimited products. No cap on:', items: ['Number of products', 'Product categories', 'Product variations', 'Digital vs. physical', 'Unlimited growth'] },
     { q: 'Do you handle order fulfillment?', a: 'Not physically. We handle order management system, order notifications, customer communication, tracking and delivery, returns management. You handle physical packing/shipping or integrate with fulfillment partner.' },
     { q: 'Can I integrate shipping management?', a: 'Yes. Integration options include:', items: ['Courier APIs', 'Manual shipping tracking', 'Automated shipping labels', 'Real-time tracking', 'Customer notifications'] },
-    { q: 'What payment gateways do you support?', a: 'Multiple integrations: credit card processing, bank transfers, PayPal or Stripe, local Pakistani options, and more available (contact for details).' },
+    { q: 'What payment gateways do you support?', a: 'Multiple integrations: COD, JazzCash, Easypaisa, PayFast (cards), bank transfer, and more available (contact for details).' },
     { q: 'Do you offer inventory management?', a: 'Complete inventory system:', items: ['Real-time stock tracking', 'Low-stock alerts', 'Automatic reorder points', 'Multiple warehouse support', 'Inventory forecasting'] },
     { q: 'Are ads included?', a: 'We set up and manage 1 ad campaign for you, with an ad spend of up to Rs. 50,000 a month. You pay the ad spend directly to the platform (for example Meta or TikTok). Need more campaigns or a bigger budget? We quote a custom ads plan.' },
     { q: "What's the average ad spend recommendation?", a: "Platinum includes 1 ad campaign managed, with ad spend under Rs. 50,000 a month paid by you directly to the platform. We'll recommend the right budget for your goal. For more campaigns or a bigger budget, we quote a custom ads plan." },
@@ -513,7 +498,7 @@ export const PLATINUM: StandardPlanDetail = {
   ],
   compareTitle: 'Compare All Plans',
   allPlans: [
-    { name: 'Launch', desc: 'Up to 10 pages for starters' }, { name: 'Boost', desc: '20–30 pages with SEO' }, { name: 'Growth', desc: 'Up to 50 pages with marketing expert' },
+    { name: 'Launch', desc: 'Up to 10 pages for starters' }, { name: 'Boost', desc: 'Up to 30 pages with SEO' }, { name: 'Growth', desc: '50–100 pages with marketing expert' },
     { name: 'Platinum', desc: 'Unlimited e-commerce' }, { name: 'Custom', desc: 'Enterprise solutions' },
   ],
   closing: { eyebrow: 'Ready to Launch Your E-Commerce Store?', title: 'Build Your Online Business Today', priceLines: ['Setup: PKR 140,000 (one-time)', 'Monthly: PKR 55,000', 'Everything included'], cta: 'Start Your E-Commerce Store',
@@ -599,7 +584,7 @@ export const CUSTOM = {
   support: { title: 'Ongoing Support Options', options: [
     { title: 'Option 1: Included Maintenance', items: ['Monthly updates and monitoring', 'Bug fixes and patches', 'Performance optimization', 'Security maintenance', 'Basic support (email/WhatsApp)'], cost: 'PKR 50K-150K/month depending on complexity' },
     { title: 'Option 2: Premium Support', items: ['Included maintenance (above)', 'Priority support (24-hour response)', 'Phone support', 'Quarterly strategy calls', 'Proactive optimization'], cost: 'PKR 150K-300K/month' },
-    { title: 'Option 3: VIP Support', items: ['Included maintenance (above)', '24/7 emergency support', 'Dedicated support engineer', 'Monthly strategy calls', 'Continuous optimization', 'Feature development budget'], cost: 'PKR 300K-500K+/month' },
+    { title: 'Phone support and emergency line (Growth and Platinum)', items: ['Included maintenance (above)', '24/7 emergency support', 'Dedicated support engineer', 'Monthly strategy calls', 'Continuous optimization', 'Feature development budget'], cost: 'PKR 300K-500K+/month' },
   ] as SupportOption[], addOns: ['Feature development (PKR 50K-500K per feature)', 'Integrations (PKR 25K-250K per integration)', 'Design changes (PKR 10K-50K per change)', 'Content creation services', 'Marketing and SEO services'] },
   faqs: [
     { q: 'How much will my custom solution cost?', a: 'Depends on complexity. Typical range: PKR 500K - 15M+. During discovery call, we\'ll provide:', items: ['Initial estimate based on requirements', 'Detailed proposal with pricing', 'Timeline and deliverables', 'No surprises—transparent pricing'] },
@@ -626,7 +611,7 @@ export const CUSTOM = {
   ] },
   showcase: { title: 'Featured Custom Projects', items: ['E-commerce marketplace (PKR 3.5M)', 'SaaS platform (PKR 4.2M)', 'Real estate platform (PKR 2.8M)', 'Education platform (PKR 3.1M)', 'B2B wholesale platform (PKR 2.5M)'], note: 'Video walkthroughs and client testimonials available.' },
   allPlans: [
-    { name: 'Launch', desc: 'Up to 10 pages for starters' }, { name: 'Boost', desc: '20–30 pages with SEO' }, { name: 'Growth', desc: 'Up to 50 pages with marketing expert' },
+    { name: 'Launch', desc: 'Up to 10 pages for starters' }, { name: 'Boost', desc: 'Up to 30 pages with SEO' }, { name: 'Growth', desc: '50–100 pages with marketing expert' },
     { name: 'Platinum', desc: 'Unlimited e-commerce' }, { name: 'Custom', desc: 'Exactly what you need' },
   ],
   closing: { title: "Let's Create Your Custom Solution", body: "Not sure if you need custom? Let's talk. During a brief discovery call, we'll understand your needs and recommend the right solution (could be standard plan or custom). No pressure. Just honest advice.", cta: 'Schedule Your Discovery Call',
