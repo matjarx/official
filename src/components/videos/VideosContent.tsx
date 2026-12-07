@@ -12,12 +12,13 @@ import { useState } from 'react'
 import Link from 'next/link'
 import SiteChrome from '@/components/SiteChrome'
 import FaqSchema, { fromPairs } from '@/components/FaqSchema'
+import VideoSchema from '@/components/VideoSchema'
 import AmbientOrbs from '@/components/AmbientOrbs'
 import InstagramEmbed from './InstagramEmbed'
 import YouTubeEmbed, { isYouTube } from './YouTubeEmbed'
 import { routes } from '@/lib/routes'
 import {
-  HERO, INTRO, VIDEO_SECTIONS, CATEGORIES_BY_PURPOSE, CATEGORIES_BY_LENGTH,
+  HERO, INTRO, PROOF_LINE, VIDEO_SECTIONS, CATEGORIES_BY_PURPOSE,
   VIDEO_FAQS, RESOURCES_BY_AUDIENCE, CHANNELS,
 } from '@/lib/videos-data'
 import { FaqList } from '@/components/FaqList'
@@ -36,7 +37,7 @@ function VideoCard({ video }: { video: (typeof VIDEO_SECTIONS)[number]['videos']
       ) : video.url ? (
         <InstagramEmbed url={video.url} />
       ) : (
-        <div style={{ height: 140, background: 'linear-gradient(150deg, var(--navy), var(--olive-ground))', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+        <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', background: 'linear-gradient(150deg, var(--navy), var(--olive-ground))', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
           <span style={{ width: 42, height: 42, borderRadius: '50%', background: 'rgba(var(--surface-rgb), 0.14)', display: 'grid', placeItems: 'center' }}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="rgba(var(--ink-inverse-rgb), 0.85)"><path d="M8 5v14l11-7z" /></svg>
           </span>
@@ -102,7 +103,10 @@ export default function VideosContent({ content = DEFAULT_CONTENT }: { content?:
             if (available.length === 0) return null
             return (
               <section key={section.title} style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>
-                <span style={{ display: 'block', marginBottom: 22, fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>{section.title}</span>
+                <span style={{ display: 'block', marginBottom: section.title === 'About MatjarX' ? 10 : 22, fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>{section.title}</span>
+                {section.title === 'About MatjarX' && (
+                  <p style={{ margin: '0 0 22px', maxWidth: '56em', fontSize: 14, lineHeight: 1.6, color: 'var(--ink-5)' }}>{PROOF_LINE}</p>
+                )}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 20 }}>
                   {available.map((v) => <VideoCard key={v.number} video={v} />)}
                 </div>
@@ -118,21 +122,6 @@ export default function VideosContent({ content = DEFAULT_CONTENT }: { content?:
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: 18 }}>
               {CATEGORIES_BY_PURPOSE.map((c) => (
-                <div key={c.title} style={{ padding: '20px 24px 24px', borderRadius: 20, background: 'var(--surface)', border: '1px solid rgba(var(--ink-1-rgb), 0.08)', display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  <span style={{ fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 800, fontSize: 15, color: 'var(--ink-1)' }}>{c.title}</span>
-                  {c.videos.map((v) => <span key={v} style={{ fontSize: 12.5, lineHeight: 1.5, color: 'var(--ink-5)' }}>{v}</span>)}
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Categories by length */}
-          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '46px 24px 0' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14, textAlign: 'center', alignItems: 'center', marginBottom: 30 }}>
-              <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 3.6vw, 32px)', lineHeight: 1.16, letterSpacing: '-1px', color: 'var(--ink-1)' }}>By length</h2>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: 18 }}>
-              {CATEGORIES_BY_LENGTH.map((c) => (
                 <div key={c.title} style={{ padding: '20px 24px 24px', borderRadius: 20, background: 'var(--surface)', border: '1px solid rgba(var(--ink-1-rgb), 0.08)', display: 'flex', flexDirection: 'column', gap: 8 }}>
                   <span style={{ fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 800, fontSize: 15, color: 'var(--ink-1)' }}>{c.title}</span>
                   {c.videos.map((v) => <span key={v} style={{ fontSize: 12.5, lineHeight: 1.5, color: 'var(--ink-5)' }}>{v}</span>)}
@@ -191,6 +180,7 @@ export default function VideosContent({ content = DEFAULT_CONTENT }: { content?:
           <div style={{ height: 74 }} />
           {/* The questions were on the page and nowhere in the structured data. */}
           <FaqSchema faqs={fromPairs(VIDEO_FAQS_ACTIVE)} />
+          <VideoSchema sections={VIDEO_SECTIONS_ACTIVE} />
         </div>
       </div>
       </SiteChrome>

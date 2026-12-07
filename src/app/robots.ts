@@ -33,7 +33,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: '*', allow: '/', other: { 'Content-Signal': 'search=yes, ai-train=yes' } },
       ...AI_AGENTS.map((userAgent) => ({ userAgent, allow: '/' })),
     ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: [`${SITE_URL}/sitemap.xml`, `${SITE_URL}/video-sitemap.xml`],
     host: SITE_URL,
   }
 }
