@@ -45,6 +45,10 @@
    [
     "/complete-website-audit-for-organic-visibility",
     "check your website's SEO"
+   ],
+   [
+    "/blogs/website-development-in-pakistan-guide",
+    "website development guide"
    ]
   ],
   "/done-for-you-website": [
@@ -79,6 +83,14 @@
    [
     "/website-for-clinics-and-healthcare",
     "clinic website design"
+   ],
+   [
+    "/blogs/how-long-to-build-a-website",
+    "how long a website takes"
+   ],
+   [
+    "/blogs/website-development-in-pakistan-guide",
+    "website development in Pakistan"
    ]
   ],
   "/growth-marketing-service": [
@@ -89,6 +101,14 @@
    [
     "/local-national-and-global-seo",
     "SEO services"
+   ],
+   [
+    "/blogs/digital-marketing-guide-pakistan",
+    "digital marketing guide"
+   ],
+   [
+    "/blogs/meta-vs-tiktok-ads-cost",
+    "Facebook vs TikTok ads cost"
    ]
   ],
   "/local-national-and-global-seo": [
@@ -111,6 +131,14 @@
    [
     "/blogs/definitive-master-guide-to-generative-engine-optimization",
     "generative engine optimization"
+   ],
+   [
+    "/blogs/how-to-rank-on-google-maps",
+    "rank on Google Maps"
+   ],
+   [
+    "/blogs/seo-cost-in-pakistan",
+    "SEO cost in Pakistan"
    ]
   ],
   "/pricing": [
@@ -149,6 +177,10 @@
    [
     "/blogs/website-price-in-pakistan",
     "website price in Pakistan"
+   ],
+   [
+    "/blogs/seo-cost-in-pakistan",
+    "SEO cost in Pakistan"
    ]
   ],
   "/best-website-builder-pakistan": [
@@ -171,6 +203,10 @@
    [
     "/done-for-you-website",
     "done-for-you website"
+   ],
+   [
+    "/blogs/website-kaise-banaye",
+    "website kaise banaye"
    ]
   ],
   "/complete-website-audit-for-organic-visibility": [
@@ -185,6 +221,10 @@
    [
     "/blogs/local-seo-for-small-business-guide",
     "local SEO guide"
+   ],
+   [
+    "/blogs/on-page-seo-checklist",
+    "on-page SEO checklist"
    ]
   ],
   "/concierge-service": [
@@ -819,6 +859,10 @@
    [
     "/website-design-lahore",
     "Lahore"
+   ],
+   [
+    "/blogs/payment-gateways-in-pakistan",
+    "payment gateways in Pakistan"
    ]
   ],
   "/website-for-real-estate": [
@@ -1378,75 +1422,15 @@
  },
  "skipped": [
   {
-   "page": "/",
-   "href": "/blogs/website-development-in-pakistan-guide",
-   "anchor": "website development guide",
-   "why": "target returns 404"
-  },
-  {
-   "page": "/done-for-you-website",
-   "href": "/blogs/how-long-to-build-a-website",
-   "anchor": "how long a website takes",
-   "why": "target returns 404"
-  },
-  {
-   "page": "/done-for-you-website",
-   "href": "/blogs/website-development-in-pakistan-guide",
-   "anchor": "website development in Pakistan",
-   "why": "target returns 404"
-  },
-  {
-   "page": "/growth-marketing-service",
-   "href": "/blogs/digital-marketing-guide-pakistan",
-   "anchor": "digital marketing guide",
-   "why": "target returns 404"
-  },
-  {
-   "page": "/growth-marketing-service",
-   "href": "/blogs/meta-vs-tiktok-ads-cost",
-   "anchor": "Facebook vs TikTok ads cost",
-   "why": "target returns 404"
-  },
-  {
    "page": "/growth-marketing-service",
    "href": "/blogs/what-social-media-management-includes",
    "anchor": "what social media management includes",
    "why": "target returns 404"
   },
   {
-   "page": "/local-national-and-global-seo",
-   "href": "/blogs/how-to-rank-on-google-maps",
-   "anchor": "rank on Google Maps",
-   "why": "target returns 404"
-  },
-  {
-   "page": "/local-national-and-global-seo",
-   "href": "/blogs/seo-cost-in-pakistan",
-   "anchor": "SEO cost in Pakistan",
-   "why": "target returns 404"
-  },
-  {
-   "page": "/pricing",
-   "href": "/blogs/seo-cost-in-pakistan",
-   "anchor": "SEO cost in Pakistan",
-   "why": "target returns 404"
-  },
-  {
-   "page": "/best-website-builder-pakistan",
-   "href": "/blogs/website-kaise-banaye",
-   "anchor": "website kaise banaye",
-   "why": "target returns 404"
-  },
-  {
    "page": "/best-website-builder-pakistan",
    "href": "/blogs/ai-website-builder-vs-done-for-you",
    "anchor": "AI website builder",
-   "why": "target returns 404"
-  },
-  {
-   "page": "/complete-website-audit-for-organic-visibility",
-   "href": "/blogs/on-page-seo-checklist",
-   "anchor": "on-page SEO checklist",
    "why": "target returns 404"
   },
   {
@@ -1471,12 +1455,6 @@
    "page": "/website-for-clinics-and-healthcare",
    "href": "/blogs/clinic-website-playbook",
    "anchor": "clinic marketing",
-   "why": "target returns 404"
-  },
-  {
-   "page": "/website-for-online-stores-ecommerce",
-   "href": "/blogs/payment-gateways-in-pakistan",
-   "anchor": "payment gateways in pakistan",
    "why": "target returns 404"
   },
   {
