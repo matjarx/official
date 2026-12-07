@@ -78,7 +78,7 @@ export const LAUNCH: StandardPlanDetail = {
       ] },
       { title: 'Support', blocks: [
         { sub: [{ h: 'Email & WhatsApp Support', items: ['Dedicated support team', 'Response within 24 hours', 'Technical assistance', 'Non-emergency support'] }] },
-        { sub: [{ h: 'Support Hours', items: ['Monday-Saturday, 11 AM - 8 PM PKT', 'WhatsApp and email support', 'Average response: 24 hours'] }] },
+        { sub: [{ h: 'Support Hours', items: ['24/7', 'WhatsApp and email support', 'Average response: 24 hours'] }] },
       ] },
     ],
   },
@@ -184,7 +184,7 @@ export const BOOST: StandardPlanDetail = {
       ] },
       { title: 'Support & Phone Access', blocks: [
         { sub: [{ h: 'Premium Support', items: ['Email and WhatsApp support', 'VIP phone support (1 call/month included)', 'Priority response times', 'Dedicated account manager', '24-hour emergency support for critical issues'] }] },
-        { sub: [{ h: 'Support Hours', items: ['Monday-Saturday, 11 AM - 8 PM PKT', 'Phone support available', 'Average response: 4-8 hours'] }] },
+        { sub: [{ h: 'Support Hours', items: ['24/7', 'Phone support available', 'Average response: 4-8 hours'] }] },
       ] },
     ],
   },
@@ -306,7 +306,7 @@ export const GROWTH: StandardPlanDetail = {
       ] },
       { title: 'Expert Support', blocks: [
         { sub: [{ h: 'Dedicated Marketing Expert', items: ['Your personal marketing advisor', 'Monthly 1-on-1 strategy calls', 'Email and WhatsApp support', 'VIP phone support (unlimited)', 'Priority response times'] }] },
-        { sub: [{ h: 'Support Hours', items: ['Monday-Saturday, 11 AM - 8 PM PKT', 'Priority phone support', 'Average response: 2-4 hours', 'Emergency support 24/7 for critical issues'] }] },
+        { sub: [{ h: 'Support Hours', items: ['24/7', 'Priority phone support', 'Average response: 2-4 hours', 'Emergency support 24/7 for critical issues'] }] },
       ] },
     ],
   },

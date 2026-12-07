@@ -227,7 +227,7 @@ export const CITY_DATA: Record<CityKey, {
     quote: "Quotes from agencies here were in the hundreds of thousands. MatjarX delivered in a week for a fraction, and the quality held up.",
     quoteName: "Saeed Ahmed",
     quoteCompany: "Caterer, Islamabad",
-    officeLine: `Islamabad and Rawalpindi clients work with us over WhatsApp and video call — call ${BUSINESS_PHONE_DISPLAY}, Monday to Saturday, 11am to 8pm.`,
+    officeLine: `Islamabad and Rawalpindi clients work with us over WhatsApp and video call — WhatsApp and phone 24/7: ${BUSINESS_PHONE_DISPLAY}.`,
   },
   "jacobabad": {
     name: "Jacobabad",
@@ -294,7 +294,7 @@ export const CITY_DATA: Record<CityKey, {
     areasLine: "Clifton · DHA · Gulshan · Saddar · Korangi",
     areas: ["Clifton", "DHA Phase 1–8", "Zamzama", "Saddar", "Gulshan-e-Iqbal", "North Nazimabad", "Korangi", "Malir", "Shahrah-e-Faisal", "Tariq Road", "Zainab Market", "SITE Area", "Bahadurabad", "Gulistan-e-Johar"],
     areasNote: "Whether you run a boutique in Zainab Market, a clinic in DHA or a factory in SITE, the site is written for the customers in that area — not a generic Karachi paragraph.",
-    officeLine: "Visit us at B6, 4th Street, Zamzama, Clifton — Monday to Saturday, 11am to 8pm.",
+    officeLine: "Visit us at B6, 4th Street, Zamzama, Clifton — Monday to Saturday, 10am to 8pm.",
   },
   "khairpur": {
     name: "Khairpur",
@@ -371,7 +371,7 @@ export const CITY_DATA: Record<CityKey, {
     areasLine: "Gulberg · DHA · Model Town · Johar Town",
     areas: ["Gulberg", "DHA Lahore", "Model Town", "Johar Town", "Bahria Town", "Cantt", "Faisal Town", "Garden Town", "Iqbal Town", "Shadman", "Anarkali", "Azam Cloth Market", "Township", "Wapda Town"],
     areasNote: "Lahore's trade is concentrated by area — fabric in Azam Cloth Market, services in Gulberg, clinics in Model Town. We write and structure the site for the customers who actually search in your part of the city.",
-    officeLine: `Lahore clients work with us over WhatsApp and video call — call ${BUSINESS_PHONE_DISPLAY}, Monday to Saturday, 11am to 8pm.`,
+    officeLine: `Lahore clients work with us over WhatsApp and video call — WhatsApp and phone 24/7: ${BUSINESS_PHONE_DISPLAY}.`,
   },
   "larkana": {
     name: "Larkana",

@@ -106,7 +106,7 @@ export const HELP_CHANNELS: Channel[] = [
     bg: 'linear-gradient(160deg, rgba(0,51,102,0.96), rgba(0,28,51,0.96))', line: 'rgba(255,255,255,0.18)',
     shadow: '0 22px 50px rgba(4,18,31,0.28), inset 0 1px 0 rgba(255,255,255,0.2)',
     iconBg: 'rgba(37,211,102,0.18)', iconInk: '#25D366', ink: '#FFFFFF', valueInk: 'var(--butter)', muted: 'rgba(226,236,245,0.6)' },
-  { title: 'Call us', value: `${BUSINESS_PHONE_DISPLAY}`, note: 'Monday to Saturday, 11am to 8pm Pakistan time.',
+  { title: 'Call us', value: `${BUSINESS_PHONE_DISPLAY}`, note: '24/7.',
     icon: 'M6.5 4h3l1.5 3.6-2 1.4a10 10 0 0 0 5.5 5.5l1.4-2L19.5 14v3a1.6 1.6 0 0 1-1.8 1.6A14 14 0 0 1 5 6.3 1.6 1.6 0 0 1 6.5 4Z',
     bg: 'var(--glass-card-bg)', line: 'var(--glass-card-line)',
     shadow: 'var(--glass-card-shadow)',
@@ -127,7 +127,8 @@ export const HELP_SUBJECTS = ['A new website', 'Billing question', 'Website edit
 
 export const HELP_CONTACT_ROWS = [
   { label: 'Address', value: 'B6, 4th Street, Zamzama, Clifton, Karachi.', note: '', icon: 'M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z' },
-  { label: 'Hours', value: 'Monday – Saturday, 11am to 8pm.', note: '', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 8v4.5l3 2' },
+  { label: 'Contact', value: 'WhatsApp and phone: 24/7.', note: '', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 8v4.5l3 2' },
+  { label: 'Office hours', value: 'Monday – Saturday, 10am to 8pm.', note: '', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 8v4.5l3 2' },
   { label: 'Gulf clients', value: 'Connect support to schedule.', note: 'We work your time zone — ask for a UAE, Saudi or Qatar call slot.', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM3.5 12h17M12 3.5c2.2 2.3 3.4 5.3 3.4 8.5S14.2 18.2 12 20.5' },
   { label: 'Existing clients', value: 'Message your concierge from the dashboard for a reply within four working hours.', note: '', icon: 'M4.5 5.5h15v10h-9L6 19.5v-4H4.5z' },
 ]

@@ -71,7 +71,7 @@ export const HELP_ARTICLES: Record<HelpSlug, HelpArticle> = {
         { type: 'p', text: "**What to expect:**" },
         { type: 'ul', items: ["Introduction to your account manager", "Questions about your vision", "Clarifying timeline and next steps", "Discussing design and features", "Answering your questions"] },
         { type: 'p', text: "**How to schedule:**" },
-        { type: 'ul', items: ["Check your welcome email", "Click calendar link", "Choose time (Mon-Sat, 11 AM - 8 PM PKT)", "Confirm"] },
+        { type: 'ul', items: ["Check your welcome email", "Click calendar link", "Choose time (Mon–Fri, 10am–8pm PKT)", "Confirm"] },
         { type: 'p', text: "**Have ready:**" },
         { type: 'ul', items: ["Your completed questionnaire", "Photos or logo", "List of key pages", "Any special requirements"] },
       ] },
@@ -107,7 +107,7 @@ export const HELP_ARTICLES: Record<HelpSlug, HelpArticle> = {
       ] },
       { heading: "Need Help?", blocks: [
         { type: 'p', text: "**Contact us anytime:**" },
-        { type: 'ul', items: [`**WhatsApp:** ${BUSINESS_PHONE_DISPLAY}`, "**Email:** office@matjarx.com", `**Phone:** ${BUSINESS_PHONE_DISPLAY}`, "**Hours:** Monday-Saturday, 11 AM - 8 PM PKT"] },
+        { type: 'ul', items: [`**WhatsApp:** ${BUSINESS_PHONE_DISPLAY}`, "**Email:** office@matjarx.com", `**Phone:** ${BUSINESS_PHONE_DISPLAY}`, "**WhatsApp/Phone:** 24/7", "**Office hours:** Monday-Saturday, 10 AM - 8 PM PKT"] },
         { type: 'p', text: "[Contact Support →](#)" },
       ] },
     ],
@@ -425,7 +425,7 @@ export const HELP_ARTICLES: Record<HelpSlug, HelpArticle> = {
       ] },
       { heading: "Support", blocks: [
         { type: 'p', text: "**Domain or email questions?**" },
-        { type: 'ul', items: [`**WhatsApp:** ${BUSINESS_PHONE_DISPLAY}`, "**Email:** office@matjarx.com", `**Phone:** ${BUSINESS_PHONE_DISPLAY}`, "**Hours:** Monday-Saturday, 11 AM - 8 PM PKT"] },
+        { type: 'ul', items: [`**WhatsApp:** ${BUSINESS_PHONE_DISPLAY}`, "**Email:** office@matjarx.com", `**Phone:** ${BUSINESS_PHONE_DISPLAY}`, "**WhatsApp/Phone:** 24/7", "**Office hours:** Monday-Saturday, 10 AM - 8 PM PKT"] },
         { type: 'p', text: "[Contact Support →](#)" },
       ] },
     ],
@@ -560,7 +560,7 @@ export const HELP_ARTICLES: Record<HelpSlug, HelpArticle> = {
       ] },
       { heading: "Support", blocks: [
         { type: 'p', text: "**Questions about billing?**" },
-        { type: 'ul', items: ["**Email:** office@matjarx.com", `**WhatsApp:** ${BUSINESS_PHONE_DISPLAY}`, `**Phone:** ${BUSINESS_PHONE_DISPLAY}`, "**Hours:** Monday-Saturday, 11 AM - 8 PM PKT"] },
+        { type: 'ul', items: ["**Email:** office@matjarx.com", `**WhatsApp:** ${BUSINESS_PHONE_DISPLAY}`, `**Phone:** ${BUSINESS_PHONE_DISPLAY}`, "**WhatsApp/Phone:** 24/7", "**Office hours:** Monday-Saturday, 10 AM - 8 PM PKT"] },
         { type: 'p', text: "[Contact Support →](#)" },
       ] },
     ],
@@ -751,7 +751,7 @@ export const HELP_ARTICLES: Record<HelpSlug, HelpArticle> = {
       ] },
       { heading: "Support", blocks: [
         { type: 'p', text: "**E-commerce or payment questions?**" },
-        { type: 'ul', items: [`**WhatsApp:** ${BUSINESS_PHONE_DISPLAY}`, "**Email:** office@matjarx.com", `**Phone:** ${BUSINESS_PHONE_DISPLAY}`, "**Hours:** Monday-Saturday, 11 AM - 8 PM PKT"] },
+        { type: 'ul', items: [`**WhatsApp:** ${BUSINESS_PHONE_DISPLAY}`, "**Email:** office@matjarx.com", `**Phone:** ${BUSINESS_PHONE_DISPLAY}`, "**WhatsApp/Phone:** 24/7", "**Office hours:** Monday-Saturday, 10 AM - 8 PM PKT"] },
         { type: 'p', text: "[Contact Support →](#)" },
       ] },
     ],
@@ -924,7 +924,7 @@ export const HELP_ARTICLES: Record<HelpSlug, HelpArticle> = {
       ] },
       { heading: "Support", blocks: [
         { type: 'p', text: "**SEO and marketing questions?**" },
-        { type: 'ul', items: [`**WhatsApp:** ${BUSINESS_PHONE_DISPLAY}`, "**Email:** office@matjarx.com", `**Phone:** ${BUSINESS_PHONE_DISPLAY}`, "**Hours:** Monday-Saturday, 11 AM - 8 PM PKT"] },
+        { type: 'ul', items: [`**WhatsApp:** ${BUSINESS_PHONE_DISPLAY}`, "**Email:** office@matjarx.com", `**Phone:** ${BUSINESS_PHONE_DISPLAY}`, "**WhatsApp/Phone:** 24/7", "**Office hours:** Monday-Saturday, 10 AM - 8 PM PKT"] },
         { type: 'p', text: "[Contact Support →](#)" },
       ] },
     ],
@@ -1097,12 +1097,12 @@ export const HELP_ARTICLES: Record<HelpSlug, HelpArticle> = {
         { type: 'ul', items: ["Check internet connection", "Refresh page", "Try different browser", "Contact support"] },
         { type: "h3", text: "Getting Help" },
         { type: 'p', text: "**Account or security questions?**" },
-        { type: 'ul', items: ["**Email:** office@matjarx.com (most secure)", `**WhatsApp:** ${BUSINESS_PHONE_DISPLAY}`, `**Phone:** ${BUSINESS_PHONE_DISPLAY}`, "**Hours:** Monday-Saturday, 11 AM - 8 PM PKT"] },
+        { type: 'ul', items: ["**Email:** office@matjarx.com (most secure)", `**WhatsApp:** ${BUSINESS_PHONE_DISPLAY}`, `**Phone:** ${BUSINESS_PHONE_DISPLAY}`, "**WhatsApp/Phone:** 24/7", "**Office hours:** Monday-Saturday, 10 AM - 8 PM PKT"] },
         { type: 'p', text: "**Important:** Don't share password even with support. Ask for help instead." },
       ] },
       { heading: "Support", blocks: [
         { type: 'p', text: "**Need immediate help?**" },
-        { type: 'ul', items: [`**WhatsApp:** ${BUSINESS_PHONE_DISPLAY} (fastest)`, "**Email:** office@matjarx.com", `**Phone:** ${BUSINESS_PHONE_DISPLAY}`, "**Hours:** Monday-Saturday, 11 AM - 8 PM PKT"] },
+        { type: 'ul', items: [`**WhatsApp:** ${BUSINESS_PHONE_DISPLAY} (fastest)`, "**Email:** office@matjarx.com", `**Phone:** ${BUSINESS_PHONE_DISPLAY}`, "**WhatsApp/Phone:** 24/7", "**Office hours:** Monday-Saturday, 10 AM - 8 PM PKT"] },
         { type: 'p', text: "[Contact Support →](#)" },
       ] },
     ],

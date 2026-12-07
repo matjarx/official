@@ -312,7 +312,7 @@ export const LEGAL_DATA: Record<LegalDoc, LegalDocData> = {
       { heading: "13. Contact Information", blocks: [
         { type: "h3", text: "For Refund-Related Inquiries" },
         { type: 'p', text: "**MatjarX** B6, 4th Street, Zamzama, Clifton Karachi, Sindh, Pakistan" },
-        { type: 'ul', items: ["**Email:** office@MatjarX.com", `**Phone / WhatsApp:** ${BUSINESS_PHONE_DISPLAY}`, "**Hours:** Monday-Saturday, 11:00 AM – 8:00 PM PKT"] },
+        { type: 'ul', items: ["**Email:** office@MatjarX.com", `**Phone / WhatsApp:** ${BUSINESS_PHONE_DISPLAY} — 24/7`, "**Office hours:** Monday-Saturday, 10:00 AM – 8:00 PM PKT"] },
         { type: "h3", text: "Response Times" },
         { type: 'ul', items: ["**Email inquiries:** 24 business hours", "**WhatsApp inquiries:** 2-4 hours (business hours)", "**Phone:** Available during business hours"] },
       ] },
