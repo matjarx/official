@@ -2,9 +2,11 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import PlanContent from '@/components/plans/PlanContent'
 import { ALL_PLANS, PLAN_DATA, type PlanKey } from '@/lib/plan-data'
+import { PLAN_PRICE, planServiceDescription } from '@/lib/plans'
 import { routes } from '@/lib/routes'
 import { getMergedContent, getSeoOverride, type PlanContentShape, pageSeo } from '@/lib/marketing-content'
 import { escapeScriptHtml } from '@/lib/safe-script'
+import { ORGANIZATION_ID } from '@/lib/schema'
 
 // Re-checks marketing_content at most once a minute rather than only at
 // build time — otherwise an admin edit would need a full redeploy to show
@@ -37,16 +39,38 @@ export default async function PlanPage({ params }: { params: Promise<{ plan: str
 
   const content = await getMergedContent<PlanContentShape>(`plans/${plan}`)
   const p = ALL_PLANS[plan]
-  const d = PLAN_DATA[plan]
-  const priceNumber = Number(p.price.replace(/[^0-9.]/g, '')) || undefined
-  const productJsonLd = {
+  const price = PLAN_PRICE[plan]
+  const serviceJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
+    '@type': 'Service',
     name: `${p.name} Plan`,
-    description: d.subhead,
-    brand: { '@type': 'Brand', name: 'MatjarX' },
-    ...(priceNumber
-      ? { offers: { '@type': 'Offer', price: priceNumber, priceCurrency: 'PKR', url: `https://matjarx.com${routes.plan(plan)}`, availability: 'https://schema.org/InStock' } }
+    serviceType: 'Website design, hosting and SEO plan',
+    provider: { '@id': ORGANIZATION_ID },
+    areaServed: { '@type': 'Country', name: 'Pakistan' },
+    description: planServiceDescription(plan),
+    ...(price
+      ? {
+          offers: {
+            '@type': 'Offer',
+            url: `https://matjarx.com${routes.plan(plan)}`,
+            priceCurrency: 'PKR',
+            priceSpecification: [
+              {
+                '@type': 'UnitPriceSpecification',
+                price: price.monthly,
+                priceCurrency: 'PKR',
+                unitCode: 'MON',
+                referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+              },
+              {
+                '@type': 'PriceSpecification',
+                name: 'One-time setup fee',
+                price: price.setup,
+                priceCurrency: 'PKR',
+              },
+            ],
+          },
+        }
       : {}),
   }
 
@@ -54,7 +78,7 @@ export default async function PlanPage({ params }: { params: Promise<{ plan: str
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: escapeScriptHtml(JSON.stringify(productJsonLd)) }}
+        dangerouslySetInnerHTML={{ __html: escapeScriptHtml(JSON.stringify(serviceJsonLd)) }}
       />
       <PlanContent planKey={plan} content={content} />
     </>

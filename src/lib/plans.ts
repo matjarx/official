@@ -133,3 +133,42 @@ export const SAVINGS_TABLES: Record<'launch' | 'boost' | 'growth' | 'platinum', 
 }
 
 export const BILLING_SAVINGS_NOTE = '2 months free on yearly billing, 6 months free on two-year billing.'
+
+/**
+ * Plain numeric PKR prices — the single source for the Service schema on
+ * /plans/[plan] (see src/app/plans/[plan]/page.tsx). Custom has no fixed
+ * price, so it's left out rather than given a 0 or placeholder.
+ */
+export const PLAN_PRICE: Partial<Record<PlanKey, { monthly: number; setup: number }>> = {
+  launch: { monthly: 4500, setup: 22500 },
+  boost: { monthly: 15600, setup: 22500 },
+  growth: { monthly: 27000, setup: 22500 },
+  platinum: { monthly: 55000, setup: 140000 },
+}
+
+function blogPostClause(blogPosts: string): string {
+  const n = Number(blogPosts.match(/^\d+/)?.[0])
+  return n ? `${n} blog post${n === 1 ? '' : 's'} a month` : 'no blog posts'
+}
+
+function lowerFirst(s: string): string {
+  return s.charAt(0).toLowerCase() + s.slice(1)
+}
+
+/** Schema.org Service description for each plan page — built from PLAN_FACTS so it can't drift from the page content. */
+export function planServiceDescription(plan: PlanKey): string {
+  const f = PLAN_FACTS[plan]
+  const buildDays = lowerFirst(f.buildDays)
+  switch (plan) {
+    case 'launch':
+      return `A website of ${f.pages.toLowerCase()} pages with a Google Business Profile listing. ${f.edits}. Live in ${buildDays}.`
+    case 'boost':
+      return `A website of ${f.pages.toLowerCase()} pages, advanced SEO, ${f.edits.toLowerCase()}, ${blogPostClause(f.blogPosts)} and 1 call a month to go through your report. Live in ${buildDays}.`
+    case 'growth':
+      return `A website of ${f.pages} pages, advanced SEO, ${f.edits.toLowerCase()}, ${blogPostClause(f.blogPosts)}, a dedicated growth team and a monthly 1-on-1 marketing session. Live in ${buildDays}.`
+    case 'platinum':
+      return `A website of ${f.pages.toLowerCase()} pages with a full e-commerce platform, ${f.edits.toLowerCase()}, ${blogPostClause(f.blogPosts)} plus 20 social media posts a month, phone support and an emergency line. Live in ${buildDays}.`
+    case 'custom':
+      return 'A bespoke website and marketing build, scoped and priced on the discovery call. Contact us for a quote.'
+  }
+}
