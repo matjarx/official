@@ -37,6 +37,7 @@ function cellsFor(a: Cell, b: Cell, c: Cell, d: Cell) {
 
 export const COMPARE_GROUPS: { title: string; rows: [string, Cell, Cell, Cell, Cell][] }[] = [
   { title: 'Done-for-you website', rows: [
+    ['Pages', PLAN_FACTS.launch.pages, PLAN_FACTS.boost.pages, PLAN_FACTS.growth.pages, PLAN_FACTS.platinum.pages],
     ['Multi-page website built by our team', 1, 1, 1, 1],
     ['Copywriting and image selection', 1, 1, 1, 1],
     ['Custom domain and business email', `${PLAN_FACTS.launch.inboxes} inbox`, `${PLAN_FACTS.boost.inboxes} inboxes`, PLAN_FACTS.growth.inboxes, PLAN_FACTS.platinum.inboxes],
@@ -66,9 +67,10 @@ export const COMPARE_GROUPS: { title: string; rows: [string, Cell, Cell, Cell, C
   { title: 'Growth marketing service', rows: [
     ['Marketing plan for your business', 0, 0, 1, 1],
     ['1-on-1 monthly marketing session', 0, 0, 1, 1],
-    ['3 blog posts a month', 0, 0, 1, 1],
+    ['Blog posts written for you', 0, PLAN_FACTS.boost.blogPosts, PLAN_FACTS.growth.blogPosts, `${PLAN_FACTS.platinum.blogPosts.match(/^\d+/)?.[0]} a month`],
     ['Ads advice', 0, 0, 1, 1],
-    ['1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)', 0, 0, 0, 1],
+    ['20 social posts a month', 0, 0, 0, 1],
+    ['1 ad campaign a month (ad spend under Rs. 50,000, paid by you)', 0, 0, 0, 1],
     ['Reputation management', 0, 0, 1, 1],
   ] },
 ]
@@ -92,8 +94,8 @@ export const DEFAULT_HOW_TO_CHOOSE = [
 ]
 
 export const DEFAULT_FAQ_DATA = [
-  { question: 'Which plan is right for me?', answer: 'Launch gets you online with a professional website, domain, email and hosting. Boost adds unlimited done-for-you edits, advanced SEO and selling on Facebook and Instagram. Growth is our most popular plan — it adds a dedicated team and monthly marketing sessions. Platinum is a fully custom build for serious e-commerce.' },
-  { question: 'How many pages do I get on each plan?', answer: 'Launch: up to 10 pages. Boost: up to 30 pages. Growth: 50–100 pages. Platinum: unlimited pages. If you need more than your plan includes, we’ll tell you before you pay.' },
+  { question: 'Which plan is right for me?', answer: 'Launch gets you online with a professional website, hosting and business email; your domain is registered in your own name. Boost adds unlimited done-for-you edits, advanced SEO and selling on Facebook and Instagram. Growth is our most popular plan — it adds a dedicated team and monthly marketing sessions. Platinum is a fully custom build for serious e-commerce.' },
+  { question: 'How many pages do I get on each plan?', answer: 'Launch includes up to 10 pages, Boost up to 30, Growth 50–100, and Platinum is unlimited. Need something specific, like a client portal or a booking system? Ask us about a Custom plan.' },
   { question: 'How do I get started?', answer: 'Pick a plan and check out. You fill in a short questionnaire about your business, we build the whole site in seven days, then we launch it with you on a live call.' },
   { question: 'How does this all work?', answer: "Our team designs, writes and builds your site — you don't touch a builder. Once live, you can edit anything yourself in our editor. Boost, Growth and Platinum all include unlimited done-for-you edits." },
   { question: 'Can I switch plans?', answer: 'Yes, any time. Upgrading applies immediately and we only charge the difference. Downgrading takes effect at your next billing date.' },
@@ -102,7 +104,7 @@ export const DEFAULT_FAQ_DATA = [
   // Replaced a 30-day refund promise that /legal/terms (section 5) does
   // not make. This is the Terms' policy, worded as approved 13 Oct.
   { question: 'Can I get a refund?', answer: "The setup fee is refundable within 24 hours of payment if work hasn't started. Monthly fees aren't refundable once a billing cycle starts. You can cancel any time with 30 days' written notice.", link: { href: '/legal/refund', label: 'Read our Refund Policy.' } },
-  { question: 'Are there any hidden fees or extra charges?', answer: 'No hidden fees. Your quoted price includes website design and content, setup and launch, domain, email addresses and support. Payment gateways (JazzCash, EasyPaisa, SadaPay, PayFast, credit cards) charge their own transaction fees, but MatjarX takes 0% commission on your sales.' },
+  { question: 'Are there any hidden fees or extra charges?', answer: "No hidden fees. Your monthly fee and the one-time setup fee are the only regular MatjarX charges. Optional extras are priced up front: an extra blog post Rs. 3,500, an extra page Rs. 2,500, an extra call Rs. 2,500, and an extra email inbox Rs. 500 a month. Your domain is registered in your own name, so you pay the registrar directly: Rs. 2,100 a year for a .pk domain (PKNIC, billed every 2 years, checked Dec 2026) or about Rs. 1,500–3,000 for a .com in its first year. If we build your site on Shopify, Shopify's plan, apps and fees are paid to Shopify." },
   { question: 'What if my business needs are between two plans?', answer: "That's what the Custom plan is for — more pages than standard, more content, extra features or integrations, or a specific growth strategy tailored to your business. Talk to us and we'll scope out a plan that fits." },
 ]
 
@@ -125,10 +127,10 @@ const DARK_THEME = {
 // -- so those two fields stay page-specific rather than spread.
 export const DEFAULT_PLAN_ROWS = [
   { ...ALL_PLANS.launch, base: 4500, setup: '22,500', cta: 'Choose Launch', theme: LIGHT_THEME, tag: '', inherits: '', href: appSignup('launch'), why: '',
-    features: ['Built-for-you website or online store', 'Personalised design, made for your trade', 'Fast loading, structured to rank on Google', 'Ready in 7 days', 'Custom domain, or connect one you own', 'Professional business email address', 'Easy-to-use editor', '0% fees on sales and bookings', '1-on-1 launch and training call', 'Secure hosting and SSL certificate', 'No long-term contract'],
+    features: ['Built-for-you website or online store', 'Personalised design, made for your trade', 'Fast loading, structured to rank on Google', 'Ready in 7 days', 'Your domain, registered in your own name (you pay the registrar), or connect one you already own.', 'Professional business email address', 'Easy-to-use editor', '0% fees on sales and bookings', '1-on-1 launch and training call', 'Secure hosting and SSL certificate', 'No long-term contract'],
     bestFor: 'Perfect for: first-time builders and businesses testing the market.' },
   { ...ALL_PLANS.boost, base: 15600, setup: '22,500', cta: 'Choose Boost', theme: LIGHT_THEME, tag: '', inherits: 'Everything in Launch, plus:', href: appSignup('boost'),
-    features: ['5 business email addresses', 'Advanced SEO to rank on Google', PLAN_FACTS.boost.edits, 'Live chat, lead forms and multimedia added for you', 'Promote products on Facebook and Instagram', '1 call a month to go through your report'],
+    features: ['5 business email addresses', 'Advanced SEO to rank on Google', PLAN_FACTS.boost.edits, '1 blog post a month, written for you', 'Live chat, lead forms and multimedia added for you', 'Promote products on Facebook and Instagram', '1 call a month to go through your report'],
     why: 'Why Boost works: if your launch website is getting you started but you need more content, better search rankings, and advanced features to attract customers — Boost adds dedicated marketing content and SEO power to compete in your local market.',
     bestFor: 'Best for: restaurants wanting online menus, real estate agents expanding listings, service businesses building credibility, shops selling more products.' },
   { ...ALL_PLANS.growth, base: 27000, setup: '22,500', cta: 'Choose Growth', theme: DARK_THEME, tag: 'Most popular', inherits: 'Everything in Boost, plus:', href: appSignup('growth'),
@@ -136,7 +138,7 @@ export const DEFAULT_PLAN_ROWS = [
     why: "Why Growth wins: you're not just getting a website — you're getting a part-time marketing team. A dedicated expert works with you monthly, creating a personalised growth strategy and content plan that turns your website from a digital brochure into a lead-generating machine.",
     bestFor: 'Best for: law firms building reputation, clinics acquiring patients, consultants attracting clients, agencies managing growth — any business serious about generating consistent leads.' },
   { ...ALL_PLANS.platinum, base: 55000, setup: '140,000', cta: 'Talk to us', theme: LIGHT_THEME, tag: '', inherits: 'Everything in Growth, plus:', href: appSignup('platinum'),
-    features: ['Custom design', 'Full webstore built for you', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)', 'Unlimited products and unlimited edits', 'Sell subscriptions and digital products', 'Manage multi-seat bookings', 'Enhanced marketing integrations'],
+    features: ['Custom design', 'Full webstore built for you', '10 blog posts a month, written for you', '20 social posts a month', '1 ad campaign a month (ad spend under Rs. 50,000, paid by you)', 'Unlimited products and unlimited edits', 'Sell subscriptions and digital products', 'Manage multi-seat bookings', 'Enhanced marketing integrations'],
     why: "Why Platinum scales: it isn't just for e-commerce — it's for any business serious about owned-channel marketing and growth. You get a complete team of designers, content creators, SEO experts and social media strategists working together to grow your business.",
     bestFor: 'Best for: online stores, subscription businesses, agencies, courses, digital products, multi-location businesses, franchises — anyone serious about digital dominance.' },
 ]
@@ -322,6 +324,17 @@ export default function PricingContent({ content }: { content: PricingContentSha
           </div>
           <Link href={routes.plan('custom')} className="btn-primary">Talk to us about Custom</Link>
         </div>
+      </section>
+
+      {/* What others charge */}
+      <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '56px 24px 0' }}>
+        <h2 style={{ margin: '0 0 16px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(22px, 3.6vw, 30px)', lineHeight: 1.18, letterSpacing: '-0.8px', color: 'var(--ink-1)' }}>Website packages pricing: what others charge in Pakistan</h2>
+        <p style={{ margin: '0 0 14px', fontSize: 14.5, lineHeight: 1.65, color: 'var(--ink-4-alt)' }}>
+          Most website development packages in Pakistan are a one-time build fee, with hosting and changes billed separately afterwards. Published 2026 packages (checked Oct 2026; see our <Link href="/blogs/website-price-in-pakistan" style={{ fontWeight: 600 }}>website price guide</Link>): FMEOS lists a 1–3 page Starter at Rs. 49,000, a 1–5 page Pro at Rs. 110,000 and a 1–20 page Premium at Rs. 280,000. Ranglerz lists e-commerce packages from Rs. 225,000.
+        </p>
+        <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.65, color: 'var(--ink-4-alt)' }}>
+          MatjarX works differently: Launch is Rs. 22,500 setup, then Rs. 4,500 a month, with hosting, business email and support included. From Boost up, edits are done for you at no extra cost.
+        </p>
       </section>
 
       {/* How to choose your plan */}
