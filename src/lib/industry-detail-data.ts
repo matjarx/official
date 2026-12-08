@@ -114,7 +114,6 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
     ] },
     gettingStarted: { title: 'Your Real Estate Website in 7 Business Days (Platinum up to 10)', steps: ['Choose your plan', 'Provide property inventory', 'Setup agent profiles', 'Configure listing options', 'Property photos and details', 'Review and test', 'Launch!'] },
     faqs: [
-      { q: 'Can I auto-update listings from MLS?', a: 'Yes! MLS integration available (pricing varies by MLS).' },
       { q: 'How do I capture buyer leads?', a: 'Automatic lead forms on each property. You get email notifications instantly.' },
       { q: 'Can I add virtual tours?', a: 'Yes! Matterport, drone photos, and video tours supported.' },
       { q: 'What about sold properties?', a: 'Sold listings visible as social proof. Shows your sales activity and success.' },
