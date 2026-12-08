@@ -53,7 +53,7 @@ export const FEATURE_GROUPS: Record<FeatureGroupKey, { label: string; title: str
   operations: {
     label: 'Hosting & admin',
     title: 'The plumbing, handled',
-    body: 'Domain, email, hosting, security and backups included and maintained. Nothing here is ever a separate invoice.',
+    body: 'Hosting, email, security and backups included and maintained. Your domain stays in your own name; the only separate cost is the registrar\'s fee.',
     features: [
       { title: 'Custom domain', plan: 'Every plan', body: 'A .pk or .com registered in your name, or we connect one you already own and handle the DNS. It stays yours if you leave.', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM3.5 12h17M12 3.5c2.2 2.3 3.4 5.3 3.4 8.5S14.2 18.2 12 20.5', ...TAG_LAUNCH },
       { title: 'Business email', plan: 'Every plan', body: 'you@yourbusiness.pk instead of a Gmail address. One mailbox on Launch, five on Boost, unlimited on Growth and Platinum.', icon: 'M4 6h16v12H4zM4 7l8 6 8-6', ...TAG_LAUNCH },

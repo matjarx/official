@@ -24,7 +24,7 @@ const ROWS: Row[] = [
   ['Local payments', 'JazzCash, Easypaisa, bank transfer', 'Limited, international focus', 'Limited', 'Limited', 'Limited', 'DIY via plugins'],
   ['SEO ranking', 'Native from day one', 'Manual setup required', 'Limited', 'Moderate', 'Limited', 'Strong, with plugins'],
   ['Marketing team included', 'Growth and Platinum only', 'No', 'No', 'No', 'No', 'No'],
-  ['Domain included', 'Yes, first year', 'No', 'Yes', 'Yes', 'Varies', 'No'],
+  ['Domain', 'In your own name (you pay the registrar; we set it up)', 'No', 'Yes', 'Yes', 'Varies', 'No'],
   ['Hosting included', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'No, separate cost'],
   ['Support', 'Pakistani team, WhatsApp/phone 24/7', 'Chat + email, global queue', 'Chat + email', 'Chat + email', 'Chat + email', 'Community forums'],
   ['Realistic Year 1 cost (Rs.)', '76,500–800,000 (Launch–Platinum)', '252,000–1,500,000+', '192,000–732,000', '174,000–704,000', '170,000–780,000', '338,000–968,000'],

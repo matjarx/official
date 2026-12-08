@@ -45,7 +45,7 @@ export const SERVICE_DATA: Record<ServiceKey, ServiceDataEntry> = {
     ],
     gridTitle: "What's included in every website",
     gridItems: [
-      { title: 'Custom domain', body: 'A .pk or .com domain registered for you — or connect one you already own.', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM3.5 12h17M12 3.5c2.2 2.3 3.4 5.3 3.4 8.5S14.2 18.2 12 20.5' },
+      { title: 'Custom domain', body: 'A .pk or .com domain registered in your name (you pay the registrar), or connect one you already own.', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM3.5 12h17M12 3.5c2.2 2.3 3.4 5.3 3.4 8.5S14.2 18.2 12 20.5' },
       { title: 'Business email', body: 'you@yourbusiness.pk instead of a Gmail address. Set up and working from day one.', icon: 'M4 6h16v12H4zM4 7l8 6 8-6' },
       { title: 'Easy-to-use editor', body: 'Change photos, text, prices and products yourself from any device.', icon: 'M4 20h16M6 16 18 4l3 3L9 19H6z' },
       { title: '0% transaction fees', body: 'Sell products or take bookings and keep every rupee. We take no commission.', icon: 'M7 17 17 7M8.5 8.5h.01M15.5 15.5h.01M5 12a7 7 0 1 1 14 0 7 7 0 0 1-14 0Z' },

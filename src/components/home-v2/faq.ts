@@ -18,7 +18,7 @@ export const HOME_FAQ: SchemaFaq[] = [
   },
   {
     "question": "Are hosting, domain and email included?",
-    "answer": "Yes, in every plan: a custom domain (or connect one you already own), matching business email, fast secure hosting and an SSL certificate. There are no separate charges for these."
+    "answer": "Hosting, business email (1 inbox on Launch, 5 on Boost, unlimited on Growth and Platinum) and an SSL certificate are included in every plan. Your domain is registered in your name, in your own account. You pay the registrar directly (a .pk domain is Rs. 2,100 a year, billed every 2 years) and we set it up, or we connect a domain you already own."
   },
   {
     "question": "What if I don't like the website?",

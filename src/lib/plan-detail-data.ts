@@ -294,7 +294,7 @@ export const GROWTH: StandardPlanDetail = {
         { sub: [{ h: 'Reputation Management', items: ['Google Business Profile optimization', 'Review strategy and collection', 'Review response templates', 'Reputation monitoring'] }] },
       ] },
       { title: 'Domain & Professional Email', blocks: [
-        { sub: [{ h: 'Professional Domain', items: ['Free .com.pk or .pk domain (1 year)', 'Domain privacy protection', 'Domain management'] }] },
+        { sub: [{ h: 'Professional Domain', items: ['Domain registered in your own name (you pay the registrar; we set it up)', 'Domain management'] }] },
         { sub: [{ h: 'Professional Email', items: ['Unlimited professional email accounts', 'Custom branded emails', 'Email forwarding', 'Team collaboration'] }] },
       ] },
       { title: 'Hosting & Maintenance', blocks: [

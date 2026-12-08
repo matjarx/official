@@ -94,7 +94,7 @@ export default function SavingsCalculator() {
 
           <Link href={routes.pricing} className="btn-primary" style={{ marginTop: 6, display: 'block', textAlign: 'center' }}>Sign up now</Link>
         </div>
-        <span style={{ fontSize: 12, lineHeight: 1.55, textAlign: 'center', color: 'rgba(var(--ink-on-dark-rgb), 0.72)' }}>{fmt(MATJARX_FEE)} is the one-time Launch setup fee. Hosting, domain and business email are included.</span>
+        <span style={{ fontSize: 12, lineHeight: 1.55, textAlign: 'center', color: 'rgba(var(--ink-on-dark-rgb), 0.72)' }}>{fmt(MATJARX_FEE)} is the one-time Launch setup fee. Hosting and business email are included; your domain is registered in your name and paid directly to the registrar.</span>
       </div>
     </div>
   )

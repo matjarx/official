@@ -99,7 +99,7 @@ const BUILT_WITH = [
   ['Get listed on Google', 'SEO-friendly structure for better visibility'],
   ['0% transaction fees', 'On sales and bookings (no hidden charges)'],
   ['Phone support and emergency line (Growth and Platinum)', 'Whenever you need it'],
-  ['Domain and business email included', 'Professional presence from day one'],
+  ['Business email included; domain in your own name', 'Professional presence from day one'],
   ['Easy-to-use editor', 'Make future updates yourself'],
   ['No long-term contract', "Cancel with 30 days' written notice"],
   ['Pakistani payment support', 'JazzCash, EasyPaisa, SadaPay, PayFast'],

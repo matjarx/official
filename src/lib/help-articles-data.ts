@@ -305,11 +305,8 @@ export const HELP_ARTICLES: Record<HelpSlug, HelpArticle> = {
         { type: 'p', text: "**Available domains:** Most domains available for registration" },
       ] },
       { heading: "Getting a Domain", blocks: [
-        { type: "h3", text: "Option 1: We Register For You" },
-        { type: 'p', text: "**If you don't have a domain:**" },
-        { type: 'ul', items: ["During signup: \"I need a domain\"", "Choose domain name", "We register it for you", "Included in setup fee", "Domain is yours"] },
-        { type: 'p', text: "**Included:**" },
-        { type: 'ul', items: ["First year registration", "Automatic renewal", "Privacy protection", "Management through your account"] },
+        { type: "h3", text: "Option 1: We set it up for you" },
+        { type: 'p', text: "We register the domain in your name, in your own account. You pay the registrar directly (.pk is Rs. 2,100 a year, billed every 2 years; .com prices vary by registrar). The domain is always yours, and we connect it to your website and set up your email." },
         { type: "h3", text: "Option 2: You Already Have One" },
         { type: 'p', text: "**If you own a domain:**" },
         { type: 'ul', items: ["Keep your current domain", "We connect it to your site", "Takes 24-48 hours to activate", "No additional charge"] },
@@ -433,7 +430,7 @@ export const HELP_ARTICLES: Record<HelpSlug, HelpArticle> = {
     faqs: [
       ["Can I have multiple domains?", "Yes! Connect multiple domains to different sites or same site."],
       ["Can I transfer my domain to another provider later?", "Yes! Domains are yours. You can transfer anytime."],
-      ["How much does a domain cost?", "~PKR 1,500-3,500/year depending on domain type. First year often included."],
+      ["How much does a domain cost?", "A .pk domain costs Rs. 2,100 a year from PKNIC, billed every 2 years (since 1 Aug 2026); resellers may charge more. A .com usually costs about PKR 1,500–3,000 for the first year, and renewals can be higher. You pay the registrar directly."],
       ["How many email accounts can I create?", "Depends on your plan (5-25 accounts included)."],
       ["Can I add more email accounts?", "Yes! Additional accounts at ~PKR 500/month each."],
       ["Can I rename an email account?", "No, but you can create new one and delete old one."],
