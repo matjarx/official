@@ -96,8 +96,8 @@ export const SERVICE_DATA: Record<ServiceKey, ServiceDataEntry> = {
   },
   concierge: {
     kicker: 'Concierge service',
-    titleLead: 'Get the VIP experience with our',
-    titleMark: 'concierge service',
+    titleLead: 'Get a named concierge who replies within 30 minutes,',
+    titleMark: 'Monday to Friday.',
     subtitle: 'Edits done by our team, as agreed in your plan.',
     heroCta: 'See plans',
     pitchTitle: 'Agency-level support, without the agency invoice',

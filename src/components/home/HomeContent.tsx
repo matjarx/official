@@ -98,7 +98,7 @@ const BUILT_WITH = [
   ['Custom design and content', 'Professionally created, not templated'],
   ['Get listed on Google', 'SEO-friendly structure for better visibility'],
   ['0% transaction fees', 'On sales and bookings (no hidden charges)'],
-  ['VIP support', 'Whenever you need it'],
+  ['Phone support and emergency line (Growth and Platinum)', 'Whenever you need it'],
   ['Domain and business email included', 'Professional presence from day one'],
   ['Easy-to-use editor', 'Make future updates yourself'],
   ['No long-term contract', "Cancel with 30 days' written notice"],

@@ -28,7 +28,7 @@ export const CONTACT_OFFICE_ROWS = [
   { label: 'Contact', value: 'WhatsApp and phone: 24/7', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 8v4.5l3 2' },
   { label: 'Office hours', value: 'Monday to Saturday, 10am to 8pm PKT', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 8v4.5l3 2' },
   { label: 'Gulf clients', value: 'We work your time zone — ask for a UAE or Saudi call slot', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM3.5 12h17M12 3.5c2.2 2.3 3.4 5.3 3.4 8.5S14.2 18.2 12 20.5' },
-  { label: 'Existing clients', value: 'Message your concierge from the dashboard for a reply within four working hours', icon: 'M4.5 5.5h15v10h-9L6 19.5v-4H4.5z' },
+  { label: 'Existing clients', value: 'Message your concierge from the dashboard for a reply within 30 minutes, Monday to Friday, 10am–8pm', icon: 'M4.5 5.5h15v10h-9L6 19.5v-4H4.5z' },
 ]
 
 export const CONTACT_SUPPORT_CATEGORIES = [
