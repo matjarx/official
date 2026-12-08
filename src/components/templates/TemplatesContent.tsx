@@ -235,7 +235,7 @@ export default function TemplatesContent({
           {/* Support */}
           <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '66px 24px 0', textAlign: 'center' }}>
             <h2 style={{ margin: '0 0 8px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 800, fontSize: 'clamp(20px, 2.8vw, 26px)', color: 'var(--ink-1)' }}>Questions about templates?</h2>
-            <p style={{ margin: 0, fontSize: 14.5, color: 'var(--ink-5)' }}>WhatsApp / phone {BUSINESS_PHONE_DISPLAY} · office@matjarx.com · Monday–Saturday, 11 AM–8 PM PKT</p>
+            <p style={{ margin: 0, fontSize: 14.5, color: 'var(--ink-5)' }}>WhatsApp and phone: 24/7 on {BUSINESS_PHONE_DISPLAY} · office@matjarx.com · Karachi office: Monday–Saturday, 10 AM–8 PM PKT</p>
           </section>
 
           {/* Closing CTA */}

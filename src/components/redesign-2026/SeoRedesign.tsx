@@ -167,9 +167,9 @@ export default function SeoRedesign() {
           <div className={shared.wrap}>
             <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>Pricing</span><h2>How our SEO plans work</h2></div>
             <div className={s['pricing-strip']}>
-              <div className={s.plan} data-reveal="up"><h3>Boost</h3><div className={s.price}>Rs. 15,600<span>+ setup</span></div><ul><li>Local SEO</li><li>Google Business Profile</li><li>2 GBP posts/month</li></ul></div>
-              <div className={`${s.plan} ${s.hi}`} data-reveal="up"><span className={s.badge}>Most popular</span><h3>Growth</h3><div className={s.price}>Rs. 27,000<span>+ setup</span></div><ul><li>Full SEO</li><li>3 blog posts/month</li><li>10 backlinks a month</li><li>Dedicated expert + monthly 1-on-1</li></ul></div>
-              <div className={s.plan} data-reveal="up"><h3>Platinum</h3><div className={s.price}>Rs. 55,000<span>+ setup</span></div><ul><li>Full SEO</li><li>20 social media posts/month</li><li>1 managed ad campaign (spend under Rs. 50,000, paid by you to the platform)</li></ul></div>
+              <div className={s.plan} data-reveal="up"><h3>Boost</h3><div className={s.price}>Rs. 15,600<span>/mo + Rs. 22,500 setup</span></div><ul><li>Local SEO</li><li>Google Business Profile</li><li>2 GBP posts/month</li></ul></div>
+              <div className={`${s.plan} ${s.hi}`} data-reveal="up"><span className={s.badge}>Most popular</span><h3>Growth</h3><div className={s.price}>Rs. 27,000<span>/mo + Rs. 22,500 setup</span></div><ul><li>Full SEO</li><li>3 blog posts/month</li><li>10 backlinks a month</li><li>Dedicated expert + monthly 1-on-1</li></ul></div>
+              <div className={s.plan} data-reveal="up"><h3>Platinum</h3><div className={s.price}>Rs. 55,000<span>/mo + Rs. 140,000 setup</span></div><ul><li>Full SEO</li><li>20 social media posts/month</li><li>1 managed ad campaign (spend under Rs. 50,000, paid by you to the platform)</li></ul></div>
             </div>
             <p style={{ margin: '16px 2px 0', fontSize: 13.5, color: 'var(--rdx-ink-soft)' }}>Not sure which plan fits? <a href="https://wa.me/923033720953" target="_blank" rel="noopener" style={{ color: '#25D366', fontWeight: 700, textDecoration: 'none' }}>Ask us on WhatsApp →</a></p>
             <div className={s.steps}>

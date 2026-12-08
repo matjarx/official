@@ -101,7 +101,7 @@ export const SERVICE_DATA: Record<ServiceKey, ServiceDataEntry> = {
     subtitle: 'Edits done by our team, as agreed in your plan.',
     heroCta: 'See plans',
     pitchTitle: 'Agency-level support, without the agency invoice',
-    pitchBody: "Send a WhatsApp message and consider it done. New photos, a seasonal offer, a price change, a whole new section — your concierge handles it and replies inside four working hours.",
+    pitchBody: "Send a WhatsApp message and consider it done. New photos, a seasonal offer, a price change, a whole new section — your concierge handles it and replies within 30 minutes, Monday to Friday, 10am–8pm.",
     blocks: [
       { stat: 'Edits done by our team, as agreed in your plan', titleLead: 'Ask for anything, and', titleMark: 'we do it',
         points: ['Change a photo, a price, a phone number, a whole page', 'Add a new section, gallery or form', 'Seasonal campaigns and Ramzan offers set up for you', 'No ticket queues — a named person who knows your business'],
@@ -125,7 +125,7 @@ export const SERVICE_DATA: Record<ServiceKey, ServiceDataEntry> = {
     quote: 'Very cooperative team. They handle strategy and consultation, and they now manage both of my websites.',
     quoteName: 'Farooq Butt', quoteCompany: 'Butt Enterprises',
     resultStats: [
-      { value: '4 hours', label: 'average concierge reply time' },
+      { value: '30 min', label: 'average concierge reply time (Mon–Fri, 10am–8pm)' },
       { value: '0', label: 'tickets, queues or hold music' },
     ],
   },

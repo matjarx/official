@@ -464,7 +464,7 @@ export const HELP_ARTICLES: Record<HelpSlug, HelpArticle> = {
         { type: 'p', text: "**Monthly Invoices:**" },
         { type: 'ul', items: ["Charged on the same day each month", "Same billing date as signup", "Invoice emailed before charge"] },
         { type: "h3", text: "Payment Methods" },
-        { type: 'p', text: "**Accepted:** Bank transfer only" },
+        { type: 'p', text: "You pay MatjarX by bank transfer. Your customers can pay you by COD, JazzCash, Easypaisa, PayFast (cards) or bank transfer." },
         { type: 'p', text: "**How to pay:**" },
         { type: 'ul', items: ["Receive invoice via email", "Transfer amount to provided account", "Include invoice number in transfer", "Confirmation sent within 24 hours"] },
         { type: "h3", text: "Grace Period" },
