@@ -9,6 +9,12 @@ import { slugifyCategory } from '@/lib/blog-categories'
 import { ORGANIZATION_ID, breadcrumbJsonLd } from '@/lib/schema'
 import { faqFromBody } from '@/lib/blog-faq'
 import { escapeScriptHtml } from '@/lib/safe-script'
+import { getVideoByNumber } from '@/lib/videos-data'
+import SingleVideoSchema from '@/components/videos/SingleVideoSchema'
+
+// The price-guide post embeds video #9 (Dec 2026 video-match table) right
+// after its cost-comparison table -- see BlogPostContent.tsx's renderBody.
+const PRICE_GUIDE_SLUG = 'website-price-in-pakistan'
 
 // Back to ISR (revalidate=60) now that publishing/editing a post calls
 // POST /api/revalidate explicitly (src/app/api/revalidate/route.ts -- a
@@ -151,6 +157,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           dangerouslySetInnerHTML={{ __html: escapeScriptHtml(JSON.stringify(faqJsonLd)) }}
         />
       )}
+      {post.slug === PRICE_GUIDE_SLUG && <SingleVideoSchema video={getVideoByNumber(9)} />}
       {/* allPosts only resolves relatedSlugs to a title and a cover.
           Bodies stripped, or every post ships all 28 articles. */}
       <BlogPostContent post={post} allPosts={allPosts.map(toCard)} h1={seo?.h1} />

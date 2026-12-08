@@ -20,6 +20,9 @@ import FaqSchema from '@/components/FaqSchema'
 import { breadcrumbJsonLd, ORGANIZATION_ID } from '@/lib/schema'
 import { escapeScriptHtml } from '@/lib/safe-script'
 import { routes } from '@/lib/routes'
+import { getVideoByNumber } from '@/lib/videos-data'
+import VideoEmbedSection from '@/components/videos/VideoEmbedSection'
+import SingleVideoSchema from '@/components/videos/SingleVideoSchema'
 import RedesignMotion from './RedesignMotion'
 import s from './karachi.module.css'
 import shared from './redesign-shared.module.css'
@@ -29,6 +32,7 @@ const Check = () => (
 )
 
 const ROOT_ID = 'page-karachi-redesign'
+const KARACHI_VIDEO = getVideoByNumber(15)
 
 const FAQS = [
   { question: 'How much does a website cost in Karachi?', answer: 'Plans start at Rs. 4,500/month plus a Rs. 22,500 setup fee. Higher plans add more pages, deeper SEO and, on Platinum, social media and ads management.' },
@@ -72,6 +76,7 @@ export default function KarachiRedesign() {
       ]))) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: escapeScriptHtml(JSON.stringify(serviceJsonLd)) }} />
       <FaqSchema faqs={FAQS} />
+      <SingleVideoSchema video={KARACHI_VIDEO} />
 
         <section className={`${s.hero} ${shared.heroMotion}`} data-hero data-tone="#00264d">
           <Image className={s['hero-photo']} src="/redesign-2026/karachi-sunset-skyline.webp" alt="Karachi skyline at sunset with Mazar-e-Quaid" fill sizes="100vw" style={{ objectFit: 'cover' }} priority />
@@ -194,6 +199,17 @@ export default function KarachiRedesign() {
               <div className={`${s.side} ${s.bad}`} data-reveal="up"><h4>Other options in the market</h4><p>Published website packages from Pakistani agencies range from about PKR 49,000 to 280,000+ (checked Oct 2026). A self-managed WordPress site carries its own ongoing hosting and plugin costs on top of the build — shared hosting alone runs roughly PKR 3,000–10,000 a year, more for a busier store — and usually needs a developer for changes.</p></div>
               <div className={`${s.side} ${s.good}`} data-reveal="up"><h4>What MatjarX includes</h4><p>Our setup fee is Rs. 22,500 for Launch, Boost and Growth, with hosting, changes and support included in the monthly fee rather than billed separately afterward — one bill, one team, no developer on call. See our <a href="https://matjarx.com/blogs/website-price-in-pakistan" target="_blank" rel="noopener" style={{ color: '#fff', fontWeight: 700, textDecoration: 'underline' }}>website price guide</a> for the full comparison.</p></div>
             </div>
+          </div>
+        </section>
+
+        <section data-tone="#F7EEDD">
+          <div className={shared.wrap}>
+            <VideoEmbedSection
+              heading="Our Karachi office"
+              title={KARACHI_VIDEO.title}
+              url={KARACHI_VIDEO.url}
+              caption={KARACHI_VIDEO.body}
+            />
           </div>
         </section>
 

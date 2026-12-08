@@ -130,8 +130,23 @@ export const RESOURCES_BY_AUDIENCE = [
   ] },
   { title: 'For Business Owners Ready to Launch', groups: [
     { label: 'Understand Our Plans', videos: ['Website Cost in Pakistan: Rs. 100,000 Budget with Boost', 'Boost Website Plan Pakistan: Price, Features and 7-Day Delivery', 'Custom Website Offer Pakistan: Platinum Rs. 140,000 One-Time'] },
-    { label: 'What to Expect', videos: ['7 Features Every Good Business Website Needs to Succeed Online', "Website Do's and Don'ts: Rules for a Better Business Website"] },
+    { label: 'What to Expect', videos: ["7 Features Every Good Business Website Needs to Succeed Online", "Website Do's and Don'ts: Rules for a Better Business Website"] },
   ] },
 ]
+
+const ALL_VIDEOS = VIDEO_SECTIONS.flatMap((s) => s.videos)
+
+/**
+ * A single video, by its `number`, for pages outside /videos that embed
+ * just one (city pages, plan pages, the price-guide blog post). Pulling
+ * from the same VIDEO_SECTIONS data /videos renders means the embed and
+ * its VideoObject schema can't drift from the /videos card for the same
+ * video.
+ */
+export function getVideoByNumber(number: number): Video {
+  const video = ALL_VIDEOS.find((v) => v.number === number)
+  if (!video) throw new Error(`videos-data.ts: no video with number ${number}`)
+  return video
+}
 
 export const CHANNELS = { whatsapp: `${BUSINESS_PHONE_DISPLAY}`, email: 'office@matjarx.com' }

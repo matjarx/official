@@ -24,6 +24,11 @@ import { richText, plainText } from '@/lib/rich-text'
 import { slugifyCategory } from '@/lib/blog-categories'
 import { FAQ_HEADING } from '@/lib/blog-faq'
 import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
+import { getVideoByNumber } from '@/lib/videos-data'
+import VideoEmbedSection from '@/components/videos/VideoEmbedSection'
+
+const PRICE_GUIDE_SLUG = 'website-price-in-pakistan'
+const PRICE_GUIDE_VIDEO = getVideoByNumber(9)
 
 // allPosts comes from the same getBlogPosts() call the page already made
 // for the listing — resolving relatedSlugs against the live table rather
@@ -250,6 +255,31 @@ function renderGroups(groups: RenderGroup[]): ReactNode[] {
   })
 }
 
+// The price-guide post's video (#9 in the Dec 2026 video-match table) is
+// *of* that post's freelancers/agencies/builders/done-for-you comparison
+// table -- so it goes right after that table's first appearance, found
+// dynamically rather than hardcoding a body index that would silently go
+// stale the next time this post's body is edited.
+function renderBody(post: BlogPost): ReactNode[] {
+  const groups = groupBody(post.body)
+  const nodes = renderGroups(groups)
+  if (post.slug === PRICE_GUIDE_SLUG) {
+    const tableIndex = groups.findIndex((g) => g.kind === 'block' && g.block.t === 'table')
+    if (tableIndex !== -1) {
+      nodes.splice(tableIndex + 1, 0,
+        <VideoEmbedSection
+          key="price-guide-video"
+          heading="This comparison, in 41 seconds"
+          title={PRICE_GUIDE_VIDEO.title}
+          url={PRICE_GUIDE_VIDEO.url}
+          caption={PRICE_GUIDE_VIDEO.body}
+        />
+      )
+    }
+  }
+  return nodes
+}
+
 export default function BlogPostContent({ post, allPosts, h1 }: { post: BlogPost; allPosts: BlogPost[]; h1?: string }) {
   const toc = post.body
     .map((b, i) => ({ ...b, index: i }))
@@ -393,7 +423,7 @@ export default function BlogPostContent({ post, allPosts, h1 }: { post: BlogPost
                 <ArticleToc items={toc.map((t) => ({ id: headingId(plainText(t.text), t.index), text: plainText(t.text) }))} />
               )}
                 <article style={{ minWidth: 0, maxWidth: '100%', display: 'flex', flexDirection: 'column', gap: 24 }}>
-                  {renderGroups(groupBody(post.body))}
+                  {renderBody(post)}
 
                   {seoServiceLine && (
                     <p style={{ margin: 0, fontSize: 17, lineHeight: 1.72, color: 'var(--ink-3-alt)' }}>
@@ -416,7 +446,7 @@ export default function BlogPostContent({ post, allPosts, h1 }: { post: BlogPost
             <section style={{ maxWidth: 1300, margin: '0 auto', padding: '52px 24px 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 46, alignItems: 'start' }}>
 
               <article style={{ minWidth: 0, maxWidth: 680, display: 'flex', flexDirection: 'column', gap: 24 }}>
-                {renderGroups(groupBody(post.body))}
+                {renderBody(post)}
 
                 {seoServiceLine && (
                   <p style={{ margin: 0, fontSize: 17, lineHeight: 1.72, color: 'var(--ink-3-alt)' }}>

@@ -27,11 +27,18 @@ import { BUSINESS_PHONE_DISPLAY, WHATSAPP_HREF } from '@/lib/contact-details'
 import { seoH1 } from '@/lib/seo-h1'
 import BodyLinks from '@/components/BodyLinks'
 import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
+import { getVideoByNumber } from '@/lib/videos-data'
+import VideoEmbedSection from '@/components/videos/VideoEmbedSection'
+import SingleVideoSchema from '@/components/videos/SingleVideoSchema'
 
 const DEFAULT_CONTENT: Record<PlanKey, PlanContentShape> = (Object.keys(ALL_PLANS) as PlanKey[]).reduce((acc, key) => {
   acc[key] = { ...ALL_PLANS[key], ...PLAN_DATA[key], detail: undefined }
   return acc
 }, {} as Record<PlanKey, PlanContentShape>)
+
+// Only Boost and Platinum have a matching video (see the Dec 2026
+// video-match table); other plans render no embed at all.
+const PLAN_VIDEO_NUMBER: Partial<Record<PlanKey, number>> = { boost: 14, platinum: 13 }
 
 export default function PlanContent({ planKey, content = DEFAULT_CONTENT[planKey] }: { planKey: PlanKey; content?: PlanContentShape }) {
   const [openFaq, setOpenFaq] = useState(0)
@@ -48,6 +55,11 @@ export default function PlanContent({ planKey, content = DEFAULT_CONTENT[planKey
   const p = content
   const d = content
   const others = otherPlansFor(planKey)
+  const videoNumber = PLAN_VIDEO_NUMBER[planKey]
+  const video = videoNumber ? getVideoByNumber(videoNumber) : null
+  // Approved caption: this plan's video says the offer ends 31 Dec 2026 --
+  // review this embed (and whether the video needs replacing) on 1 Jan 2027.
+  const videoCaption = planKey === 'platinum' ? 'Rs. 140,000 one-time setup, then Rs. 55,000 a month.' : video?.body
 
   return (
     <div style={PAGE_ROOT}>
@@ -57,6 +69,7 @@ export default function PlanContent({ planKey, content = DEFAULT_CONTENT[planKey
         [p.name, routes.plan(planKey)],
       ]))) }} />
       <FaqSchema faqs={fromPairs(d.faqs)} />
+      {video && <SingleVideoSchema video={video} />}
       <AmbientOrbs />
       <div className="page-content">
         <SiteChrome active="pricing">
@@ -185,6 +198,18 @@ export default function PlanContent({ planKey, content = DEFAULT_CONTENT[planKey
             ))}
           </div>
         </section>
+
+        {/* Video (Boost and Platinum only — see the Dec 2026 video-match table) */}
+        {video && (
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
+            <VideoEmbedSection
+              heading={`See ${p.name} in action`}
+              title={video.title}
+              url={video.url}
+              caption={videoCaption || video.body}
+            />
+          </section>
+        )}
 
         {/* Compare with adjacent tier */}
         <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
