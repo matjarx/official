@@ -64,6 +64,9 @@ export const VIDEO_SECTIONS: VideoSection[] = [
       { number: 4, title: '7 Features Every Good Business Website Needs to Succeed Online', length: '0:47',
         body: 'Seven features every business website needs, from professional design and mobile-friendly pages to fast loading, clear navigation, strong calls to action and trust signals.',
         url: 'https://www.youtube.com/watch?v=ApKi9JvFqoY', uploadDate: '2026-11-16', duration: 'PT47S' },
+      { number: 16, title: 'Beautiful Website, Hidden SEO Problems | Real Estate Developer Website Audit', length: '6:16',
+        body: 'A real website audit for a real estate developer: a good-looking site with SEO problems holding it back from ranking. The kind of issues our Complete Website Audit finds and fixes.',
+        url: 'https://www.youtube.com/watch?v=K5vC95XCXKY', uploadDate: '2026-11-28', duration: 'PT6M16S' },
     ],
   },
   {
@@ -97,15 +100,18 @@ export const VIDEO_SECTIONS: VideoSection[] = [
       { number: 15, title: 'Website Design Company in Karachi, Pakistan | MatjarX', length: '0:47',
         body: 'Website design for Karachi businesses, from our office in Zamzama, Clifton. Get your business website live in 7 business days.',
         url: 'https://www.youtube.com/watch?v=VIpnQdjREfY', uploadDate: '2026-11-02', duration: 'PT47S' },
+      { number: 17, title: 'From Launch to Platinum E-Commerce – MatjarX Website Examples 2026', length: '0:16',
+        body: 'A quick look at real MatjarX websites across our plans, from Launch to a full Platinum e-commerce build.',
+        url: 'https://www.youtube.com/watch?v=VIubpfriAfM', uploadDate: '2026-01-31', duration: 'PT16S' },
     ],
   },
 ]
 
 export const CATEGORIES_BY_PURPOSE = [
   { title: 'Getting online', videos: ['Why Small Businesses Struggle to Get Online (and the Easy Fix)', 'Stop Building Your Own Website: Get Your Time Back for Customers', 'DIY Website Myths Debunked: Is Building Your Own Site Worth It?', "4 Website Builder Problems Business Owners Don't Expect (and Fixes)"] },
-  { title: 'What a good website needs', videos: ['Why Your Website Needs Great Content: Copy That Converts Visitors', "Website Do's and Don'ts: Rules for a Better Business Website", '7 Features Every Good Business Website Needs to Succeed Online'] },
+  { title: 'What a good website needs', videos: ['Why Your Website Needs Great Content: Copy That Converts Visitors', "Website Do's and Don'ts: Rules for a Better Business Website", '7 Features Every Good Business Website Needs to Succeed Online', 'Beautiful Website, Hidden SEO Problems | Real Estate Developer Website Audit'] },
   { title: 'Costs and plans', videos: ['Website Cost Comparison: DIY vs Agency vs MatjarX in Pakistan', 'Website Cost in Pakistan: Rs. 100,000 Budget with Boost', 'Boost Website Plan Pakistan: Price, Features and 7-Day Delivery', 'Custom Website Offer Pakistan: Platinum Rs. 140,000 One-Time'] },
-  { title: 'About MatjarX', videos: ['Why Choose MatjarX? Websites Built for Pakistani Businesses', 'Our Websites Are Great: Real Client Websites Built by MatjarX', 'Website Design Company in Karachi, Pakistan | MatjarX'] },
+  { title: 'About MatjarX', videos: ['Why Choose MatjarX? Websites Built for Pakistani Businesses', 'Our Websites Are Great: Real Client Websites Built by MatjarX', 'Website Design Company in Karachi, Pakistan | MatjarX', 'From Launch to Platinum E-Commerce – MatjarX Website Examples 2026'] },
 ]
 
 export const VIDEO_FAQS: [string, string][] = [

@@ -17,9 +17,17 @@ import { EXAMPLES, EXAMPLE_CATEGORIES, EXAMPLE_PILLARS } from '@/lib/examples-da
 import { seoH1 } from '@/lib/seo-h1'
 import BodyLinks from '@/components/BodyLinks'
 import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
+import { getVideoByNumber } from '@/lib/videos-data'
+import VideoEmbedSection from '@/components/videos/VideoEmbedSection'
+import SingleVideoSchema from '@/components/videos/SingleVideoSchema'
 
 export type WebsiteExamplesContentShape = { examples: typeof EXAMPLES; categories: typeof EXAMPLE_CATEGORIES; pillars: typeof EXAMPLE_PILLARS }
 const DEFAULT_CONTENT: WebsiteExamplesContentShape = { examples: EXAMPLES, categories: EXAMPLE_CATEGORIES, pillars: EXAMPLE_PILLARS }
+
+// Hardcoded (not part of `content`/WebsiteExamplesContentShape) so this
+// block survives a copy change made through the content editor, which
+// can only touch examples/categories/pillars.
+const EXAMPLES_VIDEO = getVideoByNumber(17)
 
 export default function WebsiteExamplesContent({ content = DEFAULT_CONTENT }: { content?: WebsiteExamplesContentShape }) {
   const EXAMPLES_ACTIVE = content.examples
@@ -120,6 +128,17 @@ export default function WebsiteExamplesContent({ content = DEFAULT_CONTENT }: { 
             ))}
           </div>
         </section>
+
+        {/* Example video (hardcoded block — see EXAMPLES_VIDEO above) */}
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
+          <VideoEmbedSection
+            heading="See our websites in action"
+            title={EXAMPLES_VIDEO.title}
+            url={EXAMPLES_VIDEO.url}
+            caption={EXAMPLES_VIDEO.body}
+          />
+        </section>
+        <SingleVideoSchema video={EXAMPLES_VIDEO} />
 
         <div style={{ height: 70 }} />
         <BodyLinks path="/website-examples" />

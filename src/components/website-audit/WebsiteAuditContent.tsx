@@ -25,6 +25,14 @@ import { FaqList } from '@/components/FaqList'
 import { seoH1 } from '@/lib/seo-h1'
 import { PAGE_ROOT, CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 import BodyLinks from '@/components/BodyLinks'
+import { getVideoByNumber } from '@/lib/videos-data'
+import VideoEmbedSection from '@/components/videos/VideoEmbedSection'
+import SingleVideoSchema from '@/components/videos/SingleVideoSchema'
+
+// Hardcoded (not part of `content`/WebsiteAuditContentShape) so this
+// block survives a copy change made through the content editor, which
+// can only touch hero/areas/process/faqs.
+const AUDIT_VIDEO = getVideoByNumber(16)
 
 function IntakeForm() {
   const [name, setName] = useState('')
@@ -290,6 +298,16 @@ export default function WebsiteAuditContent({ content = DEFAULT_CONTENT }: { con
             </div>
           </section>
 
+          {/* Example audit (hardcoded block — see AUDIT_VIDEO above) */}
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>
+            <VideoEmbedSection
+              heading="See a real audit"
+              title={AUDIT_VIDEO.title}
+              url={AUDIT_VIDEO.url}
+              caption={AUDIT_VIDEO.body}
+            />
+          </section>
+
           {/* Benefits */}
           <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14, textAlign: 'center', alignItems: 'center', marginBottom: 30 }}>
@@ -353,6 +371,7 @@ export default function WebsiteAuditContent({ content = DEFAULT_CONTENT }: { con
           <div style={{ height: 74 }} />
           {/* The questions were on the page and nowhere in the structured data. */}
           <FaqSchema faqs={fromPairs(AUDIT_FAQS_ACTIVE)} />
+          <SingleVideoSchema video={AUDIT_VIDEO} />
         </div>
       </div>
       </SiteChrome>
