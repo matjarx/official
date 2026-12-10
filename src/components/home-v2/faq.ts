@@ -10,7 +10,7 @@ export const HOME_FAQ: SchemaFaq[] = [
   },
   {
     "question": "Which plan is right for me?",
-    "answer": "Launch gets you online with a professional site, domain, email and hosting. Boost adds unlimited edits done by us for the first 30 days, advanced SEO and selling on Google, Facebook and Instagram. Growth is the one most businesses settle on — it adds a dedicated team, monthly 1-on-1 marketing sessions and 3 blog posts written for you every month. Platinum is a fully custom build for serious e-commerce."
+    "answer": "Launch gets you online with a professional site, business email and hosting; your domain is registered in your own name. Boost adds unlimited edits done by us for the first 30 days, advanced SEO and selling on Google, Facebook and Instagram. Growth is the one most businesses settle on — it adds a dedicated team, monthly 1-on-1 marketing sessions and 3 blog posts written for you every month. Platinum is a fully custom build for serious e-commerce."
   },
   {
     "question": "Can I edit the website myself afterwards?",

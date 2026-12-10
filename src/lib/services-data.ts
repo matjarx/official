@@ -85,7 +85,7 @@ export const SERVICE_DATA: Record<ServiceKey, ServiceDataEntry> = {
       { title: 'SEO audit report', body: "A plain-English report on what moved, what's ranking and what we're fixing next.", icon: 'M4 18V9M9.5 18V5M15 18v-6M20.5 18v-9' },
       { title: 'Keyword tracking', body: 'We track the searches that actually bring you customers, not vanity terms.', icon: 'M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM16 16l4.5 4.5' },
       { title: 'Technical fixes', body: 'Page speed, structured data, sitemaps and broken links — handled without asking you.', icon: 'M14.5 6.5a3.5 3.5 0 0 0 4.7 4.7L21 13l-8 8-2-2 8-8-1.8-1.8Z' },
-      { title: 'Content written for you', body: '3 blog posts a month on Growth and above, optimised for the terms you want to win.', icon: 'M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 13h6M10 16.5h4' },
+      { title: 'Content written for you', body: '3 blog posts a month on Growth, 10 a month on Platinum, optimised for the terms you want to win.', icon: 'M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 13h6M10 16.5h4' },
       { title: 'Competitor insight', body: "Who's outranking you locally, and exactly what we're doing about it.", icon: 'M4 20V6M4 6l7 4 9-5v9l-9 5-7-4Z' },
     ],
     resultStats: [

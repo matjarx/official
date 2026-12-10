@@ -18,7 +18,7 @@ import { amount } from '@/lib/money'
 import { useCurrency } from '@/components/CurrencyProvider'
 import { ALL_PLANS } from '@/lib/plan-data'
 import { PLAN_FACTS } from '@/lib/plans'
-import { parsePkr } from '@/lib/currency'
+import { parsePkr, formatCurrency } from '@/lib/currency'
 import type { PricingContentShape } from '@/lib/marketing-content'
 import { FaqList } from '@/components/FaqList'
 import { BUSINESS_PHONE_DISPLAY, TEL_HREF } from '@/lib/contact-details'
@@ -40,8 +40,8 @@ export const COMPARE_GROUPS: { title: string; rows: [string, Cell, Cell, Cell, C
     ['Pages', PLAN_FACTS.launch.pages, PLAN_FACTS.boost.pages, PLAN_FACTS.growth.pages, PLAN_FACTS.platinum.pages],
     ['Multi-page website built by our team', 1, 1, 1, 1],
     ['Copywriting and image selection', 1, 1, 1, 1],
-    ['Custom domain and business email', `${PLAN_FACTS.launch.inboxes} inbox`, `${PLAN_FACTS.boost.inboxes} inboxes`, PLAN_FACTS.growth.inboxes, PLAN_FACTS.platinum.inboxes],
-    ['Live in 7 days', 1, 1, 1, 1],
+    ['Business email inboxes', `${PLAN_FACTS.launch.inboxes} inbox`, `${PLAN_FACTS.boost.inboxes} inboxes`, PLAN_FACTS.growth.inboxes, PLAN_FACTS.platinum.inboxes],
+    ['Live in', '7 business days', '7 business days', '7 business days', 'Up to 10 business days'],
     ['No long-term contract', 1, 1, 1, 1],
   ] },
   { title: 'Pro website features', rows: [
@@ -70,7 +70,7 @@ export const COMPARE_GROUPS: { title: string; rows: [string, Cell, Cell, Cell, C
     ['Blog posts written for you', 0, PLAN_FACTS.boost.blogPosts, PLAN_FACTS.growth.blogPosts, `${PLAN_FACTS.platinum.blogPosts.match(/^\d+/)?.[0]} a month`],
     ['Ads advice', 0, 0, 1, 1],
     ['20 social posts a month', 0, 0, 0, 1],
-    ['1 ad campaign a month (ad spend under Rs. 50,000, paid by you)', 0, 0, 0, 1],
+    ['1 ad campaign designed and managed (ad spend under Rs. 50,000, paid by you to the platform)', 0, 0, 0, 1],
     ['Reputation management', 0, 0, 1, 1],
   ] },
 ]
@@ -138,7 +138,7 @@ export const DEFAULT_PLAN_ROWS = [
     why: "Why Growth wins: you're not just getting a website — you're getting a part-time marketing team. A dedicated expert works with you monthly, creating a personalised growth strategy and content plan that turns your website from a digital brochure into a lead-generating machine.",
     bestFor: 'Best for: law firms building reputation, clinics acquiring patients, consultants attracting clients, agencies managing growth — any business serious about generating consistent leads.' },
   { ...ALL_PLANS.platinum, base: 55000, setup: '140,000', cta: 'Talk to us', theme: LIGHT_THEME, tag: '', inherits: 'Everything in Growth, plus:', href: appSignup('platinum'),
-    features: ['Custom design', 'Full webstore built for you', '10 blog posts a month, written for you', '20 social posts a month', '1 ad campaign a month (ad spend under Rs. 50,000, paid by you)', 'Unlimited products and unlimited edits', 'Sell subscriptions and digital products', 'Manage multi-seat bookings', 'Enhanced marketing integrations'],
+    features: ['Custom design', 'Full webstore built for you', '10 blog posts a month, written for you', '20 social posts a month', '1 ad campaign designed and managed (ad spend under Rs. 50,000, paid by you to the platform)', 'Unlimited products and unlimited edits', 'Sell subscriptions and digital products', 'Manage multi-seat bookings', 'Enhanced marketing integrations'],
     why: "Why Platinum scales: it isn't just for e-commerce — it's for any business serious about owned-channel marketing and growth. You get a complete team of designers, content creators, SEO experts and social media strategists working together to grow your business.",
     bestFor: 'Best for: online stores, subscription businesses, agencies, courses, digital products, multi-location businesses, franchises — anyone serious about digital dominance.' },
 ]
@@ -171,15 +171,22 @@ export default function PricingContent({ content }: { content: PricingContentSha
   // The footer's selector drives this page too. Picking AED there used to
   // change three lines in the footer and leave every price on the pricing
   // page in rupees, which is the one page where it mattered.
-  const { isBase, price: inLocal } = useCurrency()
+  const { isBase, currency, price: inLocal } = useCurrency()
 
   // The worked example under the billing toggle, from Boost's real price.
   const boostBase = parsePkr(ALL_PLANS.boost.price) ?? 0
   const asMoney = (n: number) => inLocal(n) ?? `Rs. ${amount(n)}`
   const boostMonthly = asMoney(boostBase)
-  const boostYearly = asMoney(boostBase * 12)
-  const boostYearlySaving = asMoney(boostBase * 2)
-  const boostTwoYearSaving = asMoney(boostBase * 6)
+  // Yearly/savings figures are derived from the MONTHLY figure actually
+  // shown above, not from independently converting/rounding boostBase*12
+  // etc. -- converting each scale on its own can round to a different
+  // figure than 12x the displayed monthly price, which reads as a math
+  // error even though each number is individually a fair approximation.
+  const boostMonthlyNum = isBase ? boostBase : (parsePkr(boostMonthly) ?? boostBase)
+  const scaleMonthly = (months: number) => (isBase ? asMoney(boostBase * months) : formatCurrency(boostMonthlyNum * months, currency))
+  const boostYearly = scaleMonthly(12)
+  const boostYearlySaving = scaleMonthly(2)
+  const boostTwoYearSaving = scaleMonthly(6)
 
   const factor = CYCLE_FACTOR[cycle]
   const fmt = (n: number) => Math.round((n * factor) / 50) * 50
