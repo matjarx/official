@@ -14,8 +14,16 @@ import { FaqList, bullet } from '@/components/FaqList'
 import { H2, BlockList, CompareTable, TestimonialGrid } from '@/components/DetailPrimitives'
 import { useCurrency } from '@/components/CurrencyProvider'
 import { CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
+import { getVideoByNumber } from '@/lib/videos-data'
+import VideoEmbedSection from '@/components/videos/VideoEmbedSection'
+import SingleVideoSchema from '@/components/videos/SingleVideoSchema'
 
 const DETAIL: Record<ServiceKey, ServiceDetail> = { dfy: DFY, seo: SEO, concierge: CONCIERGE, growth: GROWTH }
+
+// Hardcoded (not part of `content`/ServicesContentShape) so this block
+// survives a copy change made through the content editor — same reasoning
+// as AUDIT_VIDEO in WebsiteAuditContent.tsx.
+const DFY_VIDEO = getVideoByNumber(18)
 
 export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
   // The service pages quote setup fees and monthly figures throughout.
@@ -46,6 +54,18 @@ export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
           ))}
         </div>
       </section>
+
+      {/* Video — DFY only (see DFY_VIDEO above) */}
+      {svc === 'dfy' && (
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '66px 24px 0' }}>
+          <VideoEmbedSection
+            heading="See it in action"
+            title={DFY_VIDEO.title}
+            url={DFY_VIDEO.url}
+            caption={DFY_VIDEO.body}
+          />
+        </section>
+      )}
 
       {/* Who we serve */}
       {d.whoWeServe && (
@@ -243,6 +263,7 @@ export default function ServiceDetailSections({ svc }: { svc: ServiceKey }) {
       <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '66px 24px 0' }}>
         {/* Rendered since launch, never declared. */}
         <FaqSchema faqs={d.faqs.items.map((f) => ({ question: f.q, answer: f.a }))} />
+        {svc === 'dfy' && <SingleVideoSchema video={DFY_VIDEO} />}
         <h2 style={{ ...H2, textAlign: 'center' }}>{d.faqs.title}</h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <FaqList items={d.faqs.items} openIdx={openFaq} onToggle={setOpenFaq} bullets />

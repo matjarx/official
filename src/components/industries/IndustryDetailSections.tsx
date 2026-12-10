@@ -11,7 +11,7 @@ import { useState } from 'react'
 import { INDUSTRY_DETAIL, type IndustryDetail } from '@/lib/industry-detail-data'
 import type { IndustryKey } from '@/lib/industry-data'
 import { FaqList, bullet } from '@/components/FaqList'
-import { H2, BlockList, TestimonialGrid } from '@/components/DetailPrimitives'
+import { H2, BlockList, CompareTable, TestimonialGrid } from '@/components/DetailPrimitives'
 import { useCurrency } from '@/components/CurrencyProvider'
 import { CONTAINER_WIDE, CONTAINER_MED, CONTAINER_NARROW, CONTAINER_PROSE } from '@/lib/page-styles'
 
@@ -36,6 +36,14 @@ export default function IndustryDetailSections({ industryKey, detail }: { indust
         {d.solution.intro && <p style={{ margin: '-10px 0 16px', fontSize: 15, lineHeight: 1.62, color: 'var(--ink-4)' }}>{d.solution.intro}</p>}
         <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>{d.solution.points.map((it, i) => bullet(it, i))}</ul>
       </section>
+
+      {/* Payments table */}
+      {d.paymentsTable && (
+        <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>
+          <h2 style={H2}>{d.paymentsTable.title}</h2>
+          <CompareTable headers={d.paymentsTable.table.headers} rows={d.paymentsTable.table.rows} />
+        </section>
+      )}
 
       {/* What's included */}
       <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '66px 24px 0' }}>

@@ -103,6 +103,9 @@ export const VIDEO_SECTIONS: VideoSection[] = [
       { number: 17, title: 'From Launch to Platinum E-Commerce – MatjarX Website Examples 2026', length: '0:16',
         body: 'A quick look at real MatjarX websites across our plans, from Launch to a full Platinum e-commerce build.',
         url: 'https://www.youtube.com/watch?v=VIubpfriAfM', uploadDate: '2026-01-31', duration: 'PT16S' },
+      { number: 18, title: 'How MatjarX Builds Complete Small Business Websites in Just 7 Days', length: '0:22',
+        body: 'See how our team plans, designs and launches a complete small business website. Most sites go live in 7 business days.',
+        url: 'https://www.youtube.com/watch?v=R4mYkOGUypY', uploadDate: '2026-07-29', duration: 'PT22S' },
     ],
   },
 ]

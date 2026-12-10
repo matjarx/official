@@ -137,6 +137,12 @@
   "description": "B2B website design for Pakistani manufacturers and exporters: what buyers check, catalogue and RFQ pages, certifications and how to win export leads.",
   "h1": "B2B website design for manufacturers and exporters"
  },
+ "/blogs/best-hosting-in-pakistan": {
+  "slug": "blog/best-hosting-in-pakistan",
+  "title": "Best Hosting in Pakistan (2026): Compared | MatjarX",
+  "description": "Best hosting in Pakistan for 2026: first-year and renewal prices for HosterPK, WebHoster.pk, Websouls, Nayatel and Hostinger, checked Dec 2026.",
+  "h1": "Best hosting in Pakistan (2026): compared"
+ },
  "/blogs/business-content-ideas-no-dancing": {
   "slug": "blog/business-content-ideas-no-dancing",
   "title": "TikTok Content Ideas for Business (No Dancing)",
@@ -184,6 +190,12 @@
   "title": "RTO in Ecommerce: How to Cut COD Returns in Pakistan",
   "description": "What RTO means in ecommerce and how Pakistani stores cut COD returns: order confirmation, WhatsApp checks, courier choice and prepaid offers.",
   "h1": "RTO in ecommerce: how to cut COD returns in Pakistan"
+ },
+ "/blogs/daraz-vs-own-online-store": {
+  "slug": "blog/daraz-vs-own-online-store",
+  "title": "Daraz Commission vs Your Own Online Store | MatjarX",
+  "description": "Daraz commission is set by category, plus a 2.25% payment fee and Rs. 5 per item. Compare it with your own website: fees, control and real costs.",
+  "h1": "Daraz commission vs your own online store: fees and control"
  },
  "/blogs/definitive-master-guide-to-generative-engine-optimization": {
   "slug": "blog/definitive-master-guide-to-generative-engine-optimization",
@@ -343,9 +355,9 @@
  },
  "/done-for-you-website": {
   "slug": "services/dfy",
-  "title": "Website Development Services | MatjarX",
-  "description": "Done-for-you website development services: we design, write, host and launch your business website. You approve, we build. From Rs. 4,500/month.",
-  "h1": "Done-for-you website development services, live in 7 business days"
+  "title": "Website Design & Development Services in Pakistan | MatjarX",
+  "description": "Website design services in Pakistan, done for you: we design, write, host and launch your site in 7 business days. From Rs. 4,500 a month.",
+  "h1": "Website design services in Pakistan, done for you and live in 7 business days"
  },
  "/faqs": {
   "slug": "faqs",
@@ -823,9 +835,9 @@
  },
  "/website-for-online-stores-ecommerce": {
   "slug": "industries/online-stores-ecommerce",
-  "title": "Ecommerce Website in Pakistan with COD & Payments | MatjarX",
-  "description": "Ecommerce website for Pakistani online stores: products, COD, JazzCash and EasyPaisa, courier booking and WhatsApp orders, all in one dashboard.",
-  "h1": "Ecommerce website for Pakistan: COD, payments and couriers built in"
+  "title": "Ecommerce Website in Pakistan with COD & JazzCash | MatjarX",
+  "description": "Ecommerce website in Pakistan with COD, JazzCash, Easypaisa, PayFast and TCS/Leopards built in. Most stores go live in 7 business days. See pricing.",
+  "h1": "Ecommerce website in Pakistan: COD, payments and couriers built in"
  },
  "/website-for-real-estate": {
   "slug": "industries/real-estate",

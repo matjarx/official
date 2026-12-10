@@ -12,8 +12,9 @@
 // source content file and are out of scope — INDUSTRY_KEYS below lists
 // only the 12 with real content.
 
-import type { Section, PlanFaq } from './plan-detail-data'
+import type { Section, PlanFaq, CompareTable } from './plan-detail-data'
 import type { IndustryKey } from './industry-data'
+import { ALL_PLANS } from './plan-data'
 
 export type StoryItem = { title: string; lines: string[] }
 export type PlanTier = { name: string; audience: string; items: string[]; price?: string }
@@ -23,6 +24,8 @@ export type IndustryDetail = {
   reality: { title: string; intro?: string; points: string[] }
   solution: { title: string; intro?: string; points: string[] }
   included: { title: string; sections: Section[] }
+  /** A single real HTML comparison table — e.g. supported payment methods. Skipped when absent. */
+  paymentsTable?: { title: string; table: CompareTable }
   /** Unnamed example results removed 15 Oct; the section is skipped when absent. */
   successStories?: { title: string; items: StoryItem[] }
   featuresSpecific: { title: string; sections: Section[] }
@@ -340,46 +343,45 @@ export const INDUSTRY_DETAIL: Partial<Record<IndustryKey, IndustryDetail>> = {
   },
 
   'online-stores-ecommerce': {
-    reality: { title: 'Sales Don’t Stop at Closing Time', points: ['Store hours limit sales — customers can only buy when you’re open', 'Inventory sits unsold — products are invisible to customers outside your location', 'No online sales channel — competitors selling online while you’re offline', 'Manual order tracking — each order requires manual processing', 'Local market only — stuck selling to neighborhood when you could sell nationwide'] },
-    solution: { title: 'Revenue 24/7', points: ['Professional Storefront — products beautifully displayed, easy to browse', 'Shopping Cart — customers add items and checkout seamlessly', 'Payment Processing — accept payments securely, money in your account', 'Inventory Management — track stock levels, know when you’re running low', 'Order Management — all orders in one dashboard, track shipments', 'Expand Beyond Local — sell to customers nationwide, 24/7 sales'] },
-    included: { title: 'Everything E-Commerce Needs', sections: [
-      { title: 'Product Catalog', blocks: [{ sub: [{ h: 'Unlimited products', items: ['Product name and description', 'Multiple photos per product', 'Price and discounts', 'Product variants (size, color, etc.)', 'Stock levels', 'Product categories', 'Tags and filters'] }, { h: 'Organization', items: ['Categories and subcategories', 'Featured products', 'New arrivals', 'Best sellers', 'Sale items', 'Related products'] }] }] },
-      { title: 'Shopping Cart', blocks: [{ items: ['Add to cart', 'Update quantities', 'Remove items', 'Save for later', 'Wishlist functionality', 'Cart saved across sessions', 'Mobile optimized'] }] },
-      { title: 'Checkout Process', blocks: [{ items: ['One-page checkout (fast)', 'Guest checkout option', 'Account creation optional', 'Saved payment methods', 'Address autofill', 'Order summary', 'Shipping method selection'] }] },
-      { title: 'Payment Processing', blocks: [{ items: ['Credit/debit cards (via gateway)', 'Bank transfers', 'JazzCash', 'Multiple payment methods', 'Secure encryption', 'PCI compliant'] }] },
-      { title: 'Inventory Management', blocks: [{ items: ['Real-time inventory updates', 'Low stock alerts', 'Out of stock management', 'Inventory forecasting', 'Supplier management', 'Stock history'] }] },
-      { title: 'Order Management', blocks: [{ items: ['All orders in dashboard', 'Order status tracking', 'Customer information', 'Payment confirmation', 'Shipping details', 'Refund processing', 'Order history'] }] },
-      { title: 'Shipping Integration', blocks: [{ items: ['Generate shipping labels', 'Track shipments', 'Customer notifications', 'Multiple couriers supported', 'Shipping cost calculation', 'Return management'] }] },
-      { title: 'Customer Reviews', blocks: [{ items: ['Product reviews', 'Star ratings', 'Review moderation', 'Customer photos', 'Review responses', 'Verified purchases'] }] },
-      { title: 'Promotions & Discounts', blocks: [{ items: ['Coupon codes', 'Percentage discounts', 'Fixed amount discounts', 'Bundle deals', 'Free shipping promotions', 'Seasonal sales'] }] },
+    reality: { title: 'Built for Markets That Pay by Card', points: ['Many website templates assume customers pay upfront by card', 'In Pakistan, many shoppers still prefer to pay on delivery', 'A store that treats Cash on Delivery as an afterthought loses sales at checkout'] },
+    solution: { title: 'What a Pakistani Online Store Actually Needs', points: ['Cash on Delivery (COD), handled cleanly through your order dashboard', 'JazzCash, Easypaisa, PayFast and bank transfer, for customers who prefer to pay upfront', 'Courier integration with TCS and Leopards, so shipping labels and tracking aren’t a manual job', 'A product catalog sized to your plan, with unlimited products on Platinum', 'Facebook and Instagram product sync, so your catalog shows up where your customers already are'] },
+    paymentsTable: { title: 'Payments and Checkout', table: { headers: ['Payment method', 'Included'], rows: [
+      ['Cash on Delivery (COD)', '✓'],
+      ['JazzCash', '✓'],
+      ['Easypaisa', '✓'],
+      ['PayFast', '✓'],
+      ['Bank transfer', '✓'],
+      ['Credit/debit cards (via gateway)', '✓'],
+      ['Secure checkout, PCI-compliant processing', '✓'],
+    ] } },
+    included: { title: 'How Payments and Fees Work', sections: [
+      { title: 'Payment fees', blocks: [{ p: 'Payment fees are set by each provider and paid to them, not to MatjarX. For example, JazzCash charges 0.25% on Raast QR payments and up to 2.5% on other QR and Till payments (Q4 2026 schedule). Easypaisa doesn’t publish its merchant fee. MatjarX takes 0% commission on your sales.' }] },
+      { title: 'Platform', blocks: [{ p: 'We build on WordPress, Shopify or our own MatjarX platform (early access). On Shopify, you pay Shopify’s plan, apps and fees separately, and Shopify Payments isn’t available in Pakistan.' }] },
     ] },
-    featuresSpecific: { title: 'Built for Online Selling', sections: [
-      { title: 'SEO for Products', blocks: [{ items: ['Each product SEO optimized', 'Product keywords ranking', 'Facebook and Instagram product sync', 'Product schema markup', 'Rich snippets for products'] }] },
-      { title: 'Email Marketing', blocks: [{ items: ['Abandoned cart recovery', 'New product announcements', 'Sale promotions', 'Customer retention campaigns', 'Upsell recommendations'] }] },
-      { title: 'Analytics', blocks: [{ items: ['Sales dashboard', 'Product performance', 'Customer behavior', 'Conversion tracking', 'Revenue reports'] }] },
-      { title: 'Customer Service', blocks: [{ items: ['Live chat for shopping help', 'Email support', 'FAQ section', 'Returns process', 'Warranty information'] }] },
-      { title: 'Multi-Product Management', blocks: [{ items: ['Bulk uploads', 'Batch editing', 'Variants at scale', 'Category management', 'Filter/search optimization'] }] },
+    featuresSpecific: { title: 'Shipping, Fulfilment and Running the Store', sections: [
+      { title: 'Shipping and fulfilment', blocks: [{ items: ['Generate shipping labels and track shipments with TCS and Leopards connected directly to your order dashboard', 'Returns and refunds processed from the same dashboard', 'Shipping cost calculated at checkout'] }] },
+      { title: 'Running the store day to day', blocks: [{ items: ['All orders in one dashboard — status, payment confirmation, customer details, shipping, in one place', 'Real-time inventory, with low-stock alerts', 'Product reviews and star ratings, with moderation', 'Coupon codes, percentage and fixed discounts, bundle deals, free-shipping promotions'] }] },
     ] },
-    marketing: { title: 'Drive Online Sales', sections: [
-      { title: 'Product SEO', blocks: [{ items: ['Each product ranks for keywords', 'Long-tail keywords', 'High search intent', 'Conversion optimized'] }] },
-      { title: 'Social Media Integration', blocks: [{ items: ['Instagram shopping', 'Facebook marketplace', 'TikTok commerce', 'Pinterest pins', 'YouTube product videos'] }] },
-      { title: 'Email Campaigns', blocks: [{ items: ['Newsletter with new products', 'Abandonment recovery', 'Loyalty rewards', 'Birthday/anniversary offers', 'Seasonal promotions'] }] },
-      { title: 'Paid Ads', blocks: [{ items: ['Facebook/Instagram ads', 'Retargeting ads', 'Audience targeting', 'ROI optimization'] }] },
+    marketing: { title: 'Grow Beyond Your First Sale', sections: [
+      { title: 'Facebook and Instagram product sync', blocks: [{ p: 'Your catalog shows up where your customers already are — no separate product feed to maintain.' }] },
+      { title: 'Ongoing marketing support', blocks: [{ p: 'An online store opens a 24/7 sales channel beyond your physical location or store hours — but how much it grows your sales depends on your products, pricing and marketing. Growth and Platinum include ongoing marketing support for this reason.' }] },
     ] },
-    plans: { title: 'Choose Your Level', tiers: [
-      { name: 'Boost Plan', audience: 'Starting seller', items: ['Product catalog (30 products)', 'Shopping cart', 'Basic payment', 'Email marketing'], price: 'PKR 15,600/month' },
-      { name: 'Growth Plan', audience: 'Growing store', items: ['Product catalog (50+ products)', 'Advanced payment options', 'Email campaigns', 'Analytics dashboard', 'Dedicated marketing expert', 'Phone support and an emergency line'], price: 'PKR 27,000/month' },
-      { name: 'Platinum Plan', audience: 'Established store', items: ['Unlimited products', 'Advanced payment integration', 'Shipping integration', 'Inventory management', 'Email automation', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)'], price: 'PKR 55,000/month' },
+    plans: { title: 'Choose Your Plan', tiers: [
+      { name: 'Launch', audience: 'Starting to sell online', items: ['Product catalog: up to 10', 'COD, JazzCash, Easypaisa, PayFast, cards', 'Courier integration (TCS, Leopards)', 'Facebook/Instagram product sync'], price: `${ALL_PLANS.launch.price}/month` },
+      { name: 'Boost', audience: 'Growing seller', items: ['Product catalog: 30–50', 'COD, JazzCash, Easypaisa, PayFast, cards', 'Courier integration (TCS, Leopards)', 'Facebook/Instagram product sync'], price: `${ALL_PLANS.boost.price}/month` },
+      { name: 'Growth', audience: 'Established store', items: ['Product catalog: 50–100', 'COD, JazzCash, Easypaisa, PayFast, cards', 'Courier integration (TCS, Leopards)', 'Facebook/Instagram product sync'], price: `${ALL_PLANS.growth.price}/month` },
+      { name: 'Platinum', audience: 'High-volume store', items: ['Unlimited products', 'COD, JazzCash, Easypaisa, PayFast, cards', 'Courier integration (TCS, Leopards)', 'Facebook/Instagram product sync', '1 ad campaign managed (ad spend under Rs. 50,000, paid by you to the platform)'], price: `${ALL_PLANS.platinum.price}/month` },
     ] },
-    gettingStarted: { title: 'Your Online Store in 7 Days', steps: ['Choose plan', 'Gather product information and photos', 'Setup payment method', 'Add products to catalog', 'Configure shipping', 'Set pricing and promotions', 'Launch!'] },
+    gettingStarted: { title: 'Your Store, Live in 7 Business Days (Platinum: Up to 10)', steps: ['Choose your plan', 'Send product information and photos', 'You open your payment and courier accounts in your business name; we connect them to your store', 'Products added to your catalog', 'Shipping and pricing configured', 'Launch'] },
     faqs: [
-      { q: 'How much do payment processing fees cost?', a: 'Typically 1-3% per transaction depending on payment gateway. We can discuss options.' },
-      { q: 'Can I sell internationally?', a: 'Yes! Setup shipping to multiple countries. Tax/customs vary by country.' },
-      { q: 'Can I upload lots of products?', a: 'Yes! Bulk upload tools available. Unlimited products on Platinum plan.' },
-      { q: 'Does this help with shipping?', a: 'Yes! Integration with couriers automates labels and tracking.' },
-      { q: 'Will this increase my sales?', a: 'Yes! Online stores open new customer markets and drive 24/7 sales.' },
+      { q: 'How much do payment-processing fees cost?', a: 'Payment fees are set by each provider and paid to them, not to MatjarX. For example, JazzCash charges 0.25% on Raast QR payments and up to 2.5% on other QR and Till payments (Q4 2026 schedule). Easypaisa doesn’t publish its merchant fee. MatjarX takes 0% commission on your sales.' },
+      { q: 'Does cash on delivery cost extra?', a: 'No — COD is included as a payment option on every plan, alongside JazzCash, Easypaisa, PayFast, bank transfer and cards.' },
+      { q: 'Can I list unlimited products?', a: 'Yes, on Platinum. Launch, Boost and Growth each have a product limit. Tell us how many products you sell and we’ll suggest the right plan.' },
+      { q: 'Does this help with shipping?', a: 'Yes — TCS and Leopards are connected directly to your order dashboard, so you can generate labels and track shipments without doing it manually.' },
+      { q: 'Can I sell internationally?', a: 'Yes. Your store can sell to customers outside Pakistan, and every plan can show prices in more than one currency. Tell us where your customers are and we’ll set up checkout and shipping for them.' },
+      { q: 'Will this increase my sales?', a: 'An online store opens a 24/7 sales channel beyond your physical location or store hours — but how much it grows your sales depends on your products, pricing and marketing. Growth and Platinum include ongoing marketing support for this reason.' },
     ],
-    closing: { title: 'Get Your Online Store Now', body: 'Professional store. Secure checkout. Growing revenue.', cta: 'Launch Your Online Store' },
+    closing: { title: 'Your Store, Live in 7 Business Days', body: 'Sell with COD, JazzCash, Easypaisa, PayFast and cards. Courier tracking built in. 0% commission on your sales.', cta: 'Start My Online Store' },
   },
 
   'wedding-and-event-planners': {
