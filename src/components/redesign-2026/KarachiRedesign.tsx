@@ -1,18 +1,18 @@
 'use client'
 
-// Website design Karachi page (Dec 2026 redesign) -- a heritage piece:
-// terracotta/sandstone palette, skyline photo + line-art banner. Ported
-// verbatim (copy, links, stats) from the client-approved Artifact preview
-// at https://claude.ai/artifact/WV4tS6DEvDJubQFXZpiUFn (#page-karachi).
+// Website design Karachi page (Dec 2026 v2 redesign) -- solid-navy hero,
+// floating office strip, numbered sections, matching the approved Design
+// canvas at https://claude.ai/artifact/8jjq894oNdJiZUjoeaNKJ5
+// (Karachi.dc.html / KarachiPhone.dc.html -- the two artboards are the
+// same markup, responsive purely via the 1099px/699px breakpoints in
+// karachi.module.css, so there is no separate mobile component here).
+// Copy, links and stats carried over unchanged from the prior version
+// (ported from an earlier approved artifact preview) -- this pass is a
+// visual restyle to the new canvas, not a content rewrite.
 //
 // generateMetadata/canonical/robots/revalidate stay in page.tsx, untouched.
 // Structured data: breadcrumb + Service JSON-LD (same shape LocationContent.tsx
 // emits for the template this page used to render) plus <FaqSchema>.
-//
-// Note: the artifact's closing section referenced an SVG symbol
-// (<use href="#mazar">) that is never defined anywhere in the artifact
-// source -- a dangling reference that renders nothing. It is dropped here
-// rather than ported, since there is nothing to port.
 
 import Image from 'next/image'
 import SiteChrome from '@/components/SiteChrome'
@@ -79,8 +79,6 @@ export default function KarachiRedesign() {
       <SingleVideoSchema video={KARACHI_VIDEO} />
 
         <section className={`${s.hero} ${shared.heroMotion}`} data-hero data-tone="#00264d">
-          <Image className={s['hero-photo']} src="/redesign-2026/karachi-sunset-skyline.webp" alt="Karachi skyline at sunset with Mazar-e-Quaid" fill sizes="100vw" style={{ objectFit: 'cover' }} priority />
-          <div className={s['hero-overlay']}></div>
           <div className={s.in}>
             <div className={s.pinline}></div>
             <span className={s['badge-pill']} data-rise="kicker">5,000+ Karachi businesses online with MatjarX</span>
@@ -88,22 +86,40 @@ export default function KarachiRedesign() {
             <h1 data-rise="h1">Website design and development in Karachi, live in 7 business days</h1>
             <p className={s.lead} data-rise="lead">Design, development, hosting, SEO and marketing — one team, one monthly plan, instead of three separate vendors who&apos;ve never spoken to each other.</p>
             <div className={s.ctas} data-rise="ctas">
-              <a className={shared.btn} style={{ background: '#F2C14E', color: '#4B2E0A' }} href="https://matjarx.com/pricing" target="_blank" rel="noopener">See pricing plans</a>
+              <a className={shared.btn} style={{ background: 'var(--butter, #f4f2ae)', color: '#16210B' }} href="https://matjarx.com/pricing" target="_blank" rel="noopener">See pricing plans</a>
               <a className={shared.btn} style={{ background: '#25D366', color: '#fff' }} href="https://wa.me/923033720953" target="_blank" rel="noopener">Talk to us on WhatsApp</a>
             </div>
             <div className={s.kpis} data-rise="kpis">
               <div className={s.kpi}><b data-count>7 days</b><span>to a live website</span></div>
               <div className={s.kpi}><b data-count>5,000+</b><span>Karachi businesses</span></div>
               <div className={s.kpi}><b>1 team</b><span>site, SEO and marketing</span></div>
-              <div className={s.kpi}><b data-count>4.1</b><span>on Trustpilot</span></div>
+              <div className={s.kpi}>
+                <b data-count>4.1</b><span>on Trustpilot</span>
+                <div className={s.stars} aria-hidden="true">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <svg key={i} width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z" /></svg>
+                  ))}
+                </div>
+              </div>
             </div>
-            <p className={s['hero-note']} data-rise="report">Our office: B6, 4th Street, Zamzama, Clifton, Karachi · Mon–Sat, 10am–8pm · WhatsApp and phone 24/7: +92 303 372 0953. Prefer to meet in person? Our sales team comes to your shop or office anywhere in Karachi.</p>
           </div>
         </section>
+
+        <div className={shared.wrap} style={{ position: 'relative', zIndex: 3 }}>
+          <div className={s['office-strip']}>
+            <div className={s['office-card']} data-reveal="up">
+              <span className={s.ix}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M3 9l9-6 9 6v11H3V9Zm5 11v-6h8v6" /></svg></span>
+              <div><b>Our office</b><p>B6, 4th Street, Zamzama, Clifton, Karachi · Mon–Sat, 10am–8pm</p></div>
+              <div><b>WhatsApp and phone 24/7</b><p>+92 303 372 0953</p></div>
+              <p className={s.meet}>Prefer to meet in person? Our sales team comes to your shop or office anywhere in Karachi.</p>
+            </div>
+          </div>
+        </div>
 
         <section className={shared.marq} aria-hidden="true" data-words="Karachi,Launch,Grow,Rank,Sell,Trust"></section>
 
         <div className={`${shared.wrap} ${s.lift}`} data-tone="#F7EEDD">
+          <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>01</span>What we do in Karachi</span><h2>One team for your site, your SEO and your marketing</h2></div>
           <div className={s['offer-row']}>
             <div className={s.offer} data-reveal="up">
               <Image className={s.shot} src="/redesign-2026/offer-design-editor.webp" alt="A website design editor with font and color controls" width={400} height={250} />
@@ -122,7 +138,7 @@ export default function KarachiRedesign() {
         </div>
 
         <div className={shared.wrap} data-tone="#F7EEDD">
-          <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>Which do you need</span><h2>Software house in Karachi or a website company?</h2></div>
+          <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>02</span>Which do you need</span><h2>Software house in Karachi or a website company?</h2></div>
           <div className={s['industry-grid']} style={{ gridTemplateColumns: '1fr 1fr' }}>
             <div className={s['industry-card']} data-reveal="up"><span className={s.ix}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="m8 9-5 3 5 3M16 9l5 3-5 3M13 5l-2 14" /></svg></span><h4>A software house in Karachi</h4><p>Typically builds custom software, apps and complex systems — useful if you need something genuinely bespoke.</p></div>
             <div className={s['industry-card']} data-reveal="up"><span className={s.ix}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M4 5h16v11H4V5Zm4 15h8M12 16v4" /></svg></span><h4>A done-for-you website company</h4><p>Most businesses looking for &quot;website design Karachi&quot; actually need this — faster and more predictable than custom software.</p></div>
@@ -132,7 +148,7 @@ export default function KarachiRedesign() {
 
         <section style={{ paddingTop: 58 }} data-tone="#F7EEDD">
           <div className={shared.wrap}>
-            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>Pricing</span><h2>What does this cost in Karachi?</h2></div>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>03</span>Pricing</span><h2>What does this cost in Karachi?</h2></div>
             <div className={s['pricing-grid']}>
               <div className={s.plan} data-reveal="up"><h3>Launch</h3><div className={s.price}>Rs. 4,500<span style={{ fontSize: 11, fontWeight: 400 }}>/mo + 22,500 setup</span></div><ul><li>Up to 10 pages</li><li>Self-edit theme editor</li></ul></div>
               <div className={s.plan} data-reveal="up"><h3>Boost</h3><div className={s.price}>Rs. 15,600<span style={{ fontSize: 11, fontWeight: 400 }}>/mo + 22,500 setup</span></div><ul><li>Up to 30 pages</li><li>Local SEO</li></ul></div>
@@ -145,7 +161,7 @@ export default function KarachiRedesign() {
 
         <section data-tone="#F7EEDD">
           <div className={shared.wrap}>
-            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>Why one team</span><h2>Why work with one team instead of three separate vendors</h2></div>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>04</span>Why one team</span><h2>Why work with one team instead of three separate vendors</h2></div>
             <div className={s.vs}>
               <div className={`${s.side} ${s.bad}`} data-reveal="up"><h4>Three disconnected relationships</h4><p>A developer builds the site, a separate SEO agency optimizes it without full access or context, and a separate marketing agency runs ads pointing at a site neither of the other two understands deeply. Each handoff is a place for things to fall through.</p></div>
               <div className={`${s.side} ${s.good}`} data-reveal="up"><h4>What one connected team changes</h4><p>When the same team builds your website, manages its SEO, and runs its marketing, there&apos;s no translation gap — the person optimizing your SEO already understands exactly how the site is built, and the person running your ads already knows what the site actually says.</p></div>
@@ -155,7 +171,7 @@ export default function KarachiRedesign() {
 
         <section data-tone="#F7EEDD">
           <div className={shared.wrap}>
-            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>By industry</span><h2>Websites for Karachi&apos;s industries</h2></div>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>05</span>By industry</span><h2>Websites for Karachi&apos;s industries</h2></div>
             <div className={s['industry-grid']}>
               <div className={s['industry-card']} data-reveal="up"><span className={s.ix}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M3 9l9-6 9 6v11H3V9Zm5 11v-6h8v6" /></svg></span><h4>Zainab Market &amp; Tariq Road retail</h4><p>Product showcase, online store, loyalty features, built for &quot;shop near me&quot; searches in a high-footfall shopping area.</p></div>
               <div className={s['industry-card']} data-reveal="up"><span className={s.ix}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M3 7h18v13H3V7Zm0 0 4-4h10l4 4M8 11h8M8 15h5" /></svg></span><h4>SITE &amp; Korangi textile and B2B</h4><p>Product catalogues, bulk enquiry forms, and pages written for buyers sourcing by category, not just browsing.</p></div>
@@ -166,7 +182,7 @@ export default function KarachiRedesign() {
         </section>
 
         <section data-tone="#F7EEDD">
-          <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>Serving Karachi</span><h2>Every major commercial area</h2></div>
+          <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>06</span>Serving Karachi</span><h2>Every major commercial area</h2></div>
           <div className={s.areas} data-reveal="up">
             <span className={s.chip}>Shahra-e-Faisal</span><span className={s.chip}>Gulshan-e-Iqbal</span><span className={s.chip}>DHA</span><span className={s.chip}>Clifton</span><span className={s.chip}>Gulzar-e-Hijri</span><span className={s.chip}>+ the whole city</span>
           </div>
@@ -178,7 +194,7 @@ export default function KarachiRedesign() {
 
         <section data-tone="#F7EEDD">
           <div className={shared.wrap}>
-            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>A real result</span><h2>A real Karachi result</h2></div>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>07</span>A real result</span><h2>A real Karachi result</h2></div>
             <div className={s['result-card']} data-reveal="up">
               <div className={s['result-img']}><Image src="/redesign-2026/bin-adam-textiles-fabric.webp" alt="Folded shalwar kameez fabric bundles in ten colours, Bin Adam Textiles" width={440} height={440} /></div>
               <div className={s['result-body']}>
@@ -194,7 +210,7 @@ export default function KarachiRedesign() {
 
         <section data-tone="#F7EEDD">
           <div className={shared.wrap}>
-            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>Why MatjarX</span><h2>Why MatjarX over other options</h2></div>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>08</span>Why MatjarX</span><h2>Why MatjarX over other options</h2></div>
             <div className={s.vs}>
               <div className={`${s.side} ${s.bad}`} data-reveal="up"><h4>Other options in the market</h4><p>Published website packages from Pakistani agencies range from about PKR 49,000 to 280,000+ (checked Oct 2026). A self-managed WordPress site carries its own ongoing hosting and plugin costs on top of the build — shared hosting alone runs roughly PKR 3,000–10,000 a year, more for a busier store — and usually needs a developer for changes.</p></div>
               <div className={`${s.side} ${s.good}`} data-reveal="up"><h4>What MatjarX includes</h4><p>Our setup fee is Rs. 22,500 for Launch, Boost and Growth, with hosting, changes and support included in the monthly fee rather than billed separately afterward — one bill, one team, no developer on call. See our <a href="https://matjarx.com/blogs/website-price-in-pakistan" target="_blank" rel="noopener" style={{ color: '#fff', fontWeight: 700, textDecoration: 'underline' }}>website price guide</a> for the full comparison.</p></div>
@@ -215,6 +231,7 @@ export default function KarachiRedesign() {
 
         <section data-tone="#F7EEDD">
           <div className={shared.wrap}>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>09</span>Questions</span><h2>Frequently asked questions</h2></div>
             <div className={s['two-col']}>
               <div className={s.panel} data-reveal="up">
                 <h3 style={{ fontFamily: 'var(--rdx-display)', marginBottom: 16, fontSize: 18, color: 'var(--deep)' }}>What to check before hiring any Karachi agency</h3>

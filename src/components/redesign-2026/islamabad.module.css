@@ -1,39 +1,50 @@
-/* Website design Islamabad page redesign (Dec 2026) -- a corporate/
-   twin-city palette: navy and teal, cool and clean, reflecting the
-   consultant/corporate/real-estate mix this page is written for.
-   Structurally a sibling of karachi.module.css (same section shapes),
-   no hero photo -- same reasoning as lahore.module.css. Everything is
-   scoped under .isb. */
+/* Website design Islamabad page redesign (Dec 2026 v2) -- cool, light
+   gradient hero (mint fading to white, dark-ink headline) and frosted-glass
+   stat cards, matching the approved Design canvas
+   (https://claude.ai/artifact/8jjq894oNdJiZUjoeaNKJ5, Islamabad.dc.html /
+   IslamabadPhone.dc.html -- byte-identical except viewport size, so the two
+   media queries below are the whole responsive story). Breakpoints match
+   the canvas: 1099px, 699px. Everything is scoped under .isb. */
 
 .isb {
   --navy: #0E2A4A; --teal: #1F7A6C; --deep: #122238; --cream2: #EEF3F2;
+  --forest: #0d6b47; --gold: #f6d36b; --ink: #0a1d30;
   --rdx-display: var(--font-lato), Lato, sans-serif;
   background: var(--cream2); overflow-x: clip;
 }
 .isb * { box-sizing: border-box; }
-.isb h1, .isb h2, .isb h3, .isb h4 { text-wrap: balance; margin: 0; }
+.isb h1, .isb h2, .isb h3, .isb h4 { text-wrap: balance; margin: 0; font-weight: 900; }
 .isb p { margin: 0; line-height: 1.6; }
 .isb img { max-width: 100%; }
 :where(.isb a) { color: inherit; text-decoration: none; }
 
-.isb section:not(.marq):not(.hero) { padding: 0 0 58px; }
+.isb section:not(.marq):not(.hero) { padding: 0 0 88px; }
+@media (max-width: 1099px) { .isb section:not(.marq):not(.hero) { padding: 0 0 72px; } }
+@media (max-width: 699px) { .isb section:not(.marq):not(.hero) { padding: 0 0 56px; } }
 
-.hero { position: relative; background: linear-gradient(180deg, #081A2E, #0E2A4A 55%, #1F7A6C); color: #fff; padding: 56px 0 72px; overflow: hidden; }
-.hero .in { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; padding: 0 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.hero { position: relative; background: linear-gradient(180deg, #EEF3F2, #f6f9f8 55%, #ffffff); color: var(--ink); padding: 64px 0 56px; overflow: hidden; }
+.hero .in { position: relative; z-index: 2; max-width: 920px; margin: 0 auto; padding: 0 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .pinline { width: 80px; height: 5px; border-radius: 3px; background: repeating-linear-gradient(90deg, #1F7A6C 0 10px, #0E2A4A 10px 20px, #EEF3F2 20px 30px); margin-bottom: 6px; }
-.badge-pill { display: inline-block; background: rgba(31, 122, 108, .2); color: #5FCBB5; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px; }
-.kicker { font: 700 12px var(--rdx-display); letter-spacing: 3px; text-transform: uppercase; color: #5FCBB5; }
-.isb h1 { font-family: var(--rdx-display); font-weight: 600; font-size: clamp(32px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.5px; }
-.lead { font-size: 17px; line-height: 1.65; color: rgba(255, 255, 255, .82); max-width: 46ch; display: block; margin-bottom: 32px; }
+.badge-pill { display: inline-block; background: rgba(13, 107, 71, .1); color: var(--forest); font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px; }
+.kicker { font: 900 12px var(--rdx-display); letter-spacing: 3px; text-transform: uppercase; color: var(--forest); }
+.isb h1 { font-family: var(--rdx-display); font-size: clamp(34px, 5.3vw, 64px); line-height: 1.08; letter-spacing: -0.03em; color: var(--ink); }
+/* .lrow: the canvas's own fix for Islamabad's longer lead paragraph -- it
+   doesn't fit the narrower hero column like Lahore's does, so it drops
+   into a full-width row below the stat grid instead. */
+.lrow { width: 100%; max-width: 760px; margin-top: 8px; }
+.lead { font-size: 16.5px; line-height: 1.65; color: #4C6460; max-width: 68ch; display: block; margin: 0 auto 8px; }
 .ctas { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
-.kpis { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
-.kpi b { display: block; font: 700 22px var(--rdx-display); }
-.kpi span { font-size: 11.5px; color: rgba(255, 255, 255, .6); }
-.hero-note { margin: 18px 0 0; font-size: 13.5px; line-height: 1.6; color: rgba(255, 255, 255, .75); max-width: 52ch; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 10px; width: 100%; max-width: 640px; }
+.kpi { background: rgba(255, 255, 255, .6); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, .7); border-radius: 14px; padding: 14px 8px; }
+.kpi b { display: block; font: 900 22px var(--rdx-display); color: var(--ink); }
+.kpi span { font-size: 11px; color: #4C6460; }
+.hero-note { margin: 6px 0 0; font-size: 13px; line-height: 1.6; color: #4C6460; max-width: 52ch; }
+@media (max-width: 699px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
 
-.eyebrow { font: 700 12px var(--rdx-display); letter-spacing: 1.6px; text-transform: uppercase; color: var(--navy); margin-bottom: 8px; display: block; }
-.sec-head { max-width: 620px; margin: 0 auto 32px; text-align: center; }
-.sec-head h2 { font-family: var(--rdx-display); font-weight: 600; font-size: clamp(25px, 3.2vw, 34px); color: var(--deep); }
+.eyebrow { font: 900 12px var(--rdx-display); letter-spacing: 1.6px; text-transform: uppercase; color: var(--forest); margin-bottom: 8px; display: flex; align-items: center; gap: 10px; justify-content: center; }
+.eyebrow .num { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: var(--forest); color: #fff; align-items: center; justify-content: center; font-size: 11px; }
+.sec-head { max-width: 640px; margin: 0 auto 32px; text-align: center; }
+.sec-head h2 { font-family: var(--rdx-display); font-size: clamp(26px, 3.6vw, 42px); color: var(--deep); letter-spacing: -0.02em; }
 
 .offer-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 60px -28px rgba(14, 42, 74, .35); }
 .offer { background: #fff; padding: 24px 0 26px; display: flex; flex-direction: column; gap: 10px; border-right: 1px solid #DCE7E4; }
@@ -44,7 +55,13 @@
 .offer p { font-size: 14px; color: #4C6460; }
 @media (max-width: 760px) { .offer-row { grid-template-columns: 1fr; } .offer { border-right: none; border-bottom: 1px solid #DCE7E4; } }
 
-.result-card { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: stretch; background: #fff; border: 1px solid #DCE7E4; border-radius: 20px; padding: 24px; box-shadow: 0 30px 60px -30px rgba(14, 42, 74, .22); }
+.result-card { display: grid; grid-template-columns: 1fr; gap: 0; align-items: stretch; background: #fff; border: 1px solid #DCE7E4; border-radius: 20px; padding: 24px; box-shadow: 0 30px 60px -30px rgba(14, 42, 74, .22); }
+
+.stat-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.stat-tile { background: var(--cream2); border-radius: 12px; padding: 14px 8px; text-align: center; }
+.stat-tile b { display: block; font: 900 22px var(--rdx-display); color: var(--forest); }
+.stat-tile span { font-size: 11px; color: #4C6460; }
+@media (max-width: 699px) { .stat-tiles { grid-template-columns: repeat(2, 1fr); } }
 
 .industry-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .industry-card { background: #fff; border: 1px solid #DCE7E4; border-radius: 16px; padding: 20px; }
@@ -59,9 +76,9 @@
 .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
 .plan { background: #fff; border: 1px solid #DCE7E4; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
 .plan.hi { background: var(--deep); color: #fff; border-color: transparent; }
-.plan .badge { align-self: flex-start; background: #5FCBB5; color: #0E2A4A; font-size: 10.5px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; padding: 4px 11px; border-radius: 999px; }
+.plan .badge { align-self: flex-start; background: var(--gold); color: var(--deep); font-size: 10.5px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; padding: 4px 11px; border-radius: 999px; }
 .plan h3 { font-family: var(--rdx-display); font-size: 17px; }
-.plan .price { font-family: var(--rdx-display); font-size: 21px; font-weight: 600; }
+.plan .price { font-family: var(--rdx-display); font-size: 21px; font-weight: 900; }
 .plan ul { margin: 0; padding: 0; list-style: none; font-size: 13px; display: flex; flex-direction: column; gap: 7px; opacity: .85; }
 
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
@@ -90,5 +107,5 @@
 .faq-item[data-open="true"] .chev { transform: rotate(180deg); }
 
 .closing { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--navy), var(--deep)); border-radius: 22px; padding: clamp(30px, 4vw, 46px); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; color: #fff; }
-.closing h2 { font-family: var(--rdx-display); font-weight: 600; font-size: clamp(22px, 2.8vw, 30px); }
+.closing h2 { font-family: var(--rdx-display); font-size: clamp(22px, 2.8vw, 32px); letter-spacing: -0.02em; }
 .closing p { max-width: 50ch; font-size: 14.5px; color: rgba(255, 255, 255, .85); }

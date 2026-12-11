@@ -1,10 +1,16 @@
 'use client'
 
-// Website design Islamabad page (Dec 2026 redesign). Built from the
-// client-approved copy file website-design-islamabad-FINAL-v3.md (7 Dec
-// 2026) -- fixes and design updates A/F are already applied in that copy,
-// so this is a direct port of its text, links and numbers, no further
-// editorial changes made here.
+// Website design Islamabad page (Dec 2026 redesign, v2 visual restyle).
+// Copy, links and stats are the client-approved text from
+// website-design-islamabad-FINAL-v3.md (7 Dec 2026), carried over
+// unchanged -- this pass restyles the page to match the new Design
+// canvas (https://claude.ai/artifact/8jjq894oNdJiZUjoeaNKJ5,
+// Islamabad.dc.html / IslamabadPhone.dc.html): light mint-to-white hero
+// gradient with dark-ink text, the lead paragraph dropped into a
+// full-width row below the stat grid (the canvas's own fix for this
+// page's longer lead text), frosted-glass stat cards, numbered section
+// eyebrows, and a 5-tile stat dashboard for the case study. It is not a
+// content rewrite.
 //
 // generateMetadata/canonical/robots/revalidate stay in page.tsx, untouched.
 // Structured data: breadcrumb + Service JSON-LD (areaServed: Islamabad, no
@@ -78,18 +84,20 @@ export default function IslamabadRedesign() {
             <span className={s['badge-pill']} data-rise="kicker">70+ Islamabad &amp; Rawalpindi businesses work with MatjarX</span>
             <span className={s.kicker} data-rise="kicker">Islamabad</span>
             <h1 data-rise="h1">Website design and development in Islamabad, live in 7 business days</h1>
-            <p className={s.lead} data-rise="lead">Islamabad and Rawalpindi behave like two different markets under one metro area: consultants and corporates in Blue Area and F-7, real estate in Bahria and DHA, a different pace entirely in Saddar Rawalpindi. Your website needs to read as credible to whichever of those audiences you&apos;re actually serving, whether you&apos;re in Islamabad or Rawalpindi. One team builds your site, runs its SEO and manages its marketing, and you&apos;re live in 7 business days.</p>
-            <div className={s.ctas} data-rise="ctas">
-              <a className={shared.btn} style={{ background: '#5FCBB5', color: '#0E2A4A' }} href="https://matjarx.com/pricing" target="_blank" rel="noopener">See pricing plans</a>
-              <a className={shared.btn} style={{ background: '#25D366', color: '#fff' }} href="https://wa.me/923033720953" target="_blank" rel="noopener">Talk to us on WhatsApp</a>
-            </div>
             <div className={s.kpis} data-rise="kpis">
               <div className={s.kpi}><b data-count>7 days</b><span>to launch</span></div>
               <div className={s.kpi}><b data-count>70+</b><span>Islamabad &amp; Rawalpindi businesses</span></div>
               <div className={s.kpi}><b>0%</b><span>fees on sales</span></div>
               <div className={s.kpi}><b>24/7</b><span>WhatsApp &amp; phone</span></div>
             </div>
-            <p className={s['hero-note']} data-rise="report">Concierge replies within 30 minutes (Mon–Fri, 10am–8pm).</p>
+            <div className={s.lrow} data-rise="lead">
+              <p className={s.lead}>Islamabad and Rawalpindi behave like two different markets under one metro area: consultants and corporates in Blue Area and F-7, real estate in Bahria and DHA, a different pace entirely in Saddar Rawalpindi. Your website needs to read as credible to whichever of those audiences you&apos;re actually serving, whether you&apos;re in Islamabad or Rawalpindi. One team builds your site, runs its SEO and manages its marketing, and you&apos;re live in 7 business days.</p>
+              <div className={s.ctas} data-rise="ctas">
+                <a className={shared.btn} style={{ background: 'var(--navy, #003366)', color: '#fff' }} href="https://matjarx.com/pricing" target="_blank" rel="noopener">See pricing plans</a>
+                <a className={shared.btn} style={{ background: '#25D366', color: '#fff' }} href="https://wa.me/923033720953" target="_blank" rel="noopener">Talk to us on WhatsApp</a>
+              </div>
+              <p className={s['hero-note']} data-rise="report">Concierge replies within 30 minutes (Mon–Fri, 10am–8pm).</p>
+            </div>
           </div>
         </section>
 
@@ -97,7 +105,7 @@ export default function IslamabadRedesign() {
 
         <section style={{ paddingTop: 58 }} data-tone="#EEF3F2">
           <div className={shared.wrap}>
-            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>Built for a twin-city market</span><h2>Built for a twin-city professional market</h2></div>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>01</span>Built for a twin-city market</span><h2>Built for a twin-city professional market</h2></div>
             <div className={s['offer-row']}>
               <div className={s.offer} data-reveal="up">
                 <span className={s.ix}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M4 5h16v11H4V5Zm4 15h8M12 16v4" /></svg></span>
@@ -126,14 +134,14 @@ export default function IslamabadRedesign() {
         </section>
 
         <div className={shared.wrap} data-tone="#EEF3F2">
-          <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>Which do you need</span><h2>Software house vs. website company</h2></div>
+          <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>02</span>Which do you need</span><h2>Software house vs. website company</h2></div>
           <p style={{ fontSize: 14, lineHeight: 1.6, color: '#4C6460', maxWidth: '70ch', margin: '0 auto 16px', textAlign: 'center' }}>A software house in Islamabad typically builds custom software, apps and complex systems. That&apos;s a real option if your business genuinely needs something bespoke. Most businesses searching for one actually need a professional business website, not custom software, and a done-for-you website company gets there faster and at a clearer cost.</p>
           <p style={{ fontSize: 13.5, lineHeight: 1.6, color: '#4C6460', maxWidth: '70ch', margin: '0 auto', textAlign: 'center' }}>If you need something truly custom, like a client portal, booking platform or internal tool, we scope it separately, the way any good web design company in Islamabad should. We build on WordPress, Shopify or our own MatjarX platform (early access), whichever fits your business.</p>
         </div>
 
         <section style={{ paddingTop: 58 }} data-tone="#EEF3F2">
           <div className={shared.wrap}>
-            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>Pricing</span><h2>What does this cost in Islamabad?</h2></div>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>03</span>Pricing</span><h2>What does this cost in Islamabad?</h2></div>
             <div className={s['pricing-grid']}>
               <div className={s.plan} data-reveal="up"><h3>Launch</h3><div className={s.price}>Rs. 4,500<span style={{ fontSize: 11, fontWeight: 400 }}>/mo + 22,500 setup</span></div><ul><li>Up to 10 pages</li><li>1 email inbox</li><li>Business website or online store, hosting and support</li></ul></div>
               <div className={s.plan} data-reveal="up"><h3>Boost</h3><div className={s.price}>Rs. 15,600<span style={{ fontSize: 11, fontWeight: 400 }}>/mo + 22,500 setup</span></div><ul><li>Up to 30 pages</li><li>Advanced SEO, unlimited edits</li><li>1 blog post a month, 1 report call a month</li></ul></div>
@@ -146,7 +154,7 @@ export default function IslamabadRedesign() {
 
         <section data-tone="#EEF3F2">
           <div className={shared.wrap}>
-            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>By sector</span><h2>Islamabad and Rawalpindi by sector</h2></div>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>04</span>By sector</span><h2>Islamabad and Rawalpindi by sector</h2></div>
             <div className={s['industry-grid']}>
               <div className={s['industry-card']} data-reveal="up"><span className={s.ix}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M4 5h16v11H4V5Zm4 15h8M12 16v4" /></svg></span><h4>Professional services, consultants, lawyers and CPAs</h4><p>Blue Area, F-6 and F-7 firms need a site that reads as credible before a client ever calls: clear credentials, service breakdowns, and an easy way to get in touch.</p></div>
               <div className={s['industry-card']} data-reveal="up"><span className={s.ix}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="m8 9-5 3 5 3M16 9l5 3-5 3M13 5l-2 14" /></svg></span><h4>Corporate and B2B</h4><p>Companies with a head-office presence in Islamabad need a site built for referrals and procurement research, not casual browsing.</p></div>
@@ -158,7 +166,7 @@ export default function IslamabadRedesign() {
         </section>
 
         <section data-tone="#EEF3F2">
-          <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>Serving Islamabad &amp; Rawalpindi</span><h2>Areas we serve</h2></div>
+          <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>05</span>Serving Islamabad &amp; Rawalpindi</span><h2>Areas we serve</h2></div>
           <div className={s.areas} data-reveal="up">
             <span className={s.chip}>Blue Area</span><span className={s.chip}>F-6</span><span className={s.chip}>F-7</span><span className={s.chip}>F-10</span><span className={s.chip}>F-11</span><span className={s.chip}>G-9</span><span className={s.chip}>I-8</span><span className={s.chip}>Bahria Town</span><span className={s.chip}>DHA Islamabad</span><span className={s.chip}>Gulberg Greens</span><span className={s.chip}>Saddar Rawalpindi</span><span className={s.chip}>Bahria Phase 4</span><span className={s.chip}>Chaklala</span><span className={s.chip}>Satellite Town</span>
           </div>
@@ -167,10 +175,17 @@ export default function IslamabadRedesign() {
 
         <section data-tone="#EEF3F2">
           <div className={shared.wrap}>
-            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>A real result</span><h2>A real result, and a real review</h2></div>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>06</span>A real result</span><h2>A real result, and a real review</h2></div>
             <div className={s['result-card']} data-reveal="up">
-              <p style={{ fontSize: 14.5, lineHeight: 1.65, color: '#4C6460', marginBottom: 14 }}>One client, 90 days: 17.4K impressions, 2.08K clicks, 12% average click-through rate, 900+ keywords ranking, and Rs 537K in Google organic sales from 19 orders.</p>
-              <blockquote style={{ background: 'var(--cream2)', borderRadius: 14, padding: '16px 18px', margin: '0 0 14px', fontSize: 14, lineHeight: 1.6, color: '#4C6460' }}>
+              <p style={{ fontSize: 13, fontWeight: 700, color: '#4C6460', marginBottom: 14 }}>One client, 90 days</p>
+              <div className={s['stat-tiles']}>
+                <div className={s['stat-tile']}><b>Rs 537K</b><span>organic sales, 19 orders</span></div>
+                <div className={s['stat-tile']}><b>900+</b><span>keywords ranking</span></div>
+                <div className={s['stat-tile']}><b>17.4K</b><span>impressions</span></div>
+                <div className={s['stat-tile']}><b>2.08K</b><span>clicks</span></div>
+                <div className={s['stat-tile']}><b>12%</b><span>average CTR</span></div>
+              </div>
+              <blockquote style={{ background: 'var(--cream2)', borderRadius: 14, padding: '16px 18px', margin: '14px 0', fontSize: 14, lineHeight: 1.6, color: '#4C6460' }}>
                 &ldquo;Quotes from agencies here were in the hundreds of thousands. MatjarX delivered in a week for a fraction, and the quality held up.&rdquo;
                 <footer style={{ marginTop: 10, fontSize: 13, fontWeight: 700, color: 'var(--deep)', fontStyle: 'normal' }}>— Saeed Ahmed, Caterer, Islamabad</footer>
               </blockquote>
@@ -181,6 +196,7 @@ export default function IslamabadRedesign() {
 
         <section data-tone="#EEF3F2">
           <div className={shared.wrap}>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>07</span>Questions</span><h2>Questions, answered</h2></div>
             <div className={s['two-col']}>
               <div className={s.panel} data-reveal="up">
                 <h3 style={{ fontFamily: 'var(--rdx-display)', marginBottom: 16, fontSize: 18, color: 'var(--deep)' }}>How to choose a web design provider in Islamabad</h3>

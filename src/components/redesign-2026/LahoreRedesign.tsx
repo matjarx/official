@@ -1,10 +1,13 @@
 'use client'
 
-// Website design Lahore page (Dec 2026 redesign). Built from the
-// client-approved copy file website-design-lahore-FINAL-v3.md (7 Dec
-// 2026) -- fixes and design updates A/E are already applied in that copy,
-// so this is a direct port of its text, links and numbers, no further
-// editorial changes made here.
+// Website design Lahore page (Dec 2026 v2 redesign) -- light gradient hero,
+// frosted-glass stats, dashboard-style case study, matching the approved
+// Design canvas at https://claude.ai/artifact/8jjq894oNdJiZUjoeaNKJ5
+// (Lahore.dc.html / LahorePhone.dc.html -- same markup for both, responsive
+// purely via breakpoints in lahore.module.css). Copy itself is unchanged
+// from the prior version (client-approved copy file
+// website-design-lahore-FINAL-v3.md, 7 Dec 2026) -- this pass is a visual
+// restyle, not a content rewrite.
 //
 // generateMetadata/canonical/robots/revalidate stay in page.tsx, untouched.
 // Structured data: breadcrumb + Service JSON-LD (areaServed: Lahore, no
@@ -80,7 +83,7 @@ export default function LahoreRedesign() {
             <h1 data-rise="h1">Website design and development in Lahore, live in 7 business days</h1>
             <p className={s.lead} data-rise="lead">Lahore runs on trade: textiles, wholesale, retail and a packed restaurant scene. Your website needs to work the way Lahore buyers and customers actually do business, not read like a template with the city name swapped in. One team builds your site, runs its SEO and manages its marketing, and you&apos;re live in 7 business days.</p>
             <div className={s.ctas} data-rise="ctas">
-              <a className={shared.btn} style={{ background: '#C9972B', color: '#3D1620' }} href="https://matjarx.com/pricing" target="_blank" rel="noopener">See pricing plans</a>
+              <a className={shared.btn} style={{ background: 'var(--navy, #003366)', color: '#fff' }} href="https://matjarx.com/pricing" target="_blank" rel="noopener">See pricing plans</a>
               <a className={shared.btn} style={{ background: '#25D366', color: '#fff' }} href="https://wa.me/923033720953" target="_blank" rel="noopener">Talk to us on WhatsApp</a>
             </div>
             <div className={s.kpis} data-rise="kpis">
@@ -97,7 +100,7 @@ export default function LahoreRedesign() {
 
         <section style={{ paddingTop: 58 }} data-tone="#F8EDE3">
           <div className={shared.wrap}>
-            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>Built for how Lahore does business</span><h2>Built for how Lahore actually does business</h2></div>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>01</span>Built for how Lahore does business</span><h2>Built for how Lahore actually does business</h2></div>
             <div className={s['offer-row']}>
               <div className={s.offer} data-reveal="up">
                 <span className={s.ix}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M4 5h16v11H4V5Zm4 15h8M12 16v4" /></svg></span>
@@ -126,14 +129,14 @@ export default function LahoreRedesign() {
         </section>
 
         <div className={shared.wrap} data-tone="#F8EDE3">
-          <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>Which do you need</span><h2>Software house in Lahore or a website company?</h2></div>
+          <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>02</span>Which do you need</span><h2>Software house in Lahore or a website company?</h2></div>
           <p style={{ fontSize: 14, lineHeight: 1.6, color: '#6b4a42', maxWidth: '70ch', margin: '0 auto 16px', textAlign: 'center' }}>A software house in Lahore typically builds custom software, apps and complex systems. Most Lahore businesses searching for one actually need a professional business website or online store, not bespoke software, and a done-for-you website company gets there faster, at a clearer cost.</p>
           <p style={{ fontSize: 13.5, lineHeight: 1.6, color: '#6b4a42', maxWidth: '70ch', margin: '0 auto', textAlign: 'center' }}>If your business genuinely needs custom functionality, we scope it separately, the same as any proper software house would. Examples: an inventory system for a wholesale operation, a booking platform, or a client portal. We build on WordPress, Shopify or our own MatjarX platform (early access), whichever fits your business.</p>
         </div>
 
         <section style={{ paddingTop: 58 }} data-tone="#F8EDE3">
           <div className={shared.wrap}>
-            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>Pricing</span><h2>What does this cost in Lahore?</h2></div>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>03</span>Pricing</span><h2>What does this cost in Lahore?</h2></div>
             <div className={s['pricing-grid']}>
               <div className={s.plan} data-reveal="up"><h3>Launch</h3><div className={s.price}>Rs. 4,500<span style={{ fontSize: 11, fontWeight: 400 }}>/mo + 22,500 setup</span></div><ul><li>Up to 10 pages</li><li>1 email inbox</li><li>Business website or online store, hosting and support</li></ul></div>
               <div className={s.plan} data-reveal="up"><h3>Boost</h3><div className={s.price}>Rs. 15,600<span style={{ fontSize: 11, fontWeight: 400 }}>/mo + 22,500 setup</span></div><ul><li>Up to 30 pages</li><li>Advanced SEO, unlimited edits</li><li>1 blog post a month</li></ul></div>
@@ -146,7 +149,7 @@ export default function LahoreRedesign() {
 
         <section data-tone="#F8EDE3">
           <div className={shared.wrap}>
-            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>By trade</span><h2>Lahore by trade</h2></div>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>04</span>By trade</span><h2>Lahore by trade</h2></div>
             <div className={s['industry-grid']}>
               <div className={s['industry-card']} data-reveal="up"><span className={s.ix}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M3 9l9-6 9 6v11H3V9Zm5 11v-6h8v6" /></svg></span><h4>Fabric &amp; textiles</h4><p>Azam Cloth Market and Anarkali wholesalers need catalogues built for bulk buyers, not a consumer storefront.</p></div>
               <div className={s['industry-card']} data-reveal="up"><span className={s.ix}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M4 5h16v11H4V5Zm4 15h8M12 16v4" /></svg></span><h4>Services &amp; offices</h4><p>Gulberg and DHA businesses need a site that reads as established, with clear service pages and real contact options.</p></div>
@@ -158,7 +161,7 @@ export default function LahoreRedesign() {
         </section>
 
         <section data-tone="#F8EDE3">
-          <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>Serving Lahore</span><h2>Areas we serve</h2></div>
+          <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>05</span>Serving Lahore</span><h2>Areas we serve</h2></div>
           <div className={s.areas} data-reveal="up">
             <span className={s.chip}>Gulberg</span><span className={s.chip}>DHA Lahore</span><span className={s.chip}>Model Town</span><span className={s.chip}>Johar Town</span><span className={s.chip}>Bahria Town</span><span className={s.chip}>Cantt</span><span className={s.chip}>Faisal Town</span><span className={s.chip}>Garden Town</span><span className={s.chip}>Iqbal Town</span><span className={s.chip}>Shadman</span><span className={s.chip}>Anarkali</span><span className={s.chip}>Azam Cloth Market</span><span className={s.chip}>Township</span><span className={s.chip}>Wapda Town</span>
           </div>
@@ -167,10 +170,17 @@ export default function LahoreRedesign() {
 
         <section data-tone="#F8EDE3">
           <div className={shared.wrap}>
-            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}>A real result</span><h2>A real result, and a real review</h2></div>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>06</span>A real result</span><h2>A real result, and a real review</h2></div>
             <div className={s['result-card']} data-reveal="up">
-              <p style={{ fontSize: 14.5, lineHeight: 1.65, color: '#6b4a42', marginBottom: 14 }}>One client, 90 days: 17.4K impressions, 2.08K clicks, 12% average click-through rate, 900+ keywords ranking, and Rs 537K in Google organic sales from 19 orders.</p>
-              <p style={{ fontSize: 14, color: '#6b4a42', marginBottom: 14 }}>We built the website for Maqe Beauty (<a href="https://maqebeauty.pk" target="_blank" rel="noopener" style={{ color: '#8C2F39', fontWeight: 700 }}>maqebeauty.pk</a>). See the live site for yourself.</p>
+              <p style={{ fontSize: 13, fontWeight: 700, color: '#8C2F39', textTransform: 'uppercase', letterSpacing: '.6px', marginBottom: 10 }}>One client, 90 days</p>
+              <div className={s['stat-tiles']}>
+                <div className={s['stat-tile']}><b>Rs 537K</b><span>organic sales, 19 orders</span></div>
+                <div className={s['stat-tile']}><b>900+</b><span>keywords ranking</span></div>
+                <div className={s['stat-tile']}><b>17.4K</b><span>impressions</span></div>
+                <div className={s['stat-tile']}><b>2.08K</b><span>clicks</span></div>
+                <div className={s['stat-tile']}><b>12%</b><span>click-through rate</span></div>
+              </div>
+              <p style={{ fontSize: 14, color: '#6b4a42', margin: '14px 0' }}>We built the website for Maqe Beauty (<a href="https://maqebeauty.pk" target="_blank" rel="noopener" style={{ color: '#8C2F39', fontWeight: 700 }}>maqebeauty.pk</a>). See the live site for yourself.</p>
               <span style={{ fontSize: 12, fontWeight: 700, color: '#8C2F39', textTransform: 'uppercase', letterSpacing: '.6px' }}>Reviews of our team from international clients (Clutch)</span>
               <blockquote style={{ background: 'var(--cream2)', borderRadius: 14, padding: '16px 18px', margin: '10px 0 0', fontSize: 14, lineHeight: 1.6, color: '#6b4a42' }}>
                 &ldquo;We were impressed with their work ethics, honesty, and professionalism.&rdquo;
@@ -182,6 +192,7 @@ export default function LahoreRedesign() {
 
         <section data-tone="#F8EDE3">
           <div className={shared.wrap}>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>07</span>Questions</span><h2>Frequently asked questions</h2></div>
             <div className={s['two-col']}>
               <div className={s.panel} data-reveal="up">
                 <h3 style={{ fontFamily: 'var(--rdx-display)', marginBottom: 16, fontSize: 18, color: 'var(--deep)' }}>How to choose a web design provider in Lahore</h3>
