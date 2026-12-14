@@ -134,7 +134,8 @@ export default function LahoreRedesign() {
           </div>
         </section>
 
-        <div className={shared.wrap} data-tone="#F8EDE3">
+        <section data-tone="#F8EDE3">
+          <div className={shared.wrap}>
           <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>02</span>Which do you need</span><h2>Software house in Lahore or a website company?</h2></div>
           <div className={shared.vsGrid2}>
             <div className={shared.vsCard2} data-reveal="up"><h4 style={{ color: 'var(--deep)' }}>A software house in Lahore</h4><p style={{ color: '#6b4a42' }}>Typically builds custom software, apps and complex systems. Most Lahore businesses searching for one actually need a professional business website or online store, not bespoke software, and a done-for-you website company gets there faster, at a clearer cost.</p></div>
@@ -148,7 +149,8 @@ export default function LahoreRedesign() {
               </div>
             </div>
           </div>
-        </div>
+          </div>
+        </section>
 
         <section style={{ paddingTop: 58 }} data-tone="#F8EDE3">
           <div className={shared.wrap}>

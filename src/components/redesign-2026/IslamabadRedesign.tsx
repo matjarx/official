@@ -136,7 +136,8 @@ export default function IslamabadRedesign() {
           </div>
         </section>
 
-        <div className={shared.wrap} data-tone="#EEF3F2">
+        <section data-tone="#EEF3F2">
+          <div className={shared.wrap}>
           <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>02</span>Which do you need</span><h2>Software house vs. website company</h2></div>
           <div className={shared.vsGrid2}>
             <div className={shared.vsCard2} data-reveal="up"><h4 style={{ color: 'var(--deep)' }}>A software house in Islamabad</h4><p style={{ color: '#4C6460' }}>Typically builds custom software, apps and complex systems. That&apos;s a real option if your business genuinely needs something bespoke. Most businesses searching for one actually need a professional business website, not custom software, and a done-for-you website company gets there faster and at a clearer cost.</p></div>
@@ -150,7 +151,8 @@ export default function IslamabadRedesign() {
               </div>
             </div>
           </div>
-        </div>
+          </div>
+        </section>
 
         <section style={{ paddingTop: 58 }} data-tone="#EEF3F2">
           <div className={shared.wrap}>

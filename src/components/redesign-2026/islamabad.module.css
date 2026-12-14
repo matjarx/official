@@ -18,12 +18,12 @@
 .isb img { max-width: 100%; }
 :where(.isb a) { color: inherit; text-decoration: none; }
 
-.isb section:not(.marq):not(.hero) { padding: 0 0 88px; }
-@media (max-width: 1099px) { .isb section:not(.marq):not(.hero) { padding: 0 0 72px; } }
-@media (max-width: 699px) { .isb section:not(.marq):not(.hero) { padding: 0 0 56px; } }
+.isb section:not(.marq):not(.hero) { padding: 56px 0 88px; }
+@media (max-width: 1099px) { .isb section:not(.marq):not(.hero) { padding: 48px 0 72px; } }
+@media (max-width: 699px) { .isb section:not(.marq):not(.hero) { padding: 40px 0 56px; } }
 
 .hero { position: relative; background: linear-gradient(180deg, #EEF3F2 0%, #f6f9f8 45%, #ffffff 70%); color: var(--ink); padding: 64px 0 56px; overflow: hidden; }
-.heroBg { position: absolute; inset: 0; z-index: 0; opacity: .5; -webkit-mask-image: linear-gradient(0deg, #000 30%, transparent 90%); mask-image: linear-gradient(0deg, #000 30%, transparent 90%); }
+.heroBg { position: absolute; inset: 0; z-index: 0; opacity: .38; -webkit-mask-image: linear-gradient(0deg, #000 0%, #000 20%, transparent 55%); mask-image: linear-gradient(0deg, #000 0%, #000 20%, transparent 55%); }
 .heroBg img { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 70%; object-fit: cover; object-position: bottom; display: block; }
 .hero .in { position: relative; z-index: 2; max-width: 920px; margin: 0 auto; padding: 0 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .pinline { width: 80px; height: 5px; border-radius: 3px; background: repeating-linear-gradient(90deg, #1F7A6C 0 10px, #0E2A4A 10px 20px, #EEF3F2 20px 30px); margin-bottom: 6px; }
@@ -34,7 +34,7 @@
    doesn't fit the narrower hero column like Lahore's does, so it drops
    into a full-width row below the stat grid instead. */
 .lrow { width: 100%; max-width: 760px; margin-top: 8px; }
-.lead { font-size: 16.5px; line-height: 1.65; color: #4C6460; max-width: 68ch; display: block; margin: 0 auto 8px; }
+.lead { font-size: 16.5px; line-height: 1.65; color: #2c3e3b; max-width: 68ch; display: block; margin: 0 auto 8px; text-shadow: 0 1px 14px rgba(238, 243, 242, .9), 0 1px 2px rgba(238, 243, 242, .9); }
 .ctas { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 10px; width: 100%; max-width: 640px; }
 .kpi { background: rgba(255, 255, 255, .6); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, .7); border-radius: 14px; padding: 14px 8px; }

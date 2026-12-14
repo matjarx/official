@@ -155,14 +155,16 @@ export default function KarachiRedesign() {
           </div>
         </div>
 
-        <div className={shared.wrap} data-tone="#F7EEDD">
+        <section data-tone="#F7EEDD">
+          <div className={shared.wrap}>
           <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>02</span>Which do you need</span><h2>Software house in Karachi or a website company?</h2></div>
           <div className={shared.vsGrid2}>
             <div className={shared.vsCard2} data-reveal="up"><span className={shared.vsIcon2} style={{ color: 'var(--terracotta)' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m8 9-5 3 5 3M16 9l5 3-5 3M13 5l-2 14" /></svg></span><h4 style={{ color: 'var(--deep)' }}>A software house in Karachi</h4><p style={{ color: '#6b584a' }}>Typically builds custom software, apps and complex systems — useful if you need something genuinely bespoke.</p></div>
             <div className={`${shared.vsCard2} ${shared.vsCard2Dark}`} style={{ background: 'var(--deep)' }} data-reveal="up"><span className={shared.vsIcon2}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M4 5h16v11H4V5Zm4 15h8M12 16v4" /></svg></span><h4>A done-for-you website company</h4><p>Most businesses looking for &quot;website design Karachi&quot; actually need this — faster and more predictable than custom software.</p></div>
           </div>
           <p style={{ marginTop: 16, fontSize: 13.5, lineHeight: 1.6, color: '#6b584a', maxWidth: '70ch' }}>See our comparison of <a href="https://matjarx.com/blogs/best-software-houses-in-karachi" target="_blank" rel="noopener" style={{ color: 'var(--terracotta)', fontWeight: 700 }}>best software houses in Karachi</a> if you&apos;re weighing the two. We also build on Shopify and WordPress where that&apos;s the better fit for your project, alongside our own platform.</p>
-        </div>
+          </div>
+        </section>
 
         <section style={{ paddingTop: 58 }} data-tone="#F7EEDD">
           <div className={shared.wrap}>
