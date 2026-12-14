@@ -1,10 +1,10 @@
-/* Website design Islamabad page redesign (Dec 2026 v2) -- cool, light
-   gradient hero (mint fading to white, dark-ink headline) and frosted-glass
-   stat cards, matching the approved Design canvas
-   (https://claude.ai/artifact/8jjq894oNdJiZUjoeaNKJ5, Islamabad.dc.html /
-   IslamabadPhone.dc.html -- byte-identical except viewport size, so the two
-   media queries below are the whole responsive story). Breakpoints match
-   the canvas: 1099px, 699px. Everything is scoped under .isb. */
+/* Website design Islamabad page redesign (Dec 2026 v3 -- rebuilt directly
+   from recovered Islamabad.dc.html canvas source after a container loss
+   wiped the first rebuild). Preserves the .lrow full-width-lead-row quirk
+   (the canvas's own fix for this page's longer lead paragraph not fitting
+   the narrower hero column). Fixes Boost (not Growth) as the highlighted
+   pricing tier, matching Karachi/Lahore. Everything shared lives in
+   redesign-shared.module.css. Scoped under .isb. */
 
 .isb {
   --navy: #0E2A4A; --teal: #1F7A6C; --deep: #122238; --cream2: #EEF3F2;
@@ -22,7 +22,9 @@
 @media (max-width: 1099px) { .isb section:not(.marq):not(.hero) { padding: 0 0 72px; } }
 @media (max-width: 699px) { .isb section:not(.marq):not(.hero) { padding: 0 0 56px; } }
 
-.hero { position: relative; background: linear-gradient(180deg, #EEF3F2, #f6f9f8 55%, #ffffff); color: var(--ink); padding: 64px 0 56px; overflow: hidden; }
+.hero { position: relative; background: linear-gradient(180deg, #EEF3F2 0%, #f6f9f8 45%, #ffffff 70%); color: var(--ink); padding: 64px 0 56px; overflow: hidden; }
+.heroBg { position: absolute; inset: 0; z-index: 0; opacity: .5; -webkit-mask-image: linear-gradient(0deg, #000 30%, transparent 90%); mask-image: linear-gradient(0deg, #000 30%, transparent 90%); }
+.heroBg img { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 70%; object-fit: cover; object-position: bottom; display: block; }
 .hero .in { position: relative; z-index: 2; max-width: 920px; margin: 0 auto; padding: 0 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .pinline { width: 80px; height: 5px; border-radius: 3px; background: repeating-linear-gradient(90deg, #1F7A6C 0 10px, #0E2A4A 10px 20px, #EEF3F2 20px 30px); margin-bottom: 6px; }
 .badge-pill { display: inline-block; background: rgba(13, 107, 71, .1); color: var(--forest); font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px; }
@@ -46,66 +48,11 @@
 .sec-head { max-width: 640px; margin: 0 auto 32px; text-align: center; }
 .sec-head h2 { font-family: var(--rdx-display); font-size: clamp(26px, 3.6vw, 42px); color: var(--deep); letter-spacing: -0.02em; }
 
-.offer-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 60px -28px rgba(14, 42, 74, .35); }
-.offer { background: #fff; padding: 24px 0 26px; display: flex; flex-direction: column; gap: 10px; border-right: 1px solid #DCE7E4; }
-.offer .body { padding: 0 24px; display: flex; flex-direction: column; gap: 10px; }
-.offer:last-child { border-right: none; }
-.offer .ix { width: 40px; height: 40px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; margin: 0 24px; }
-.offer h3 { font-size: 17px; color: var(--deep); }
-.offer p { font-size: 14px; color: #4C6460; }
-@media (max-width: 760px) { .offer-row { grid-template-columns: 1fr; } .offer { border-right: none; border-bottom: 1px solid #DCE7E4; } }
-
-.result-card { display: grid; grid-template-columns: 1fr; gap: 0; align-items: stretch; background: #fff; border: 1px solid #DCE7E4; border-radius: 20px; padding: 24px; box-shadow: 0 30px 60px -30px rgba(14, 42, 74, .22); }
-
-.stat-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-.stat-tile { background: var(--cream2); border-radius: 12px; padding: 14px 8px; text-align: center; }
-.stat-tile b { display: block; font: 900 22px var(--rdx-display); color: var(--forest); }
-.stat-tile span { font-size: 11px; color: #4C6460; }
-@media (max-width: 699px) { .stat-tiles { grid-template-columns: repeat(2, 1fr); } }
-
-.industry-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.industry-card { background: #fff; border: 1px solid #DCE7E4; border-radius: 16px; padding: 20px; }
-.industry-card .ix { width: 38px; height: 38px; border-radius: 50%; background: var(--navy); display: grid; place-items: center; margin-bottom: 12px; }
-.industry-card h4 { font-size: 15px; color: var(--deep); margin-bottom: 6px; }
-.industry-card p { font-size: 13.5px; color: #4C6460; margin: 0; }
-@media (max-width: 699px) { .industry-grid { grid-template-columns: 1fr; } }
-
 .areas { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .chip { font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid #DCE7E4; color: var(--deep); }
 
-.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
-.plan { background: #fff; border: 1px solid #DCE7E4; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
-.plan.hi { background: var(--deep); color: #fff; border-color: transparent; }
-.plan .badge { align-self: flex-start; background: var(--gold); color: var(--deep); font-size: 10.5px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; padding: 4px 11px; border-radius: 999px; }
-.plan h3 { font-family: var(--rdx-display); font-size: 17px; }
-.plan .price { font-family: var(--rdx-display); font-size: 21px; font-weight: 900; }
-.plan ul { margin: 0; padding: 0; list-style: none; font-size: 13px; display: flex; flex-direction: column; gap: 7px; opacity: .85; }
+.resultGrid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); gap: 24px; }
+@media (max-width: 800px) { .resultGrid { grid-template-columns: 1fr; } }
 
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-@media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
-.panel { background: #fff; border: 1px solid #DCE7E4; border-radius: 18px; padding: 26px; }
-.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.side { border-radius: 18px; padding: 26px; }
-.bad { background: #fff; border: 1px solid #DCE7E4; }
-.good { background: var(--deep); color: #fff; }
-.vs h4 { font-family: var(--rdx-display); font-size: 17px; margin-bottom: 8px; }
-.vs p { font-size: 14px; line-height: 1.6; }
-.bad p { color: #4C6460; }
-.good p { color: rgba(255, 255, 255, .82); }
-@media (max-width: 760px) { .vs { grid-template-columns: 1fr; } }
-
-.checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; font-size: 14px; color: #4C6460; }
-.checklist li { display: flex; gap: 9px; }
-.checklist svg { flex: none; color: var(--teal); margin-top: 2px; }
-
-.faq-item { border-bottom: 1px solid #DCE7E4; }
-.faq-item button { width: 100%; text-align: left; background: none; border: none; padding: 15px 2px; font: 700 14.5px var(--font-open-sans), sans-serif; color: var(--deep); cursor: pointer; display: flex; justify-content: space-between; gap: 12px; }
-.faq-item .a { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
-.faq-item[data-open="true"] .a { max-height: 420px; }
-.faq-item .a p { padding: 0 2px 15px; color: #4C6460; font-size: 13.5px; }
-.chev { transition: transform .2s; }
-.faq-item[data-open="true"] .chev { transform: rotate(180deg); }
-
-.closing { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--navy), var(--deep)); border-radius: 22px; padding: clamp(30px, 4vw, 46px); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; color: #fff; }
-.closing h2 { font-family: var(--rdx-display); font-size: clamp(22px, 2.8vw, 32px); letter-spacing: -0.02em; }
-.closing p { max-width: 50ch; font-size: 14.5px; color: rgba(255, 255, 255, .85); }
+.reviewer { display: flex; align-items: center; gap: 10px; margin-top: auto; }
+.reviewer img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }

@@ -83,3 +83,151 @@
    Artifact's #tone-bg, ported to a scoped fixed div driven by
    RedesignMotion reading each section's own data-tone colour). ---- */
 .tone-bg { position: fixed; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: multiply; opacity: .06; transition: background-color .7s ease; }
+
+/* ==========================================================================
+   Shared structural classes for the Karachi/Lahore/Islamabad city pages
+   (ported 14 Dec 2026 from the approved Design canvas's own .sv / .vs /
+   .kpc / .inc / .ar / .dash / .faq / .kc-card / .pf markup, Karachi.dc.html
+   / Lahore.dc.html / Islamabad.dc.html). Colour accents (navy/maroon per
+   city) stay in each page's own module.css; only the shape is shared here.
+   ========================================================================== */
+
+/* Offer/service cards: real photo with a numbered badge over the image. */
+.svGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 900px) { .svGrid { grid-template-columns: 1fr; } }
+.svCard { background: #fff; border: 1px solid #EFE2CC; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+.svImgWrap { position: relative; aspect-ratio: 16 / 10; }
+.svImgWrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.svBadge { position: absolute; top: 14px; left: 14px; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #16210B; display: grid; place-items: center; font: 900 13px var(--rdx-display, inherit); box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .4); }
+.svBody { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.svBody h3 { font-size: 17px; }
+.svBody p { font-size: 14px; color: #6b584a; }
+.svTag { align-self: flex-start; margin-top: auto; font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1.5px dashed currentColor; opacity: .75; }
+
+/* Dark "need custom functionality" CTA banner, after the offer row. */
+.ctaBanner { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; border-radius: 22px; padding: 24px 28px; color: #fff; margin-top: 20px; }
+.ctaBannerIcon { width: 44px; height: 44px; border-radius: 14px; background: rgba(255, 255, 255, .14); display: grid; place-items: center; flex: none; }
+.ctaBanner p { flex: 1; min-width: 220px; font-size: 14.5px; line-height: 1.55; color: rgba(255, 255, 255, .88); }
+
+/* "Which do you need" comparison cards. */
+.vsGrid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 760px) { .vsGrid2 { grid-template-columns: 1fr; } }
+.vsCard2 { border-radius: 20px; padding: 28px; border: 1px solid #EFE2CC; background: #fff; }
+.vsCard2Dark { color: #fff; border-color: transparent; }
+.vsIcon2 { width: 48px; height: 48px; border-radius: 14px; background: rgba(0, 0, 0, .06); display: grid; place-items: center; margin-bottom: 14px; }
+.vsCard2Dark .vsIcon2 { background: rgba(255, 255, 255, .14); }
+.vsCard2 p { font-size: 14.5px; line-height: 1.6; }
+.chipRow2 { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chipPlain { font-size: 12.5px; font-weight: 700; padding: 7px 13px; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .25); display: inline-flex; align-items: center; gap: 6px; }
+
+/* Pricing grid: 4 cards, each with its own button, one highlighted. */
+.priceGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 980px) { .priceGrid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .priceGrid { grid-template-columns: 1fr; } }
+.priceCard { background: #fff; border: 1px solid #EFE2CC; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+.priceCardHi { color: #fff; border: 1.5px dashed rgba(255, 255, 255, .45); transform: translateY(-10px); }
+.priceBadge { align-self: flex-start; font-size: 10.5px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; padding: 4px 11px; border-radius: 999px; background: #f4f2ae; color: #16210B; }
+.priceCard h3 { font-family: var(--rdx-display); font-size: 18px; }
+.priceCard .pr { font-family: var(--rdx-display); font-size: 28px; font-weight: 900; }
+.priceCard .pr small { font-size: 12px; font-weight: 400; opacity: .7; }
+.priceCard .su { font-size: 12px; opacity: .7; margin-top: -8px; }
+.priceCard ul { margin: 0; padding: 10px 0 0; border-top: 1px dashed rgba(0, 0, 0, .15); list-style: none; font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
+.priceCardHi ul { border-top-color: rgba(255, 255, 255, .25); }
+.priceCard li { display: flex; gap: 8px; align-items: flex-start; }
+.priceCard li svg { flex: none; margin-top: 2px; }
+.priceBtn { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 13px 18px; font-weight: 700; font-size: 13.5px; text-decoration: none; border: 1.5px solid currentColor; }
+.priceBtnHi { background: #f4f2ae; color: #16210B; border-color: transparent; }
+
+/* By-trade / by-sector cards with per-card coloured icon badges. */
+.incGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) { .incGrid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .incGrid { grid-template-columns: 1fr; } }
+.incCard { background: #fff; border: 1px solid #EFE2CC; border-radius: 18px; padding: 22px; }
+.incIcon { width: 42px; height: 42px; border-radius: 12px; color: #fff; display: grid; place-items: center; margin-bottom: 14px; }
+.incTag { display: block; font-size: 11px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; margin-bottom: 6px; }
+.incCard h4 { font-size: 15.5px; margin-bottom: 6px; }
+.incCard p { font-size: 13.5px; color: #6b584a; }
+
+/* "Serving [city]" dark dashboard-panel section. */
+.servingGrid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+@media (max-width: 900px) { .servingGrid { grid-template-columns: 1fr; } }
+.servingBoard { position: relative; padding: 28px; border-radius: 28px; }
+.servingFeat { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.servingFeat span { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 16px 0 12px; border-radius: 999px; background: #f4f2ae; color: #16210B; font-size: 14.5px; font-weight: 800; }
+.servingRest { display: flex; flex-wrap: wrap; gap: 8px; }
+.servingRest span { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 13px 0 11px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .2); font-size: 13px; font-weight: 700; color: #e6eef5; }
+.servingRest i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; }
+.officePin { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; margin-top: 18px; padding: 14px 16px; border-radius: 16px; border: 1.5px dashed rgba(255, 255, 255, .3); }
+.officePin b { display: block; font-size: 14.5px; }
+.officePin small { display: block; margin-top: 2px; font-size: 12.5px; color: rgba(255, 255, 255, .65); }
+.officePinIcon { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; flex: none; }
+
+/* "A real result" stat-tile dashboard (Lahore/Islamabad variant). */
+.dashCard { background: #fff; border: 1px solid #EFE2CC; border-radius: 28px; padding: 30px; }
+.dashHead { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.pill2 { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.tileGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 600px) { .tileGrid { grid-template-columns: 1fr 1fr; } }
+.tile { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 16px; background: #F7EEDD; }
+.tile b { font-size: 26px; font-weight: 900; }
+.tile span { font-size: 12.5px; color: #6b584a; }
+.tileHi { grid-column: span 2; color: #fff; }
+.tileHi span { color: rgba(255, 255, 255, .8); }
+.tileIcon { width: 30px; height: 30px; border-radius: 9px; background: rgba(0, 0, 0, .06); display: grid; place-items: center; }
+.tileHi .tileIcon { background: #f4f2ae; color: #16210B; }
+
+/* Karachi-only "real result": full-bleed photo card, not a stat dashboard. */
+.rsCard { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); border-radius: 30px; overflow: hidden; background: #fff; border: 1px solid #EFE2CC; }
+@media (max-width: 800px) { .rsCard { grid-template-columns: 1fr; } }
+.rsImg { position: relative; min-height: 360px; }
+.rsImg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rsImgTag { position: absolute; left: 18px; top: 18px; padding: 7px 13px; border-radius: 999px; background: #fff; font-size: 12.5px; font-weight: 900; }
+.rsImgPal { position: absolute; left: 18px; right: 18px; bottom: 18px; padding: 15px 17px; border-radius: 16px; background: rgba(255, 255, 255, .95); }
+.rsImgPal b { display: block; font-size: 14px; font-weight: 900; }
+.rsImgPal small { display: block; margin-top: 3px; font-size: 12px; color: #6b584a; }
+.swatchRow { display: flex; gap: 5px; margin-top: 10px; }
+.swatchRow i { width: 16px; height: 16px; border-radius: 50%; display: inline-block; }
+.rsBody { padding: 28px 30px; display: flex; flex-direction: column; gap: 16px; }
+.timeline { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; flex-wrap: wrap; }
+.timeline li { display: flex; flex-direction: column; }
+.timeline b { font-size: 18px; font-weight: 900; }
+.timeline span { font-size: 12px; color: #6b584a; }
+
+/* Review card: dark card with 5-star quote (right side of result section). */
+.reviewCard { border-radius: 24px; padding: 28px 30px; color: #fff; display: flex; flex-direction: column; gap: 14px; }
+.reviewStars { display: flex; gap: 3px; color: #f4f2ae; }
+.reviewCard blockquote { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.4; }
+.reviewCard figcaption { font-size: 13px; color: rgba(255, 255, 255, .75); }
+
+/* FAQ: sidebar card + accordion using native <details>/<summary>. */
+.faqGrid2 { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 48px; align-items: start; }
+@media (max-width: 900px) { .faqGrid2 { grid-template-columns: 1fr; } }
+.faqSidebar { background: #fff; border: 1px solid #EFE2CC; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 16px; }
+.faqSideRow { display: flex; gap: 12px; align-items: flex-start; }
+.faqSideRow b { display: block; font-size: 14.5px; }
+.faqSideRow small { display: block; margin-top: 2px; font-size: 12.5px; color: #6b584a; }
+.faqSideIcon { width: 36px; height: 36px; border-radius: 10px; background: #F7EEDD; display: grid; place-items: center; flex: none; }
+.faqStillHave { margin-top: 10px; padding: 14px 16px; border-radius: 14px; background: #F7EEDD; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13.5px; font-weight: 700; }
+.faqDetails { border-bottom: 2px dashed #e6dcc5; }
+.faqDetails:first-child { border-top: 2px dashed #e6dcc5; }
+.faqDetails summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 12px 2px; list-style: none; cursor: pointer; font-size: 16.5px; font-weight: 800; color: var(--deep, #16210B); }
+.faqDetails summary::-webkit-details-marker { display: none; }
+.faqDetails summary::marker { content: ''; }
+.faqPlus { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 1.5px solid #e6dcc5; flex: none; transition: transform .2s; }
+.faqDetails[open] .faqPlus { transform: rotate(45deg); }
+.faqDetails p { margin: 0 0 18px; font-size: 13.5px; color: #6b584a; max-width: 68ch; }
+
+/* Closing band 1: photo-backed card with a dashed divider + explore links. */
+.kcCard { position: relative; display: grid; grid-template-columns: 1fr 1fr; border-radius: 30px; overflow: hidden; color: #fff; }
+@media (max-width: 800px) { .kcCard { grid-template-columns: 1fr; } }
+.kcCard .bgsky { position: absolute; inset: 0; opacity: .3; }
+.kcCard .bgsky img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.kcLeft, .kcRight { position: relative; z-index: 1; padding: 36px; }
+.kcLeft { border-right: 1.5px dashed rgba(255, 255, 255, .3); }
+@media (max-width: 800px) { .kcLeft { border-right: none; border-bottom: 1.5px dashed rgba(255, 255, 255, .3); } }
+.kcLeft h2 { font-family: var(--rdx-display); font-size: clamp(22px, 2.6vw, 30px); margin-bottom: 10px; }
+.kcLeft p { font-size: 14px; color: rgba(255, 255, 255, .8); margin-bottom: 16px; max-width: 42ch; }
+.exploreLabel { display: block; font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: #f4f2ae; margin-bottom: 14px; }
+.exploreGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+.exploreGrid a { font-size: 13.5px; font-weight: 700; color: #fff; text-decoration: underline; }
+.exploreNearby { grid-column: 1 / -1; margin-top: 4px; font-size: 12.5px; color: rgba(255, 255, 255, .65); }
