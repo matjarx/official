@@ -10,11 +10,11 @@ export const HOME_FAQ: SchemaFaq[] = [
   },
   {
     "question": "Which plan is right for me?",
-    "answer": "Launch gets you online with a professional site, business email and hosting; your domain is registered in your own name. Boost adds unlimited edits done by us for the first 30 days, advanced SEO and selling on Google, Facebook and Instagram. Growth is the one most businesses settle on — it adds a dedicated team, monthly 1-on-1 marketing sessions and 3 blog posts written for you every month. Platinum is a fully custom build for serious e-commerce."
+    "answer": "Launch gets you online with a professional site, business email and hosting; your domain is registered in your own name. Boost adds advanced SEO and promoting your products on Facebook and Instagram. Growth is the one most businesses settle on — it adds a dedicated team, monthly 1-on-1 marketing sessions and 3 blog posts written for you every month. Platinum is a fully custom build for serious e-commerce. Every plan includes unlimited changes for the first 30 days after launch; after that, Boost, Growth and Platinum include unlimited edits by our team, while on Launch you edit the site yourself with our easy editor."
   },
   {
     "question": "Can I edit the website myself afterwards?",
-    "answer": "Yes. Every site comes with our own editor — change photos, text, prices and products from any device, no technical skill needed. Boost and Growth include edits by our team for the first 30 days, and Platinum includes unlimited edits."
+    "answer": "Yes. Every site comes with our own editor — change photos, text, prices and products from any device, no technical skill needed. Every plan includes unlimited changes for the first 30 days after launch. After that, Boost, Growth and Platinum include unlimited edits by our team; on Launch, you edit the site yourself with our easy editor."
   },
   {
     "question": "Are hosting, domain and email included?",
@@ -22,7 +22,7 @@ export const HOME_FAQ: SchemaFaq[] = [
   },
   {
     "question": "What if I don't like the website?",
-    "answer": "You review and approve the design before it goes live, and we make adjustments then. After launch you can edit it yourself. Boost and Growth include edits by our team for the first 30 days, and Platinum includes unlimited edits. The setup fee itself isn't refundable once work has started, but there's no long-term contract: cancel your plan at any time with 30 days' notice."
+    "answer": "You review and approve the design before it goes live, and we make adjustments then. After launch you can edit it yourself. Every plan includes unlimited changes for the first 30 days after launch. After that, Boost, Growth and Platinum include unlimited edits by our team; on Launch, you edit the site yourself with our easy editor. The setup fee itself isn't refundable once work has started, but there's no long-term contract: cancel your plan at any time with 30 days' notice."
   },
   {
     "question": "Do you work with businesses outside Pakistan?",

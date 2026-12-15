@@ -88,7 +88,7 @@ export const INDUSTRY_DATA: Record<IndustryKey, {
     faqs: [
       ['Can customers order food directly from the site?', 'Yes. You can take orders with cash on delivery, JazzCash, Easypaisa or PayFast, and we charge no commission on any of it.'],
       ['How do bookings reach me?', 'By email and WhatsApp the moment they come in, and they appear in your dashboard under Leads so nothing gets lost during service.'],
-      ['Can I change the menu myself?', "Yes, in seconds, from your phone. Or send it to us: Boost and Growth include edits by our team for the first 30 days, and Platinum includes unlimited edits."],
+      ['Can I change the menu myself?', "Yes, in seconds, from your phone. Or send it to us: Boost, Growth and Platinum include unlimited edits by our team."],
       ['Do you photograph the food?', "Not directly, but we'll tell you what shots you need and can recommend a food photographer in your city."],
     ],
   },
