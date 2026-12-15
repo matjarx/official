@@ -207,7 +207,7 @@ export default function DubaiPageContent() {
         {/* Real results */}
         <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '46px 24px 0' }}>
           <h2 style={{ margin: '0 0 12px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(22px, 3.2vw, 28px)', lineHeight: 1.18, letterSpacing: '-0.8px', color: 'var(--ink-1)' }}>Real results for UAE businesses</h2>
-          <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.65, color: 'var(--ink-3)' }}>Wrapology.ae, a UAE gifting and packaging business, got its first 10 leads within 3 months of launch. Matbakh Vibes started getting orders within its first three months. Both are UAE-based MatjarX clients we actively manage.</p>
+          <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.65, color: 'var(--ink-3)' }}>Wrapology.ae, a UAE vinyl-wrap and furniture lamination business on our Platinum plan, got 25 enquiries from Google search and 200+ chats from the Meta ads we run for them in its first three months. Matbakh Vibes started getting orders within its first three months. Both are UAE-based MatjarX clients we actively manage.</p>
         </section>
 
         {/* Why MatjarX */}
