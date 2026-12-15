@@ -148,6 +148,18 @@ export default function LocationContent({ locationKey, content, related = [] }: 
           </div>
         </section>
 
+        {/* Business districts — only for cities with a written-up local geography (tier-2 pilot) */}
+        {d.districts && (
+          <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
+            <h2 style={{ margin: '0 0 22px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(24px, 3.6vw, 34px)', lineHeight: 1.14, letterSpacing: '-1.1px', color: 'var(--ink-1)' }}>{d.districts.heading}</h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: CONTAINER_PROSE }}>
+              {d.districts.paragraphs.map((p, i) => (
+                <p key={i} style={{ margin: 0, fontSize: 16, lineHeight: 1.75, color: 'var(--ink-4)' }}>{p}</p>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Why this city chooses us */}
         <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center', marginBottom: 38 }}>
