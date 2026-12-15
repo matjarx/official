@@ -16,6 +16,10 @@ import SingleVideoSchema from '@/components/videos/SingleVideoSchema'
 // after its cost-comparison table -- see BlogPostContent.tsx's renderBody.
 const PRICE_GUIDE_SLUG = 'website-price-in-pakistan'
 
+// Embeds video #19 (5cqWvnwR5h8, approved Dev Package 2 Part C) right
+// after the intro -- see BlogPostContent.tsx's renderBody.
+const KAISE_BANAYE_SLUG = 'website-kaise-banaye'
+
 // Back to ISR (revalidate=60) now that publishing/editing a post calls
 // POST /api/revalidate explicitly (src/app/api/revalidate/route.ts -- a
 // Supabase Database Webhook, configured in the Supabase dashboard under
@@ -158,6 +162,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         />
       )}
       {post.slug === PRICE_GUIDE_SLUG && <SingleVideoSchema video={getVideoByNumber(9)} />}
+      {post.slug === KAISE_BANAYE_SLUG && <SingleVideoSchema video={getVideoByNumber(19)} />}
       {/* allPosts only resolves relatedSlugs to a title and a cover.
           Bodies stripped, or every post ships all 28 articles. */}
       <BlogPostContent post={post} allPosts={allPosts.map(toCard)} h1={seo?.h1} />

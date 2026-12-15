@@ -23,6 +23,7 @@ const SINGLE_VIDEO_PAGES: { loc: string; video: Video }[] = [
   { loc: 'https://matjarx.com/complete-website-audit-for-organic-visibility', video: getVideoByNumber(16) },
   { loc: 'https://matjarx.com/website-examples', video: getVideoByNumber(17) },
   { loc: 'https://matjarx.com/done-for-you-website', video: getVideoByNumber(18) },
+  { loc: 'https://matjarx.com/blogs/website-kaise-banaye', video: getVideoByNumber(19) },
 ]
 
 function escapeXml(value: string): string {

@@ -50,6 +50,9 @@ export const VIDEO_SECTIONS: VideoSection[] = [
       { number: 5, title: "4 Website Builder Problems Business Owners Don't Expect (and Fixes)", length: '0:49',
         body: "Four website builder problems that catch business owners out: hidden fees, weak SEO defaults, limited support and template limits. What to check before you commit.",
         url: 'https://www.youtube.com/watch?v=TN7uw0kKkPk', uploadDate: '2026-11-15', duration: 'PT49S' },
+      { number: 19, title: 'How to Create a Website in 2026 (Strategy That will bring Organic Sales)', length: '3:20',
+        body: 'A step-by-step strategy for creating a website in 2026 that brings organic sales, not just visits — planning, structure and the SEO groundwork, covered before you build.',
+        url: 'https://www.youtube.com/watch?v=5cqWvnwR5h8', uploadDate: '2026-03-20', duration: 'PT3M20S' },
     ],
   },
   {
@@ -111,7 +114,7 @@ export const VIDEO_SECTIONS: VideoSection[] = [
 ]
 
 export const CATEGORIES_BY_PURPOSE = [
-  { title: 'Getting online', videos: ['Why Small Businesses Struggle to Get Online (and the Easy Fix)', 'Stop Building Your Own Website: Get Your Time Back for Customers', 'DIY Website Myths Debunked: Is Building Your Own Site Worth It?', "4 Website Builder Problems Business Owners Don't Expect (and Fixes)"] },
+  { title: 'Getting online', videos: ['Why Small Businesses Struggle to Get Online (and the Easy Fix)', 'Stop Building Your Own Website: Get Your Time Back for Customers', 'DIY Website Myths Debunked: Is Building Your Own Site Worth It?', "4 Website Builder Problems Business Owners Don't Expect (and Fixes)", 'How to Create a Website in 2026 (Strategy That will bring Organic Sales)'] },
   { title: 'What a good website needs', videos: ['Why Your Website Needs Great Content: Copy That Converts Visitors', "Website Do's and Don'ts: Rules for a Better Business Website", '7 Features Every Good Business Website Needs to Succeed Online', 'Beautiful Website, Hidden SEO Problems | Real Estate Developer Website Audit'] },
   { title: 'Costs and plans', videos: ['Website Cost Comparison: DIY vs Agency vs MatjarX in Pakistan', 'Website Cost in Pakistan: Rs. 100,000 Budget with Boost', 'Boost Website Plan Pakistan: Price, Features and 7-Day Delivery', 'Custom Website Offer Pakistan: Platinum Rs. 140,000 One-Time'] },
   { title: 'About MatjarX', videos: ['Why Choose MatjarX? Websites Built for Pakistani Businesses', 'Our Websites Are Great: Real Client Websites Built by MatjarX', 'Website Design Company in Karachi, Pakistan | MatjarX', 'From Launch to Platinum E-Commerce – MatjarX Website Examples 2026'] },

@@ -30,14 +30,14 @@ import { youTubeId, isYouTube } from '@/lib/youtube'
 // call it too and can't call a function from a client module.
 export { youTubeId, isYouTube }
 
-export default function YouTubeEmbed({ url, title }: { url: string; title?: string }) {
+export default function YouTubeEmbed({ url, title, aspectRatio = '16 / 9' }: { url: string; title?: string; aspectRatio?: string }) {
   const id = youTubeId(url)
   const [playing, setPlaying] = useState(false)
   if (!id) return null
 
   if (playing) {
     return (
-      <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', background: '#000' }}>
+      <div style={{ position: 'relative', width: '100%', aspectRatio, background: '#000' }}>
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`}
           title={title || 'Video'}
@@ -56,7 +56,7 @@ export default function YouTubeEmbed({ url, title }: { url: string; title?: stri
       onClick={() => setPlaying(true)}
       aria-label={title ? `Play: ${title}` : 'Play video'}
       style={{
-        position: 'relative', width: '100%', aspectRatio: '16 / 9', padding: 0,
+        position: 'relative', width: '100%', aspectRatio, padding: 0,
         border: 0, cursor: 'pointer', background: '#000', display: 'block', overflow: 'hidden',
       }}
     >

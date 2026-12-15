@@ -30,6 +30,9 @@ import VideoEmbedSection from '@/components/videos/VideoEmbedSection'
 const PRICE_GUIDE_SLUG = 'website-price-in-pakistan'
 const PRICE_GUIDE_VIDEO = getVideoByNumber(9)
 
+const KAISE_BANAYE_SLUG = 'website-kaise-banaye'
+const KAISE_BANAYE_VIDEO = getVideoByNumber(19)
+
 // allPosts comes from the same getBlogPosts() call the page already made
 // for the listing — resolving relatedSlugs against the live table rather
 // than the static BLOG_POSTS array, so an edited/deleted post's related
@@ -276,6 +279,24 @@ function renderBody(post: BlogPost): ReactNode[] {
         />
       )
     }
+  }
+  if (post.slug === KAISE_BANAYE_SLUG) {
+    // "After the intro" -- right before the post's first H2, found
+    // dynamically rather than a hardcoded body index, same reasoning as
+    // the price-guide video above.
+    const firstHeadingIndex = groups.findIndex((g) => g.kind === 'block' && g.block.t === 'h')
+    const insertAt = firstHeadingIndex === -1 ? nodes.length : firstHeadingIndex
+    nodes.splice(insertAt, 0,
+      <VideoEmbedSection
+        key="kaise-banaye-video"
+        heading="Watch: how to create a website in 2026"
+        title={KAISE_BANAYE_VIDEO.title}
+        url={KAISE_BANAYE_VIDEO.url}
+        caption={KAISE_BANAYE_VIDEO.body}
+        maxWidth="min(360px, 100%)"
+        aspectRatio="9 / 16"
+      />
+    )
   }
   return nodes
 }
