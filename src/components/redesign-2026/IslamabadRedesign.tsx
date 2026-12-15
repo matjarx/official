@@ -81,23 +81,24 @@ export default function IslamabadRedesign() {
         <section className={`${s.hero} ${shared.heroMotion}`} data-hero data-tone="#122238">
           <div className={s.heroBg}><Image src="/redesign-2026/islamabad-hero-skyline.jpg" alt="Islamabad skyline illustration" fill sizes="100vw" priority /></div>
           <div className={s.in}>
-            <div className={s.pinline}></div>
-            <span className={s['badge-pill']} data-rise="kicker">70+ Islamabad &amp; Rawalpindi businesses work with MatjarX</span>
-            <span className={s.kicker} data-rise="kicker">Islamabad</span>
-            <h1 data-rise="h1">Website design and development in Islamabad, live in 7 business days</h1>
+            <div>
+              <span className={s['badge-pill']} data-rise="kicker"><b>70+</b>Islamabad &amp; Rawalpindi businesses work with MatjarX</span>
+              <span className={s.kicker} data-rise="kicker">Islamabad</span>
+              <h1 data-rise="h1">Website design and development in Islamabad, <em>live in 7 business days</em></h1>
+            </div>
             <div className={s.kpis} data-rise="kpis">
               <div className={s.kpi}><b data-count>7 days</b><span>to launch</span></div>
               <div className={s.kpi}><b data-count>70+</b><span>Islamabad &amp; Rawalpindi businesses</span></div>
               <div className={s.kpi}><b>0%</b><span>fees on sales</span></div>
               <div className={s.kpi}><b>24/7</b><span>WhatsApp &amp; phone</span></div>
+              <p className={s['hero-note']} data-rise="report"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>Concierge replies within 30 minutes (Mon–Fri, 10am–8pm).</p>
             </div>
             <div className={s.lrow} data-rise="lead">
               <p className={s.lead}>Islamabad and Rawalpindi behave like two different markets under one metro area: consultants and corporates in Blue Area and F-7, real estate in Bahria and DHA, a different pace entirely in Saddar Rawalpindi. Your website needs to read as credible to whichever of those audiences you&apos;re actually serving, whether you&apos;re in Islamabad or Rawalpindi. One team builds your site, runs its SEO and manages its marketing, and you&apos;re live in 7 business days.</p>
               <div className={s.ctas} data-rise="ctas">
                 <a className={shared.btn} style={{ background: 'var(--navy, #0E2A4A)', color: '#fff' }} href="https://matjarx.com/pricing" target="_blank" rel="noopener">See pricing plans</a>
-                <a className={shared.btn} style={{ background: '#25D366', color: '#fff' }} href="https://wa.me/923033720953" target="_blank" rel="noopener">Talk to us on WhatsApp</a>
+                <a className={shared.btn} style={{ background: '#fff', color: '#0B6B38', border: '2px solid #0B6B38' }} href="https://wa.me/923033720953" target="_blank" rel="noopener">Talk to us on WhatsApp</a>
               </div>
-              <p className={s['hero-note']} data-rise="report">Concierge replies within 30 minutes (Mon–Fri, 10am–8pm).</p>
             </div>
           </div>
         </section>
@@ -106,18 +107,21 @@ export default function IslamabadRedesign() {
 
         <section style={{ paddingTop: 58 }} data-tone="#EEF3F2">
           <div className={shared.wrap}>
-            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>01</span>Built for a twin-city market</span><h2>Built for a twin-city professional market</h2></div>
+            <div className={`${s['sec-head']} ${s.secHeadRow}`} data-reveal="up">
+              <div><span className={s.eyebrow}><span className={s.num}>01</span>Built for a twin-city market</span><h2>Built for a twin-city <em>professional market</em></h2></div>
+              <p className={s.secHeadNote}>Website development in Islamabad means more than a page that loads. Professional-services clients judge a provider before they call, so your site needs clear credentials, real contact options and answers to their questions.</p>
+            </div>
             <div className={shared.svGrid}>
               <div className={shared.svCard} data-reveal="up">
-                <div className={shared.svImgWrap}><Image src="/redesign-2026/offer-design-real.jpg" alt="A website design editor with font and color controls" fill sizes="(max-width: 900px) 100vw, 33vw" /><span className={shared.svBadge}>1</span></div>
+                <div className={shared.svImgWrap}><Image src="/redesign-2026/offer-design-real.jpg" alt="A website design editor with font and color controls" fill sizes="(max-width: 900px) 100vw, 33vw" /><span className={shared.svBadge} style={{ color: 'var(--deep)' }}>01</span></div>
                 <div className={shared.svBody}>
                   <h3>Website design &amp; development in Islamabad</h3>
                   <p>A consultant&apos;s site in Blue Area and a real estate office in Bahria Town need different things from the same build. The consultant&apos;s site needs to read as credible and expert; the real estate site needs listings, agent profiles and lead capture. We design around what your business actually does, not a fixed template.</p>
-                  <span className={shared.svTag} style={{ color: 'var(--navy)' }}>All plans</span>
+                  <span className={shared.svTag} style={{ color: 'var(--navy)' }}>Every plan</span>
                 </div>
               </div>
               <div className={shared.svCard} data-reveal="up">
-                <div className={shared.svImgWrap}><Image src="/redesign-2026/offer-seo-real.jpg" alt="A professional business website presented cleanly" fill sizes="(max-width: 900px) 100vw, 33vw" /><span className={shared.svBadge}>2</span></div>
+                <div className={shared.svImgWrap}><Image src="/redesign-2026/offer-seo-real.jpg" alt="A professional business website presented cleanly" fill sizes="(max-width: 900px) 100vw, 33vw" /><span className={shared.svBadge} style={{ color: 'var(--deep)' }}>02</span></div>
                 <div className={shared.svBody}>
                   <h3>SEO company in Islamabad</h3>
                   <p>As an SEO company in Islamabad, we treat &quot;tax consultant Islamabad&quot; and &quot;property dealer Bahria Town&quot; as completely different searches, because they are. Local SEO and Google Business Profile management come built into Growth and Platinum, run by the team that built your site.</p>
@@ -125,7 +129,7 @@ export default function IslamabadRedesign() {
                 </div>
               </div>
               <div className={shared.svCard} data-reveal="up">
-                <div className={shared.svImgWrap}><Image src="/redesign-2026/offer-marketing-real.jpg" alt="A sponsored social media ad with campaign performance stats" fill sizes="(max-width: 900px) 100vw, 33vw" /><span className={shared.svBadge}>3</span></div>
+                <div className={shared.svImgWrap}><Image src="/redesign-2026/offer-marketing-real.jpg" alt="A sponsored social media ad with campaign performance stats" fill sizes="(max-width: 900px) 100vw, 33vw" /><span className={shared.svBadge} style={{ color: 'var(--deep)' }}>03</span></div>
                 <div className={shared.svBody}>
                   <h3>Digital marketing agency in Islamabad</h3>
                   <p>As a digital marketing agency in Islamabad, we run B2B consulting campaigns and consumer real estate campaigns differently, because their sales cycles are nothing alike. On Growth, the team that knows your site and your SEO plans your marketing with you. On Platinum, the same team creates 20 social media posts a month and runs an ad campaign for you.</p>
@@ -138,16 +142,21 @@ export default function IslamabadRedesign() {
 
         <section data-tone="#EEF3F2">
           <div className={shared.wrap}>
-          <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>02</span>Which do you need</span><h2>Software house vs. website company</h2></div>
+          <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>02</span>Which do you need</span><h2>Software house <em>vs. website company</em></h2></div>
           <div className={shared.vsGrid2}>
-            <div className={shared.vsCard2} data-reveal="up"><h4 style={{ color: 'var(--deep)' }}>A software house in Islamabad</h4><p style={{ color: '#4C6460' }}>Typically builds custom software, apps and complex systems. That&apos;s a real option if your business genuinely needs something bespoke. Most businesses searching for one actually need a professional business website, not custom software, and a done-for-you website company gets there faster and at a clearer cost.</p></div>
+            <div className={shared.vsCard2} data-reveal="up"><span className={shared.vsIcon2} style={{ color: 'var(--deep)' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.5 3.8 5.8 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.8-3.8-9s1.3-6.5 3.8-9Z" /></svg></span><p style={{ color: '#4C6460' }}>A software house in Islamabad typically builds custom software, apps and complex systems. That&apos;s a real option if your business genuinely needs something bespoke. <b style={{ color: 'var(--ink)' }}>Most businesses searching for one actually need a professional business website</b>, not custom software, and a done-for-you website company gets there faster and at a clearer cost.</p></div>
             <div className={`${shared.vsCard2} ${shared.vsCard2Dark}`} style={{ background: 'var(--deep)' }} data-reveal="up">
-              <h4>A done-for-you website company</h4>
+              <span className={shared.vsIcon2}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="m8 9-5 3 5 3M16 9l5 3-5 3" /></svg></span>
               <p>If you need something truly custom, like a client portal, booking platform or internal tool, we scope it separately, the way any good web design company in Islamabad should. We build on WordPress, Shopify or our own MatjarX platform (early access), whichever fits your business.</p>
               <div className={shared.chipRow2}>
                 <span className={shared.chipPlain}>Client portal</span>
                 <span className={shared.chipPlain}>Booking platform</span>
                 <span className={shared.chipPlain}>Internal tool</span>
+              </div>
+              <div className={shared.chipRow2}>
+                <span className={shared.chipFilled}>WordPress</span>
+                <span className={shared.chipFilled}>Shopify</span>
+                <span className={shared.chipFilled}>MatjarX platform</span>
               </div>
             </div>
           </div>
@@ -156,80 +165,115 @@ export default function IslamabadRedesign() {
 
         <section style={{ paddingTop: 58 }} data-tone="#EEF3F2">
           <div className={shared.wrap}>
-            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>03</span>Pricing</span><h2>What does this cost in Islamabad?</h2></div>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>03</span>Pricing</span><h2>What does this cost <em>in Islamabad?</em></h2></div>
             <div className={shared.priceGrid}>
-              <div className={shared.priceCard} data-reveal="up"><h3 style={{ color: 'var(--deep)' }}>Launch</h3><div style={{ fontFamily: 'var(--rdx-display)', fontSize: 24, fontWeight: 900, color: 'var(--deep)' }}>Rs. 4,500<small style={{ fontSize: 11, fontWeight: 400 }}>/mo + 22,500 setup</small></div><ul style={{ color: '#4C6460' }}><li><Check />Up to 10 pages</li><li><Check />1 email inbox</li><li><Check />Business website or online store, hosting and support</li></ul><a className={shared.priceBtn} style={{ color: 'var(--deep)' }} href="https://matjarx.com/pricing" target="_blank" rel="noopener">Choose Launch</a></div>
-              <div className={`${shared.priceCard} ${shared.priceCardHi}`} style={{ background: 'var(--deep)' }} data-reveal="up"><span className={shared.priceBadge} style={{ background: 'var(--gold)', color: 'var(--deep)' }}>Most popular</span><h3>Boost</h3><div style={{ fontFamily: 'var(--rdx-display)', fontSize: 24, fontWeight: 900 }}>Rs. 15,600<small style={{ fontSize: 11, fontWeight: 400, opacity: .7 }}>/mo + 22,500 setup</small></div><ul><li><Check />Up to 30 pages</li><li><Check />Advanced SEO, unlimited edits</li><li><Check />1 blog post a month, 1 report call a month</li></ul><a className={`${shared.priceBtn} ${shared.priceBtnHi}`} style={{ background: 'var(--gold)', color: 'var(--deep)' }} href="https://matjarx.com/pricing" target="_blank" rel="noopener">Choose Boost</a></div>
-              <div className={shared.priceCard} data-reveal="up"><h3 style={{ color: 'var(--deep)' }}>Growth</h3><div style={{ fontFamily: 'var(--rdx-display)', fontSize: 24, fontWeight: 900, color: 'var(--deep)' }}>Rs. 27,000<small style={{ fontSize: 11, fontWeight: 400 }}>/mo + 22,500 setup</small></div><ul style={{ color: '#4C6460' }}><li><Check />50–100 pages</li><li><Check />3 blog posts, 10 backlinks a month</li><li><Check />Dedicated growth team, phone support</li></ul><a className={shared.priceBtn} style={{ color: 'var(--deep)' }} href="https://matjarx.com/pricing" target="_blank" rel="noopener">Choose Growth</a></div>
-              <div className={shared.priceCard} data-reveal="up"><h3 style={{ color: 'var(--deep)' }}>Platinum</h3><div style={{ fontFamily: 'var(--rdx-display)', fontSize: 24, fontWeight: 900, color: 'var(--deep)' }}>Rs. 55,000<small style={{ fontSize: 11, fontWeight: 400 }}>/mo + 140,000 setup</small></div><ul style={{ color: '#4C6460' }}><li><Check />Unlimited pages</li><li><Check />10 blog posts, 20 social posts a month</li><li><Check />1 ad campaign managed monthly (spend under Rs. 50,000, paid by you to the platform)</li></ul><a className={shared.priceBtn} style={{ color: 'var(--deep)' }} href="https://wa.me/923033720953" target="_blank" rel="noopener">Talk to us</a></div>
+              <div className={shared.priceCard} data-reveal="up"><h3 style={{ color: 'var(--deep)' }}>Launch</h3><p className={shared.pr} style={{ color: 'var(--deep)' }}>Rs. 4,500<small>/mo</small></p><p className={shared.su}>+ 22,500 setup</p><ul style={{ color: '#4C6460' }}><li><Check />Up to 10 pages</li><li><Check />1 email inbox</li><li><Check />Business website or online store, hosting and support</li></ul><a className={shared.priceBtn} style={{ color: '#003366' }} href="https://matjarx.com/pricing" target="_blank" rel="noopener">Choose Launch</a></div>
+              <div className={`${shared.priceCard} ${shared.priceCardHi}`} style={{ background: 'var(--deep)' }} data-reveal="up"><span className={shared.priceBadge} style={{ background: 'var(--gold)', color: 'var(--deep)' }}>Most popular</span><h3>Boost</h3><p className={shared.pr}>Rs. 15,600<small>/mo</small></p><p className={shared.su}>+ 22,500 setup</p><ul><li><Check />Up to 30 pages</li><li><Check />Advanced SEO, unlimited edits</li><li><Check />1 blog post a month, 1 report call a month</li></ul><a className={`${shared.priceBtn} ${shared.priceBtnHi}`} style={{ background: 'var(--gold)', color: 'var(--deep)' }} href="https://matjarx.com/pricing" target="_blank" rel="noopener">Choose Boost</a></div>
+              <div className={shared.priceCard} data-reveal="up"><h3 style={{ color: 'var(--deep)' }}>Growth</h3><p className={shared.pr} style={{ color: 'var(--deep)' }}>Rs. 27,000<small>/mo</small></p><p className={shared.su}>+ 22,500 setup</p><ul style={{ color: '#4C6460' }}><li><Check />50–100 pages</li><li><Check />3 blog posts, 10 backlinks a month</li><li><Check />Dedicated growth team, phone support</li></ul><a className={shared.priceBtn} style={{ color: '#003366' }} href="https://matjarx.com/pricing" target="_blank" rel="noopener">Choose Growth</a></div>
+              <div className={shared.priceCard} data-reveal="up"><h3 style={{ color: 'var(--deep)' }}>Platinum</h3><p className={shared.pr} style={{ color: 'var(--deep)' }}>Rs. 55,000<small>/mo</small></p><p className={shared.su}>+ 140,000 setup</p><ul style={{ color: '#4C6460' }}><li><Check />Unlimited pages</li><li><Check />10 blog posts, 20 social posts a month</li><li><Check />1 ad campaign managed monthly (spend under Rs. 50,000, paid by you to the platform)</li></ul><a className={shared.priceBtn} style={{ color: '#003366' }} href="https://wa.me/923033720953" target="_blank" rel="noopener">Talk to us</a></div>
             </div>
-            <p style={{ margin: '16px auto 0', fontSize: 13.5, color: '#4C6460', textAlign: 'center' }}>Launch, Boost and Growth go live in 7 business days, and Platinum in up to 10, so you&apos;re not waiting on a project timeline. Agency packages in Pakistan are published at about PKR 49,000 to 280,000+ (checked Oct 2026; see our <a href="https://matjarx.com/blogs/website-price-in-pakistan" target="_blank" rel="noopener" style={{ color: '#0E2A4A', fontWeight: 700 }}>website price guide</a>). Our setup fee is Rs. 22,500, with hosting and updates in the monthly plan. Your domain is registered in your name and paid directly to the registrar. Not sure which plan fits? <a href="https://wa.me/923033720953" target="_blank" rel="noopener" style={{ color: '#1da851', fontWeight: 700 }}>Ask us on WhatsApp →</a></p>
+            <div className={shared.priceNote} data-reveal="up">
+              <p style={{ margin: 0 }}><b>Launch, Boost and Growth go live in 7 business days, and Platinum in up to 10, so you&apos;re not waiting on a project timeline.</b> Agency packages in Pakistan are published at about PKR 49,000 to 280,000+ (checked Oct 2026; see our <a href="https://matjarx.com/blogs/website-price-in-pakistan" target="_blank" rel="noopener">website price guide</a>). Our setup fee is Rs. 22,500, with hosting and updates in the monthly plan. Your domain is registered in your name and paid directly to the registrar.</p>
+              <p style={{ margin: '10px 0 0', fontSize: 17, fontWeight: 700 }}>Not sure which plan fits?</p>
+              <a className={shared.priceNoteAsk} href="https://wa.me/923033720953" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" /></svg>Ask us on WhatsApp</a>
+            </div>
           </div>
         </section>
 
         <section data-tone="#EEF3F2">
           <div className={shared.wrap}>
-            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>04</span>By sector</span><h2>Islamabad and Rawalpindi by sector</h2></div>
-            <div className={shared.incGrid}>
-              <div className={shared.incCard} data-reveal="up"><span className={shared.incIcon} style={{ background: 'var(--navy)' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M4 5h16v11H4V5Zm4 15h8M12 16v4" /></svg></span><h4>Professional services, consultants, lawyers and CPAs</h4><p>Blue Area, F-6 and F-7 firms need a site that reads as credible before a client ever calls: clear credentials, service breakdowns, and an easy way to get in touch.</p></div>
-              <div className={shared.incCard} data-reveal="up"><span className={shared.incIcon} style={{ background: 'var(--teal)' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="m8 9-5 3 5 3M16 9l5 3-5 3M13 5l-2 14" /></svg></span><h4>Corporate and B2B</h4><p>Companies with a head-office presence in Islamabad need a site built for referrals and procurement research, not casual browsing.</p></div>
-              <div className={shared.incCard} data-reveal="up"><span className={shared.incIcon} style={{ background: 'var(--forest)' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M3 9l9-6 9 6v11H3V9Zm5 11v-6h8v6" /></svg></span><h4>Real estate</h4><p>Bahria Town, DHA Islamabad and Gulberg Greens agents need property listings, agent profiles and lead capture built to convert serious enquiries.</p></div>
-              <div className={shared.incCard} data-reveal="up"><span className={shared.incIcon} style={{ background: '#8a6d1f' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 7H6" /><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /></svg></span><h4>Restaurants</h4><p>An online menu, delivery links and reviews that show up in &quot;restaurant near me&quot; searches, whichever side of the city you&apos;re on.</p></div>
+            <div className={`${s['sec-head']} ${s.secHeadRow}`} data-reveal="up">
+              <div><span className={s.eyebrow}><span className={s.num}>04</span>By sector</span><h2>Islamabad and Rawalpindi <em>by sector</em></h2></div>
+              <a className={shared.priceBtn} style={{ color: '#003366' }} href={routes.websiteExamples}>See examples <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
             </div>
-            <p style={{ margin: '16px 2px 0', fontSize: 13.5, color: '#4C6460', maxWidth: '70ch' }}>The twin-city dynamic: a business in Saddar Rawalpindi faces different competition and search behaviour than one in F-7, even though they&apos;re minutes apart. We build for the market you&apos;re actually in, not a generic &quot;Islamabad&quot; paragraph that ignores Rawalpindi entirely.</p>
+            <div className={shared.incGrid2}>
+              <div className={shared.incCard} data-reveal="up"><span className={shared.incIcon} style={{ background: 'var(--deep)' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M12 3v18M7 7l-4 8a4 4 0 0 0 8 0L7 7Zm10 0l-4 8a4 4 0 0 0 8 0l-4-8ZM5 7h14M9 21h6" /></svg></span><span className={shared.incTag} style={{ color: 'var(--deep)' }}>Blue Area, F-6 &amp; F-7</span><h4>Professional services, consultants, lawyers and CPAs</h4><p>Blue Area, F-6 and F-7 firms need a site that reads as credible before a client ever calls: clear credentials, service breakdowns, and an easy way to get in touch.</p></div>
+              <div className={shared.incCard} data-reveal="up"><span className={shared.incIcon} style={{ background: 'var(--forest)' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M4 8h16v11H4V8Zm4 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3M4 13h16" /></svg></span><span className={shared.incTag} style={{ color: 'var(--forest)' }}>Head offices</span><h4>Corporate and B2B</h4><p>Companies with a head-office presence in Islamabad need a site built for referrals and procurement research, not casual browsing.</p></div>
+              <div className={shared.incCard} data-reveal="up"><span className={shared.incIcon} style={{ background: 'var(--forest)' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M3 9l9-6 9 6v11H3V9Zm5 11v-6h8v6" /></svg></span><span className={shared.incTag} style={{ color: 'var(--forest)' }}>Bahria Town, DHA &amp; Gulberg Greens</span><h4>Real estate</h4><p>Bahria Town, DHA Islamabad and Gulberg Greens agents need property listings, agent profiles and lead capture built to convert serious enquiries.</p></div>
+              <div className={shared.incCard} data-reveal="up"><span className={shared.incIcon} style={{ background: '#B5342A' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M7 2v7a2 2 0 1 0 4 0V2M9 9v13M17 2c-1.7 0-3 1.8-3 4.5S15.3 11 17 11v11" /></svg></span><span className={shared.incTag} style={{ color: '#B5342A' }}>Both sides of the city</span><h4>Restaurants</h4><p>An online menu, delivery links and reviews that show up in &quot;restaurant near me&quot; searches, whichever side of the city you&apos;re on.</p></div>
+            </div>
+            <div className={shared.ctaBanner} style={{ background: 'var(--deep)', marginTop: 20 }} data-reveal="up">
+              <span className={shared.ctaBannerIcon}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f6d36b" strokeWidth="1.8"><path d="M9 15 15 9M10 5 8.5 6.5a4 4 0 0 0 0 5.66l0 0a4 4 0 0 0 5.66 0L15.5 10.5M14 19l1.5-1.5a4 4 0 0 0 0-5.66l0 0a4 4 0 0 0-5.66 0L8.5 13.5" /></svg></span>
+              <p className={s.ctaP}><b style={{ color: '#fff' }}>The twin-city dynamic:</b> a business in Saddar Rawalpindi faces different competition and search behaviour than one in F-7, even though they&apos;re minutes apart. We build for the market you&apos;re actually in, not a generic &quot;Islamabad&quot; paragraph that ignores Rawalpindi entirely.</p>
+            </div>
           </div>
         </section>
 
-        <section data-tone="#EEF3F2">
-          <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>05</span>Serving Islamabad &amp; Rawalpindi</span><h2>Areas we serve</h2></div>
-          <div className={s.areas} data-reveal="up">
-            <span className={s.chip}>Blue Area</span><span className={s.chip}>F-6</span><span className={s.chip}>F-7</span><span className={s.chip}>F-10</span><span className={s.chip}>F-11</span><span className={s.chip}>G-9</span><span className={s.chip}>I-8</span><span className={s.chip}>Bahria Town</span><span className={s.chip}>DHA Islamabad</span><span className={s.chip}>Gulberg Greens</span><span className={s.chip}>Saddar Rawalpindi</span><span className={s.chip}>Bahria Phase 4</span><span className={s.chip}>Chaklala</span><span className={s.chip}>Satellite Town</span>
+        <section data-tone="#122238" style={{ background: 'var(--deep)', color: '#fff' }}>
+          <div className={shared.wrap}>
+            <div className={shared.servingGrid}>
+              <div className={shared.servingText} data-reveal="up">
+                <span className={s.eyebrow} style={{ color: 'var(--gold)' }}><span className={s.num} style={{ background: 'var(--gold)', color: '#122238' }}>05</span>Serving Islamabad &amp; Rawalpindi</span>
+                <h2>Areas <em>we serve</em></h2>
+                <p>A web developer in Islamabad who understands this <b>twin-city split</b> writes for the market you&apos;re actually in.</p>
+                <a className={shared.btn} style={{ background: 'var(--gold)', color: '#122238' }} href="https://matjarx.com/pricing" target="_blank" rel="noopener">See pricing plans <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+              </div>
+              <div className={s.areasBoard} data-reveal="up">
+                <div className={shared.servingFeat}>
+                  <span>Blue Area</span><span>F-7</span><span>Bahria Town</span><span>DHA Islamabad</span><span>Saddar Rawalpindi</span>
+                </div>
+                <div className={shared.servingRest}>
+                  <span><i style={{ background: 'var(--forest)' }} />F-6</span><span><i style={{ background: 'var(--forest)' }} />F-10</span><span><i style={{ background: 'var(--forest)' }} />F-11</span><span><i style={{ background: 'var(--forest)' }} />G-9</span><span><i style={{ background: 'var(--forest)' }} />I-8</span><span><i style={{ background: 'var(--forest)' }} />Gulberg Greens</span><span><i style={{ background: 'var(--forest)' }} />Bahria Phase 4</span><span><i style={{ background: 'var(--forest)' }} />Chaklala</span><span><i style={{ background: 'var(--forest)' }} />Satellite Town</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <p style={{ margin: '14px 2px 0', fontSize: 13.5, color: '#4C6460', maxWidth: '70ch', textAlign: 'center' }}>A web developer in Islamabad who understands this twin-city split writes for the market you&apos;re actually in.</p>
         </section>
 
         <section data-tone="#EEF3F2">
           <div className={shared.wrap}>
-            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>06</span>A real result</span><h2>A real result, and a real review</h2></div>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>06</span>A real result</span><h2>A real result, <em>and a real review</em></h2></div>
             <div className={s.resultGrid} data-reveal="up">
               <div className={shared.dashCard}>
                 <div className={shared.dashHead}>
-                  <span className={shared.pill2} style={{ background: 'var(--cream2)', color: 'var(--deep)' }}>One client, 90 days</span>
-                  <a href="https://fivicomm.com" target="_blank" rel="noopener" style={{ color: 'var(--deep)', fontWeight: 700, fontSize: 13 }}>fivicomm.com ↗</a>
+                  <span className={shared.pill2} style={{ background: 'var(--cream2)', color: 'var(--deep)' }}><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>One client, 90 days</span>
+                  <a href="https://fivicomm.com" target="_blank" rel="noopener" style={{ color: 'var(--deep)', fontWeight: 900, fontSize: 15 }}>fivicomm.com ↗</a>
                 </div>
                 <div className={shared.tileGrid}>
-                  <div className={`${shared.tile} ${shared.tileHi}`} style={{ background: 'var(--deep)' }}><b>Rs 537K</b><span>organic sales, 19 orders</span></div>
-                  <div className={shared.tile}><b style={{ color: 'var(--forest)' }}>900+</b><span>keywords ranking</span></div>
-                  <div className={shared.tile}><b style={{ color: 'var(--forest)' }}>17.4K</b><span>impressions</span></div>
-                  <div className={shared.tile}><b style={{ color: 'var(--forest)' }}>2.08K</b><span>clicks</span></div>
-                  <div className={shared.tile}><b style={{ color: 'var(--forest)' }}>12%</b><span>average CTR</span></div>
+                  <div className={`${shared.tile} ${shared.tileHi}`} style={{ background: 'var(--deep)' }}><span className={shared.tileIcon}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6 7h12l1 13H5L6 7Zm3 0V5a3 3 0 0 1 6 0v2" /></svg></span><b>Rs 537K</b><span>in Google organic sales from 19 orders</span></div>
+                  <div className={shared.tile}><span className={shared.tileIcon} style={{ color: 'var(--forest)' }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg></span><b style={{ color: 'var(--forest)' }}>900+</b><span>keywords ranking</span></div>
+                  <div className={shared.tile}><span className={shared.tileIcon} style={{ color: 'var(--forest)' }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" /><circle cx="12" cy="12" r="3" /></svg></span><b style={{ color: 'var(--forest)' }}>17.4K</b><span>impressions</span></div>
+                  <div className={shared.tile}><span className={shared.tileIcon} style={{ color: 'var(--forest)' }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" /></svg></span><b style={{ color: 'var(--forest)' }}>2.08K</b><span>clicks</span></div>
+                  <div className={shared.tile}><span className={shared.tileIcon} style={{ color: 'var(--forest)' }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 17 9 11l4 4 8-8M15 7h6v6" /></svg></span><b style={{ color: 'var(--forest)' }}>12%</b><span>average click-through rate</span></div>
                 </div>
-                <p style={{ fontSize: 14, color: '#4C6460', marginTop: 14 }}>We also built the website for Fivi Communication in Islamabad (<a href="https://fivicomm.com" target="_blank" rel="noopener" style={{ color: '#0E2A4A', fontWeight: 700 }}>fivicomm.com</a>). See the live site for yourself.</p>
+                <p className={shared.dashCardP} style={{ color: '#4C6460', marginTop: 14 }}>One client, 90 days: 17.4K impressions, 2.08K clicks, 12% average click-through rate, 900+ keywords ranking, and Rs 537K in Google organic sales from 19 orders. We also built the website for <b>Fivi Communication</b> in Islamabad (<a href="https://fivicomm.com" target="_blank" rel="noopener" style={{ color: '#0E2A4A', fontWeight: 900, fontSize: 16 }}>fivicomm.com</a>). See the live site for yourself.</p>
               </div>
               <figure className={shared.reviewCard} style={{ background: 'var(--deep)' }}>
-                <blockquote>&ldquo;Quotes from agencies here were in the hundreds of thousands. MatjarX delivered in a week for a fraction, and the quality held up.&rdquo;</blockquote>
+                <span className={shared.reviewStars} aria-hidden="true">{'★★★★★'.split('').map((c, i) => <span key={i}>{c}</span>)}</span>
+                <blockquote className={s.bq24m}>&ldquo;Quotes from agencies here were in the hundreds of thousands. MatjarX delivered in a week for a fraction, and the quality held up.&rdquo;</blockquote>
                 <div className={s.reviewer}>
                   <Image src="/redesign-2026/islamabad-review-saeed-ahmed.jpg" alt="Saeed Ahmed" width={36} height={36} />
                   <figcaption>— Saeed Ahmed, Caterer, Islamabad</figcaption>
                 </div>
               </figure>
             </div>
+            <div className={shared.faqSidebar} style={{ marginTop: 20 }} data-reveal="up">
+              <h3 style={{ fontFamily: 'var(--rdx-display)', color: 'var(--deep)' }}>How to choose a web design provider in Islamabad</h3>
+              <ul className={shared.howToList} style={{ color: '#4C6460' }}>
+                <li style={{ display: 'flex', gap: 9 }}><Check />For a professional-services firm, look at how their past sites present credentials and services, not just how they look.</li>
+                <li style={{ display: 'flex', gap: 9 }}><Check />Ask whether they&apos;ll write for Islamabad, Rawalpindi or both. Search behaviour differs between the two.</li>
+                <li style={{ display: 'flex', gap: 9 }}><Check />Ask for one real result with numbers and dates.</li>
+                <li style={{ display: 'flex', gap: 9 }}><Check />Make sure you own the domain and files, and that the scope is in writing.</li>
+              </ul>
+            </div>
           </div>
         </section>
 
-        <section data-tone="#EEF3F2">
+        <section className={shared.faqSectionPad} data-tone="#EEF3F2">
           <div className={shared.wrap}>
-            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>07</span>Questions</span><h2>Questions, answered</h2></div>
+            <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>07</span>Questions</span><h2>Frequently asked <em>questions</em></h2></div>
             <div className={shared.faqGrid2}>
               <div className={shared.faqSidebar} data-reveal="up">
-                <h3 style={{ fontFamily: 'var(--rdx-display)', fontSize: 18, color: 'var(--deep)' }}>How to choose a web design provider in Islamabad</h3>
-                <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 11, fontSize: 14, color: '#4C6460' }}>
-                  <li style={{ display: 'flex', gap: 9 }}><Check />For a professional-services firm, look at how their past sites present credentials and services, not just how they look.</li>
-                  <li style={{ display: 'flex', gap: 9 }}><Check />Ask whether they&apos;ll write for Islamabad, Rawalpindi or both. Search behaviour differs between the two.</li>
-                  <li style={{ display: 'flex', gap: 9 }}><Check />Ask for one real result with numbers and dates.</li>
-                  <li style={{ display: 'flex', gap: 9 }}><Check />Make sure you own the domain and files, and that the scope is in writing.</li>
-                </ul>
-                <div className={shared.faqStillHave}>Still have questions? <a href="https://wa.me/923033720953" target="_blank" rel="noopener" style={{ color: '#1da851' }}>Chat on WhatsApp →</a></div>
+                <div className={shared.faqSideRow}>
+                  <span className={shared.faqSideIcon}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--deep)" strokeWidth="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg></span>
+                  <div><b>+92 303 372 0953</b><small>WhatsApp &amp; phone 24/7</small></div>
+                </div>
+                <div className={shared.faqSideRow}>
+                  <span className={shared.faqSideIcon}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--deep)" strokeWidth="1.8"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg></span>
+                  <div><b>Concierge replies within 30 minutes</b><small>Mon–Fri, 10am–8pm</small></div>
+                </div>
+                <a className={shared.priceBtn} style={{ color: '#0B6B38', borderColor: '#0B6B38' }} href="https://wa.me/923033720953" target="_blank" rel="noopener">Talk to us on WhatsApp</a>
+                <div className={shared.faqStillHave}>Still have questions? <a className={shared.priceBtn} href="https://wa.me/923033720953" target="_blank" rel="noopener" style={{ color: '#0B6B38', borderColor: '#0B6B38', padding: '9px 16px' }}>Chat with us on WhatsApp →</a></div>
               </div>
               <div data-reveal="up">
                 {FAQS.map((f, i) => (
@@ -259,8 +303,9 @@ export default function IslamabadRedesign() {
                 </div>
               </div>
               <div className={shared.kcRight}>
-                <span className={shared.exploreLabel}>Explore more</span>
+                <span className={shared.exploreLabel}>Explore</span>
                 <div className={shared.exploreGrid}>
+                  <a href="https://matjarx.com/pricing" target="_blank" rel="noopener">Pricing</a>
                   <a href="https://matjarx.com/done-for-you-website" target="_blank" rel="noopener">Done-for-you website</a>
                   <a href="https://matjarx.com/local-national-and-global-seo" target="_blank" rel="noopener">SEO services</a>
                   <a href="https://matjarx.com/growth-marketing-service" target="_blank" rel="noopener">Growth marketing</a>
@@ -268,7 +313,7 @@ export default function IslamabadRedesign() {
                   <a href="https://matjarx.com/blogs/website-price-in-pakistan" target="_blank" rel="noopener">Website price guide</a>
                   <a href="https://matjarx.com/blogs/best-software-houses-in-islamabad" target="_blank" rel="noopener">Best software houses in Islamabad</a>
                 </div>
-                <p className={shared.exploreNearby}>Nearby: <a href="https://matjarx.com/website-design-rawalpindi" target="_blank" rel="noopener" style={{ color: '#fff', textDecoration: 'underline' }}>Website design in Rawalpindi</a></p>
+                <p className={shared.exploreNearby}><a href="https://matjarx.com/website-design-rawalpindi" target="_blank" rel="noopener" style={{ color: 'rgb(246, 178, 122)', textDecoration: 'none', fontWeight: 700 }}>Nearby: Website design in Rawalpindi</a></p>
               </div>
             </div>
           </div>

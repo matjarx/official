@@ -26,7 +26,9 @@ export default function RedesignMotion({ rootId }: { rootId: string }) {
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     const cleanups: (() => void)[] = []
 
-    // ---- Word marquee: build the duplicated, seamless-looping track ----
+    // ---- Word marquee: build the duplicated, seamless-looping track, plus
+    // a pause/play control (the canvas's own wm-ctl accessibility affordance
+    // for its infinite scroll animation). ----
     root.querySelectorAll<HTMLElement>(`.${shared.marq}`).forEach((m) => {
       const words = (m.dataset.words || '').split(',').filter(Boolean)
       if (!words.length) return
@@ -40,6 +42,25 @@ export default function RedesignMotion({ rootId }: { rootId: string }) {
         })
       }
       m.appendChild(track)
+
+      const ctl = document.createElement('div')
+      ctl.className = shared['marq-ctl']
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = shared['marq-btn']
+      let paused = false
+      const render = () => {
+        btn.setAttribute('aria-pressed', String(paused))
+        btn.innerHTML = `<span class="${shared['marq-btn-i']}">${paused ? '▶' : 'II'}</span>${paused ? 'Play animation' : 'Pause animation'}`
+      }
+      render()
+      btn.addEventListener('click', () => {
+        paused = !paused
+        track.classList.toggle(shared['is-paused'], paused)
+        render()
+      })
+      ctl.appendChild(btn)
+      m.insertAdjacentElement('afterend', ctl)
     })
 
     // ---- Magnetic buttons ----
