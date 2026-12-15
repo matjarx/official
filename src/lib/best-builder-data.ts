@@ -14,7 +14,7 @@ export const HERO_STATS = [
   { value: '0%', label: 'commission on sales' },
 ]
 
-export const COL_HEADS = ['MatjarX', 'Shopify', 'Wix', 'Squarespace', 'GoDaddy', 'WordPress'] as const
+export const COL_HEADS = ['MatjarX', 'Shopify', 'Wix', 'Squarespace', 'GoDaddy', 'WordPress/WooCommerce'] as const
 
 type Row = [string, string, string, string, string, string, string]
 
@@ -27,7 +27,7 @@ const ROWS: Row[] = [
   ['Domain', 'In your own name (you pay the registrar; we set it up)', 'No', 'Yes', 'Yes', 'Varies', 'No'],
   ['Hosting included', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'No, separate cost'],
   ['Support', 'Pakistani team, WhatsApp/phone 24/7', 'Chat + email, global queue', 'Chat + email', 'Chat + email', 'Chat + email', 'Community forums'],
-  ['Realistic Year 1 cost (Rs.)', '76,500–800,000 (Launch–Platinum)', '252,000–1,500,000+', '192,000–732,000', '174,000–704,000', '170,000–780,000', '338,000–968,000'],
+  ['Year 1 subscription cost', 'PKR 76,500–800,000 (Launch–Platinum), on monthly billing', '$264–4,308/year (Basic–Advanced, billed yearly: $22–$359/month, checked Dec 2026), plus apps, themes and payment fees', '$204–1,908/year (Light–Business Elite, billed yearly: $17–$159/month, checked Dec 2026), plus apps, themes and payment fees', '$228–348/year (Basic–Core, billed yearly: $19–$29/month, checked Dec 2026), plus apps, themes and payment fees', 'From $9.99/month, billed yearly (checked Dec 2026), plus apps, themes and payment fees', 'Free software; you pay for hosting, plugins and usually a developer.'],
 ]
 
 // "Bad" is judged per-row against what a Pakistani small business actually
@@ -121,7 +121,7 @@ export const PLATFORM_PROFILES: PlatformProfile[] = [
     weaknesses: [
       'No local payment gateways — JazzCash/Easypaisa not natively supported',
       'USD pricing — convert to PKR manually every month',
-      'Additional costs — apps like Oberlo, AliDropship, SEO tools add Rs. 5,000–15,000/month',
+      'Additional costs — paid apps for SEO, reviews and upsells add monthly costs on top of your Shopify plan',
       'SEO is DIY — needs separate plugins and effort',
       'No marketing team — you hire an agency separately, Rs. 10,000–50,000/month',
       'International focus — optimised for US/UK sellers, not Pakistan',
@@ -190,7 +190,7 @@ export const PLATFORM_PROFILES: PlatformProfile[] = [
     chooseIf: ["You just want a domain and a basic site for cheap", "You don't plan to scale", 'You need a quick online presence with minimal investment', "You're comfortable with weak support"],
   },
   {
-    name: 'WordPress', tagline: 'Best for power users, but complex to set up',
+    name: 'WordPress/WooCommerce', tagline: 'Best for power users, but complex to set up',
     what: 'Open-source blogging and website platform requiring hosting and technical knowledge.',
     pricing: '$0 software + hosting ($5–30/month) — roughly Rs. 3,000–10,000/month',
     bestFor: 'Bloggers, developers, technically-savvy business owners',
@@ -210,6 +210,24 @@ export const PLATFORM_PROFILES: PlatformProfile[] = [
     chooseIf: ["You're technically skilled, or hire a developer", 'You want complete customisation', "You don't mind maintaining the platform yourself", "You're willing to learn the WordPress ecosystem", 'You want the lowest possible software cost'],
   },
 ]
+
+// Daraz isn't a website builder -- it's a marketplace, so it doesn't fit
+// MATRIX's setup-time/monthly-cost/SEO-ranking row structure. Shown as its
+// own small table instead of a 7th MATRIX column.
+export const DARAZ_ROWS: [string, string][] = [
+  ['Setup time', 'Fast — list a product same day'],
+  ['Commission', "Set by category (Daraz's own commission structure); no flat rate"],
+  ['Branding', "Daraz's storefront, not yours"],
+  ['Domain', "None — you don't own a web address"],
+  ['SEO ranking', "You rank inside Daraz's search, not Google"],
+  ['Customer data', "Daraz's platform, not yours"],
+]
+
+export const DARAZ_SECTION = {
+  heading: "Or don't build a website at all: sell on Daraz",
+  intro: 'Many sellers skip building a website entirely and list on Daraz instead. It’s worth understanding honestly before you decide:',
+  note: 'Daraz is included because it’s the most common alternative to building any website at all for Pakistani sellers — not because it competes directly as a “builder.”',
+}
 
 export const REASONS = [
   { title: 'The words are the hard part', body: "Nobody abandons a website because the drag-and-drop was confusing. They abandon it because they don't know what to write on the About page. We write it.", icon: 'M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 13h6M10 16.5h4' },

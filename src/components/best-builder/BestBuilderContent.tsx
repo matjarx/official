@@ -14,7 +14,7 @@ import SiteChrome from '@/components/SiteChrome'
 import FaqSchema, { fromPairs } from '@/components/FaqSchema'
 import AmbientOrbs from '@/components/AmbientOrbs'
 import { routes } from '@/lib/routes'
-import { HERO_STATS, COL_HEADS, MATRIX, PLATFORM_PROFILES, WIN_REASONS, CHOOSE_GUIDE, REASONS, DIY_CASES, VS_LINKS, BEST_BUILDER_FAQS } from '@/lib/best-builder-data'
+import { HERO_STATS, COL_HEADS, MATRIX, DARAZ_ROWS, DARAZ_SECTION, PLATFORM_PROFILES, WIN_REASONS, CHOOSE_GUIDE, REASONS, DIY_CASES, VS_LINKS, BEST_BUILDER_FAQS } from '@/lib/best-builder-data'
 import { PLATFORM_LOGOS } from '@/lib/platform-logos-data'
 import { FaqList } from '@/components/FaqList'
 import { useCurrency } from '@/components/CurrencyProvider'
@@ -50,7 +50,7 @@ export default function BestBuilderContent({ content = DEFAULT_CONTENT }: { cont
         <section style={{ maxWidth: CONTAINER_MED, margin: '0 auto', padding: '58px 24px 0', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20, textAlign: 'center' }}>
           <span className="glass-chip" style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '8px 16px 8px 12px', borderRadius: 999, fontSize: 12.5, fontWeight: 600, color: 'var(--ink-4-alt)' }}>
             <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--olive)' }} />
-            Updated September 2026
+            Updated December 2026
           </span>
 
           <h1 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(30px, 5.4vw, 56px)', lineHeight: 1.06, letterSpacing: '-2px', color: 'var(--ink-1)' }}>
@@ -60,7 +60,7 @@ export default function BestBuilderContent({ content = DEFAULT_CONTENT }: { cont
           </h1>
 
           <p style={{ margin: 0, maxWidth: '36em', fontSize: 'clamp(14.5px, 1.7vw, 17.5px)', lineHeight: 1.62, color: 'var(--ink-4)' }}>
-            {inText('Wix, Squarespace and GoDaddy all hand you a blank page. MatjarX hands you a finished website in seven days, from Rs. 22,500 \u2014 built by our team, with local payments, hosting and a real person on WhatsApp.')}
+            {inText('Wix, Squarespace and GoDaddy hand you a blank page. MatjarX builds your website or online store for you in 7 business days, from Rs. 22,500 setup, with local payments (COD, JazzCash, Easypaisa), hosting and a real person on WhatsApp.')}
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center', paddingTop: 4 }}>
@@ -82,7 +82,7 @@ export default function BestBuilderContent({ content = DEFAULT_CONTENT }: { cont
         {/* Comparison matrix */}
         <section id="compare" style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '76px 24px 0' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center', marginBottom: 38 }}>
-            <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>The six options</span>
+            <span style={{ fontSize: 12, letterSpacing: '2.2px', textTransform: 'uppercase', color: 'var(--olive)', fontWeight: 600 }}>The options</span>
             <h2 style={{ margin: 0, fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(26px, 4.2vw, 38px)', lineHeight: 1.14, letterSpacing: '-1.2px', color: 'var(--ink-1)' }}>What you can actually choose from in Pakistan</h2>
           </div>
 
@@ -105,6 +105,31 @@ export default function BestBuilderContent({ content = DEFAULT_CONTENT }: { cont
             </div>
           </div>
           <p style={{ margin: '20px auto 0', maxWidth: 700, textAlign: 'center', fontSize: 13, lineHeight: 1.6, color: 'var(--ink-muted)' }}>Year 1 costs are the realistic total including the apps, payment workarounds and marketing help most businesses end up needing on top of the platform&rsquo;s own price.</p>
+
+          {/* Daraz -- a marketplace, not a builder, so it gets its own small
+              table rather than forcing it into MATRIX's rows. */}
+          <div className="glass-card" style={{ marginTop: 22, borderRadius: 22, overflow: 'hidden', maxWidth: 560, marginLeft: 'auto', marginRight: 'auto' }}>
+            <div style={{ padding: '16px 22px', background: 'rgba(var(--cream-deep-rgb), 0.7)', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 13.5, color: 'var(--navy-deepest)', textAlign: 'center' }}>Daraz (marketplace, not a website builder)</div>
+            {DARAZ_ROWS.map(([label, value], i) => (
+              <div key={label} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 0.9fr) minmax(0, 1.4fr)', borderTop: i === 0 ? 'none' : '1px solid rgba(var(--ink-1-rgb), 0.07)' }}>
+                <span style={{ padding: '12px 22px', fontSize: 13.5, color: 'var(--ink-3)' }}>{label}</span>
+                <span style={{ padding: '12px 22px', fontSize: 13, color: 'var(--ink-3-alt)' }}>{value}</span>
+              </div>
+            ))}
+          </div>
+          <p style={{ margin: '14px auto 0', maxWidth: 560, textAlign: 'center', fontSize: 12.5, lineHeight: 1.6, color: 'var(--ink-muted)' }}>{DARAZ_SECTION.note}</p>
+        </section>
+
+        {/* Or don't build a website at all: sell on Daraz */}
+        <section style={{ maxWidth: CONTAINER_PROSE, margin: '0 auto', padding: '60px 24px 0' }}>
+          <h2 style={{ margin: '0 0 14px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(22px, 3.4vw, 28px)', lineHeight: 1.18, letterSpacing: '-0.8px', color: 'var(--ink-1)' }}>{DARAZ_SECTION.heading}</h2>
+          <p style={{ margin: '0 0 14px', fontSize: 14.5, lineHeight: 1.65, color: 'var(--ink-3)' }}>{DARAZ_SECTION.intro}</p>
+          <p style={{ margin: '0 0 14px', fontSize: 14.5, lineHeight: 1.65, color: 'var(--ink-3)' }}>
+            Daraz doesn&rsquo;t publish one flat commission number &mdash; it&rsquo;s set by category, plus a 2.25% payment fee and a Rs. 5 handling fee per item (checked Dec 2026). You get existing buyer traffic with less setup effort, but no control over branding, and the commission comes out of every sale indefinitely. If you&rsquo;d rather use an online store builder in Pakistan than a marketplace, a fixed monthly cost replaces that per-sale cut, plus a storefront that&rsquo;s actually yours &mdash; see our <Link href="/website-for-online-stores-ecommerce">ecommerce website in Pakistan</Link> page for what that includes.
+          </p>
+          <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.65, color: 'var(--ink-3)' }}>
+            See our full <Link href="/blogs/daraz-vs-own-online-store">Daraz vs your own online store</Link> comparison for the detailed cost breakdown.
+          </p>
         </section>
 
         {/* Detailed breakdown — each platform explained */}

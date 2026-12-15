@@ -11,6 +11,7 @@ export const PLATFORM_LOGOS: Record<string, string> = {
   Squarespace: '/platform-logos/squarespace.svg',
   GoDaddy: '/platform-logos/godaddy.svg',
   WordPress: '/platform-logos/wordpress.svg',
+  'WordPress/WooCommerce': '/platform-logos/wordpress.svg',
   WooCommerce: '/platform-logos/woocommerce.svg',
   Magento: '/platform-logos/magento.svg',
 }
