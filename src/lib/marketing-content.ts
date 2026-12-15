@@ -36,7 +36,7 @@ import { PARTNER_TOOL_LOGOS, PARTNER_CATEGORY_ICONS, PLAN_TIER_ICONS } from './p
 import { VOICES } from './home-data'
 import { HERO as TEMPLATES_HERO, WHY_TEMPLATES, TEMPLATE_FEATURES, CATEGORIES as TEMPLATE_CATEGORIES, TEMPLATE_FAQS, TEMPLATE_PREVIEWS } from './templates-data'
 import { HERO as VIDEOS_HERO, VIDEO_SECTIONS, VIDEO_FAQS } from './videos-data'
-import { HERO as AUDIT_HERO, AUDIT_AREAS, PROCESS_STEPS as AUDIT_PROCESS, AUDIT_FAQS } from './website-audit-data'
+import { HERO as AUDIT_HERO, WAYS as AUDIT_WAYS, AUDIT_FAQS } from './website-audit-data'
 import { EXAMPLES, EXAMPLE_CATEGORIES, EXAMPLE_PILLARS } from './examples-data'
 import { HERO_STATS, PLATFORM_PROFILES, BEST_BUILDER_FAQS } from './best-builder-data'
 import { HERO as ALT_HERO, GROUPS as ALT_GROUPS, WHY_COMPARE } from './alternatives-data'
@@ -135,7 +135,7 @@ export function getDefaultContent(slug: string): Record<string, unknown> | null 
     case 'videos':
       return { hero: VIDEOS_HERO, sections: VIDEO_SECTIONS, faqs: VIDEO_FAQS }
     case 'website-audit':
-      return { hero: AUDIT_HERO, areas: AUDIT_AREAS, process: AUDIT_PROCESS, faqs: AUDIT_FAQS }
+      return { hero: AUDIT_HERO, ways: AUDIT_WAYS, faqs: AUDIT_FAQS }
     case 'website-examples':
       return { examples: EXAMPLES, categories: EXAMPLE_CATEGORIES, pillars: EXAMPLE_PILLARS }
     case 'best-builder':

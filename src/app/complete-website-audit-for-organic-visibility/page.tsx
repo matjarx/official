@@ -6,7 +6,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const seo = await getSeoOverride('website-audit')
   return {
     alternates: { canonical: '/complete-website-audit-for-organic-visibility' },
-    ...pageSeo('/complete-website-audit-for-organic-visibility', seo?.title || 'Website Audit', seo?.description || "Discover exactly what's holding your website back from ranking on Google and getting customers online — a complete audit across 10 key areas, delivered by our team."),
+    ...pageSeo('/complete-website-audit-for-organic-visibility', seo?.title || 'Website SEO Audit for Pakistani Businesses | MatjarX', seo?.description || 'Get a free short SEO report for your website within 24 hours by WhatsApp or email. MatjarX clients get a full SEO and growth audit at onboarding.'),
   }
 }
 

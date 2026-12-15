@@ -68,7 +68,7 @@ export const VIDEO_SECTIONS: VideoSection[] = [
         body: 'Seven features every business website needs, from professional design and mobile-friendly pages to fast loading, clear navigation, strong calls to action and trust signals.',
         url: 'https://www.youtube.com/watch?v=ApKi9JvFqoY', uploadDate: '2026-11-16', duration: 'PT47S' },
       { number: 16, title: 'Beautiful Website, Hidden SEO Problems | Real Estate Developer Website Audit', length: '6:16',
-        body: 'A real website audit for a real estate developer: a good-looking site with SEO problems holding it back from ranking. The kind of issues our Complete Website Audit finds and fixes.',
+        body: 'A real website audit for a real estate developer: a good-looking site with SEO problems holding it back from ranking. The kind of issues a full audit finds.',
         url: 'https://www.youtube.com/watch?v=K5vC95XCXKY', uploadDate: '2026-11-28', duration: 'PT6M16S' },
     ],
   },
