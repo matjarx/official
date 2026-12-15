@@ -189,7 +189,7 @@ export async function urlsForSection(id: string): Promise<MetadataRouteSitemap> 
   // second list to remember.
   const templateRoutes: MetadataRouteSitemap = [
     { url: `${SITE_URL}${routes.templates}`, lastModified: dated(routes.templates, 'templates'), changeFrequency: 'weekly' as const, priority: 0.8 },
-    ...THEME_LANDINGS.map((t) => ({
+    ...THEME_LANDINGS.filter((t) => !t.noindex).map((t) => ({
       url: `${SITE_URL}${routes.templates}/${t.slug}`,
       lastModified: dated('/templates/[theme]'),
       changeFrequency: 'monthly' as const,

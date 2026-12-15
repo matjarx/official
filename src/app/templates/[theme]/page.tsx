@@ -37,6 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // The brand name is the <h1>; the <title> carries what people type.
     ...pageSeo(`/templates/${landing.slug}`, sheet?.title || landing.metaTitle, sheet?.description || landing.metaDesc),
     alternates: { canonical: `/templates/${landing.slug}` },
+    ...(landing.noindex ? { robots: { index: false, follow: true } } : {}),
   }
 }
 

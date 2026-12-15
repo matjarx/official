@@ -64,6 +64,10 @@ export type ThemeLanding = {
   /** City page keys this trade actually clusters in — used for the local
    *  links block. Every one is a real /website-design-<key> page. */
   cities: string[]
+  /** Set true to keep this template out of Google while it's not worth
+   *  ranking for (e.g. a niche that doesn't fit the target audience). The
+   *  page still renders normally; only indexing and the sitemap are affected. */
+  noindex?: boolean
 }
 
 const COMMON_CITIES = ['lahore', 'karachi', 'islamabad', 'faisalabad', 'rawalpindi', 'multan', 'peshawar', 'gujranwala']
@@ -192,6 +196,7 @@ export const THEME_LANDINGS: ThemeLanding[] = [
     pages: ['Home', 'Measuring guide', 'Shipping and delivery', 'Customer reviews', 'FAQs', 'About', 'Blog', 'Contact'],
     primary: '#1f2a33',
     accent: '#9e1b2a',
+    noindex: true,
     industryHref: '/website-for-boutiques',
     industryLabel: 'boutiques and clothing brands',
     cities: COMMON_CITIES,
