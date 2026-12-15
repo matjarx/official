@@ -49,6 +49,12 @@ function subscribeNever() {
 type CurrencyContextValue = {
   currency: CurrencyCode
   setCurrency: (code: CurrencyCode) => void
+  /** A page-scoped default (e.g. /website-design-dubai defaulting UAE
+   *  visitors to AED) that never touches localStorage and never beats an
+   *  explicit setCurrency() choice. Pass null to clear it -- a page should
+   *  always clear its own default in its effect's cleanup, so navigating
+   *  away reverts to whatever currency would otherwise apply. */
+  setPageDefaultCurrency: (code: CurrencyCode | null) => void
   /** True while the base currency is selected — callers use it to skip
    *  rendering an "≈" line that would just repeat the rupee price. */
   isBase: boolean
@@ -69,6 +75,7 @@ type CurrencyContextValue = {
 const CurrencyContext = createContext<CurrencyContextValue>({
   currency: 'PKR',
   setCurrency: () => {},
+  setPageDefaultCurrency: () => {},
   isBase: true,
   price: () => null,
   display: (original: string) => original,
@@ -82,9 +89,10 @@ export function useCurrency() {
 export default function CurrencyProvider({ children }: { children: React.ReactNode }) {
   const initial = useSyncExternalStore(subscribeNever, readInitialCurrency, () => 'PKR' as CurrencyCode)
   const [chosen, setChosen] = useState<CurrencyCode | null>(null)
+  const [pageDefault, setPageDefault] = useState<CurrencyCode | null>(null)
   const [rates, setRates] = useState<Record<string, number>>(FALLBACK_RATES)
 
-  const currency = chosen ?? initial
+  const currency = chosen ?? pageDefault ?? initial
 
   useEffect(() => {
     let cancelled = false
@@ -103,11 +111,16 @@ export default function CurrencyProvider({ children }: { children: React.ReactNo
 
   const setCurrency = useCallback((code: CurrencyCode) => {
     setChosen(code)
+    setPageDefault(null) // an explicit choice always wins over a page default
     try {
       window.localStorage.setItem(STORAGE_KEY, code)
     } catch {
       // Not remembering is a small loss; failing to switch would not be.
     }
+  }, [])
+
+  const setPageDefaultCurrency = useCallback((code: CurrencyCode | null) => {
+    setPageDefault(code)
   }, [])
 
   const value = useMemo<CurrencyContextValue>(() => {
@@ -116,6 +129,7 @@ export default function CurrencyProvider({ children }: { children: React.ReactNo
     return {
       currency,
       setCurrency,
+      setPageDefaultCurrency,
       isBase,
       price: (pkr: number) => (isBase ? null : formatCurrency(convert(pkr, rate), currency)),
       display: (original: string) => {
@@ -134,7 +148,7 @@ export default function CurrencyProvider({ children }: { children: React.ReactNo
         })
       },
     }
-  }, [currency, rates, setCurrency])
+  }, [currency, rates, setCurrency, setPageDefaultCurrency])
 
   return <CurrencyContext.Provider value={value}>{children}</CurrencyContext.Provider>
 }

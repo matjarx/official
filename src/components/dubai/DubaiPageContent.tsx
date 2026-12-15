@@ -62,13 +62,21 @@ const CHECK_ITEMS = [
 ]
 
 export default function DubaiPageContent() {
-  const { inText, setCurrency } = useCurrency()
+  const { inText, setPageDefaultCurrency } = useCurrency()
   const [openFaq, setOpenFaq] = useState(0)
 
   // Dev Package 2 #17: prices show in AED by default on this page. Only
   // when the visitor hasn't already made an explicit currency choice
   // (via the footer, or a prior visit here) -- never overrides a choice
   // they made themselves, and they can still switch back to PKR.
+  //
+  // Part I fix (15 Dec): this used to call the persisted setCurrency(),
+  // which wrote "AED" to localStorage as if the visitor had chosen it --
+  // so every other page (server-rendered in PKR) then hydrated into AED
+  // too. setPageDefaultCurrency() is page-scoped and never touches
+  // localStorage, and its cleanup here reverts the default the moment the
+  // visitor navigates away, so only an explicit choice (the footer) ever
+  // persists or follows them to another page.
   useEffect(() => {
     let stored: string | null = null
     try {
@@ -76,8 +84,10 @@ export default function DubaiPageContent() {
     } catch {
       // Private mode or blocked storage -- leave the detected default alone.
     }
-    if (!stored) setCurrency('AED')
-  }, [setCurrency])
+    if (stored) return
+    setPageDefaultCurrency('AED')
+    return () => setPageDefaultCurrency(null)
+  }, [setPageDefaultCurrency])
 
   const serviceJsonLd = {
     '@context': 'https://schema.org',
