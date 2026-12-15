@@ -33,7 +33,7 @@ export const PILLAR_CTA: Record<PillarKey, PillarCta> = {
   },
   P3: {
     title: "Check your website's SEO for free",
-    body: 'We check 10 areas of your website and send you what to fix, by WhatsApp or email.',
+    body: "Send us your website and we'll send you a free short SEO report within 24 hours, by WhatsApp or email.",
     label: 'Get my free SEO check',
     href: routes.websiteAudit,
   },
