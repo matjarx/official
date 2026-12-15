@@ -14,6 +14,11 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, u
 import { CURRENCIES, FALLBACK_RATES, convert, detectCurrency, formatCurrency, parsePkr, type CurrencyCode } from '@/lib/currency'
 
 const STORAGE_KEY = 'matjarx:currency'
+/** Exported so a page can check whether the visitor has ever explicitly
+ *  chosen a currency (via the footer, or a page like /website-design-dubai
+ *  defaulting them into one), before defaulting them into a different one
+ *  itself -- never overriding a choice the visitor already made. */
+export const CURRENCY_STORAGE_KEY = STORAGE_KEY
 
 // Read through useSyncExternalStore rather than set from an effect: both
 // localStorage and the time zone live outside React and neither exists on the

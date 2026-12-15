@@ -29,6 +29,7 @@ export const routes = {
   locations: '/locations',
   compare: (rival: string) => `/alternatives/matjarx-vs-${rival}`,
   bestBuilder: '/best-website-builder-pakistan',
+  websiteDesignDubai: '/website-design-dubai',
   help: '/help',
   helpArticle: (slug: string) => `/help/${slug}`,
   blog: '/blogs',

@@ -53,6 +53,15 @@ export default function LocationsContent() {
           </section>
         ))}
 
+        <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '52px 24px 0' }}>
+          <h2 style={{ margin: '0 0 18px', fontFamily: 'var(--font-lato), Lato, sans-serif', fontWeight: 900, fontSize: 'clamp(21px, 2.8vw, 27px)', letterSpacing: '-0.6px', color: 'var(--ink-1)' }}>Outside Pakistan</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 230px), 1fr))', gap: 10 }}>
+            <Link href={routes.websiteDesignDubai} className="keep-reading-card" style={{ display: 'block', padding: '14px 18px', borderRadius: 14, background: 'var(--surface)', border: '1px solid rgba(var(--ink-1-rgb), 0.09)', fontSize: 15, fontWeight: 600, color: 'var(--ink-1)' }}>
+              Website design in Dubai
+            </Link>
+          </div>
+        </section>
+
         <section style={{ maxWidth: CONTAINER_WIDE, margin: '0 auto', padding: '64px 24px 0' }}>
           <PillarCta cta={PILLAR_CTA.P1} />
         </section>
