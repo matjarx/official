@@ -77,10 +77,13 @@ const GONE_EXACT = new Set([
  *  a real query param that merely happens to be named `p`, and checked
  *  as its own condition (not folded into the GONE_EXACT path check)
  *  so `/?utm_source=...` and every other homepage query string is
- *  untouched. */
+ *  untouched. A trailing slash in the query value (`/?p=334/`, from old
+ *  WordPress links) is part of the value, not the pathname, so it's
+ *  stripped before the digits check -- otherwise it silently falls
+ *  through to the same 200 this function exists to prevent. */
 function isWordpressPostIdQuery(url: URL): boolean {
   const p = url.searchParams.get('p')
-  return url.pathname === '/' && p !== null && /^\d+$/.test(p)
+  return url.pathname === '/' && p !== null && /^\d+\/?$/.test(p)
 }
 
 export function proxy(request: NextRequest) {
