@@ -200,5 +200,13 @@ export const config = {
   // Everything except Next's own assets and the files in public/. Without
   // this the proxy runs on every stylesheet and image too, and a prefix
   // like `tag` would start eating real asset paths.
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|icon.png|robots.txt|sitemap.xml|.*\\.(?:webp|png|jpg|jpeg|svg|ico|css|js|txt|xml|woff2?)$).*)'],
+  //
+  // The extension exclusion itself has to stop short of wp-content,
+  // wp-includes, wp-admin and wp-json: those prefixes are WordPress media
+  // and asset paths, almost all of which end in exactly these extensions
+  // (jpg/png/css/js/...). Without the carve-out, every one of them looked
+  // like "a real asset path" too and skipped the proxy entirely, so
+  // /wp-content/uploads/*.jpg fell through to a generic Next 404 instead
+  // of the 410 GONE_PREFIXES exists to give it.
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|icon.png|robots.txt|sitemap.xml|(?:(?!wp-content/|wp-includes/|wp-admin/|wp-json/).)*\\.(?:webp|png|jpg|jpeg|svg|ico|css|js|txt|xml|woff2?)$).*)'],
 }

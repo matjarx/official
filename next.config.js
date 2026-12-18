@@ -11,18 +11,14 @@
 // the live site only ever serves /blogs/<slug>.
 const CURRENT_BLOG_SLUGS = [
   'b2b-website-myths-broken',
-  'beyond-blue-links-how-generative-engine-optimization-drives-traffic',
   'business-content-ideas-no-dancing',
   'cod-optimization-reduce-rto',
   'definitive-master-guide-to-generative-engine-optimization',
   'domain-and-hosting-explained',
   'elegance-embroidery-mukesh-kumar-lucky-draw-winner',
-  'facebook-page-for-business',
   'facebook-page-setup-guide',
   'hiring-a-geo-expert-agencies-and-consulting-services',
-  'how-generative-engine-optimization-works',
   'local-seo-for-small-business-guide',
-  'mastering-ai-search-best-generative-ai-geo-training-courses',
   'matjarx-complete-guide-small-business',
   'mobile-first-design-tips-ux',
   'professional-website-build-trust',
@@ -48,6 +44,15 @@ const RENAMED_BLOG_SLUGS = {
   // A shorter form of the Rastah post's original slug that was also
   // linked externally and 404s today.
   'you-can-too-lessons-from-rastah': 'rastah-case-study-lessons-small-business',
+  // Dev Handoff v2, 1.2 (7 Dec 2026) consolidations. These used to also
+  // sit in CURRENT_BLOG_SLUGS, which put a bare/:slug, /blog/:slug and
+  // /resources-tools/:slug entry in front of their own /blogs/<old> ->
+  // /blogs/<new> redirect below -- every old-shape URL took two hops,
+  // landing on /blogs/<old> before being redirected again to <new>.
+  'how-generative-engine-optimization-works': 'definitive-master-guide-to-generative-engine-optimization',
+  'beyond-blue-links-how-generative-engine-optimization-drives-traffic': 'definitive-master-guide-to-generative-engine-optimization',
+  'facebook-page-for-business': 'facebook-page-setup-guide',
+  'mastering-ai-search-best-generative-ai-geo-training-courses': 'definitive-master-guide-to-generative-engine-optimization',
 }
 
 /** @type {import('next').NextConfig} */
@@ -121,10 +126,8 @@ const nextConfig = {
       // Dev Handoff v2, 1.2 (7 Dec 2026): consolidating near-duplicate GEO
       // posts and a stray "for business" variant into their single
       // canonical post, and one course-keyword post we don't target.
-      { source: '/blogs/how-generative-engine-optimization-works', destination: '/blogs/definitive-master-guide-to-generative-engine-optimization', permanent: true },
-      { source: '/blogs/beyond-blue-links-how-generative-engine-optimization-drives-traffic', destination: '/blogs/definitive-master-guide-to-generative-engine-optimization', permanent: true },
-      { source: '/blogs/facebook-page-for-business', destination: '/blogs/facebook-page-setup-guide', permanent: true },
-      { source: '/blogs/mastering-ai-search-best-generative-ai-geo-training-courses', destination: '/blogs/definitive-master-guide-to-generative-engine-optimization', permanent: true },
+      // Now handled by RENAMED_BLOG_SLUGS above, which also covers their
+      // /blog/, /resources-tools/ and bare shapes in one hop each.
       // Old WordPress comment-feed URLs, two segments deep -- the generic
       // /blog/:slug and bare-slug redirects below only capture one
       // segment, so these specific /<slug>/feed shapes need their own
