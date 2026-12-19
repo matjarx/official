@@ -194,7 +194,7 @@ export default function DubaiRedesign() {
           <DubaiSkyline />
           <div className={s.in}>
             <p className={s.crumb} data-rise="kicker"><a href={routes.home}>Home</a><span aria-hidden="true">/</span><span>Website design Dubai</span></p>
-            <div>
+            <div className={s.heroText}>
               <span className={s.city} data-rise="kicker">Dubai · UAE</span>
               <h1 data-rise="h1">Website design company in Dubai, live in <em>7 business days</em></h1>
               <p className={s.lead} data-rise="lead">Design, development, hosting, SEO and marketing — one team, one monthly plan, instead of three separate vendors who&apos;ve never spoken to each other.</p>
@@ -203,7 +203,7 @@ export default function DubaiRedesign() {
                 <a className={shared.btn} style={{ background: 'transparent', color: '#fff', border: '2px solid rgba(255,255,255,.55)' }} href="https://wa.me/923033720953" target="_blank" rel="noopener">Talk to us on WhatsApp</a>
               </div>
             </div>
-            <div data-rise="kpis">
+            <div className={s.heroStats} data-rise="kpis">
               <div className={s.kpis}>
                 <div className={s.kpi}><b>7 business days</b><span>to a live website</span></div>
                 <div className={s.kpi}><b>AED pricing</b><span>quoted for UAE clients</span></div>
