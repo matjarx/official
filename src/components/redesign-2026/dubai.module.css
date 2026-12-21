@@ -110,6 +110,7 @@
 .stamp { position: absolute; right: 18px; top: -14px; padding: 8px 14px; border-radius: 999px; background: var(--gold); color: #16210b; font-size: 12px; font-weight: 900; letter-spacing: .06em; transform: rotate(4deg); }
 
 /* ---- Pricing table (desktop) / cards (mobile) ---- */
+.ptabCur { display: flex; justify-content: center; margin-bottom: 18px; }
 .ptab { border-radius: 28px; overflow: hidden; background: #fff; border: 1px solid #e0d5bd; box-shadow: 0 40px 80px -60px rgba(16, 41, 61, .6); }
 .ptab table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .ptab tbody tr:hover td { background: #fdf8ea; }
@@ -217,17 +218,6 @@
 .flinks a:hover { border-color: var(--deep); transform: translateX(3px); }
 
 /* ---- Final CTA ---- */
-.kcCard { position: relative; display: grid; grid-template-columns: 1fr 1fr; border-radius: 30px; overflow: hidden; color: #fff; background: var(--deep); }
-@media (max-width: 800px) { .kcCard { grid-template-columns: 1fr; } }
-.kcLeft, .kcRight { position: relative; z-index: 1; padding: 36px; }
-.kcLeft { border-right: 1.5px dashed rgba(255, 255, 255, .3); }
-@media (max-width: 800px) { .kcLeft { border-right: none; border-bottom: 1.5px dashed rgba(255, 255, 255, .3); } }
-.kcLeft h2 { font-family: var(--rdx-display); font-size: clamp(26px, 3.2vw, 42px); margin-bottom: 10px; }
-@media (max-width: 699px) { .kcLeft h2 { font-size: 28px; } }
-.kcLeft p { font-size: 14px; color: rgba(255, 255, 255, .8); margin-bottom: 16px; max-width: 42ch; }
-.exploreLabel { display: block; font-size: 13px; font-weight: 900; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
-.exploreGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
-.exploreGrid a { font-size: 15px; font-weight: 700; color: #fff; text-decoration: underline; }
 
 @media (max-width: 699px) {
   .eyebrow { font-size: 12px; }

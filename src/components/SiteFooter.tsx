@@ -26,7 +26,7 @@ import { CLAIM } from '@/lib/claim'
 type CtaKind = 'website' | 'seo' | 'marketing'
 const CLOSING_CTA: Record<CtaKind, { heading: string; lines: string[]; label: string; href: string }> = {
   website: {
-    heading: 'Professional website done for you. 7-day turnaround.',
+    heading: 'Professional website done for you. Live in 7 business days.',
     lines: ['Your website is the foundation of your online business. Let us build it for you — right, fast, and affordable.'],
     label: 'Get my website in 7 days',
     href: routes.pricing,
@@ -111,7 +111,7 @@ export default function SiteFooter() {
             {cta.heading}
           </h2>
           <p style={{ margin: 0, maxWidth: '34em', fontSize: 16.5, lineHeight: 1.6, color: '#3D4A16', fontWeight: 600 }}>
-            No long-term contract. Cancel with 30 days&apos; notice. Unmatched customer service.
+            No long-term contract. Cancel with 30 days&apos; notice.
           </p>
           {[...cta.lines, CLAIM].map((line) => (
             <p key={line} style={{ margin: 0, maxWidth: '38em', fontSize: 16, lineHeight: 1.6, color: '#3D4A16' }}>

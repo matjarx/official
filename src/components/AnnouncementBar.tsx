@@ -54,7 +54,7 @@ type TickerItem = { badge?: string; t: string; cta?: string; href?: string }
 /** Evergreen marketing lines that fill the rotation around the admin's own
  *  announcement, so the ticker is never empty between campaigns. */
 const STANDING: TickerItem[] = [
-  { t: 'Your website, live in 7 days — Rs. 22,500 setup', cta: 'See plans', href: '/pricing' },
+  { t: 'Your website, live in 7 business days — Rs. 22,500 setup', cta: 'See plans', href: '/pricing' },
   { t: 'Questions? A real person answers on WhatsApp', cta: 'Chat now', href: WHATSAPP_HREF },
 ]
 

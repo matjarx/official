@@ -12,7 +12,11 @@
 // toggle is a real useState (the canvas's own tiny `this.state.cur` demo
 // component). Pricing is a real <table> on desktop, card list on mobile,
 // per the canvas's own .ptab/.pcards split. The "why one team" section
-// ports both comparison-diagram SVGs from the canvas.
+// ports both comparison-diagram SVGs from the canvas. (The canvas's own
+// closing band was a word-for-word duplicate of the sitewide pre-footer
+// CTA SiteFooter already renders on every page -- unlike Karachi/
+// Lahore/Islamabad, which gave their own closing band distinct copy, so
+// it's dropped here rather than duplicated.)
 //
 // generateMetadata/canonical/robots/revalidate stay in page.tsx.
 // Structured data: breadcrumb + Service JSON-LD (areaServed: Dubai, UAE,
@@ -41,7 +45,7 @@ const FAQS = [
   { question: 'Do I need a separate SEO company?', answer: 'Not necessarily. SEO is built in from Boost up, and Growth and Platinum add a dedicated growth team, all from the same team that builds your site.' },
   { question: 'Does MatjarX have an office in Dubai?', answer: 'Not yet — our concierge team works UAE and Gulf business hours and replies within 30 minutes, by WhatsApp, phone or video call.' },
   { question: 'Do you build on Shopify or WordPress?', answer: "Yes. We build on WordPress, Shopify or our own MatjarX platform (early access). On Shopify, you pay Shopify's plan, apps and fees separately." },
-  { question: 'Can you migrate my existing website?', answer: "Yes. Migration is included in your setup fee. We rebuild your site on a test link within 7 business days — every page, with content refreshed around your target keywords, plus your images, blog posts, products, and customer and order data. We set up redirects from your old URLs so you don't lose your existing search rankings, and switch over on your quietest traffic day, with 24–48 hours of downtime. You can keep your current email provider throughout." },
+  { question: 'Can you migrate my existing website?', answer: "Yes. Migration is included in your setup fee. We rebuild your site on a test link within 7 business days — every page, with content refreshed around your target keywords, plus your images, blog posts, products, and customer and order data. We set up redirects from your old URLs to protect your existing search rankings, and switch over on your quietest traffic day. You can keep your current email provider throughout." },
 ]
 
 // Same 3 uploaded photos as the Design canvas's own service cards (reused
@@ -178,6 +182,18 @@ const Stars = () => (
 export default function DubaiRedesign() {
   const [cur, setCur] = useState<'aed' | 'pkr'>('aed')
   const prices = cur === 'aed' ? ['AED 240', 'AED 390', 'AED 95'] : ['Rs. 18,300', 'Rs. 29,700', 'Rs. 7,200']
+  // Plan pricing, converted from PKR at the same rate as the ecommerce demo
+  // above (FALLBACK_RATES.AED in lib/currency.ts), rounded the same way
+  // (convert(): ceil to the nearest 5 above 100). Defaults to AED and is a
+  // plain useState init, not the sitewide CurrencyProvider, so it's part of
+  // the server-rendered HTML a no-JS crawler sees -- not something that
+  // only appears after client-side hydration.
+  const planFee = cur === 'aed'
+    ? { launch: 'AED 60', boost: 'AED 210', growth: 'AED 360', platinum: 'AED 730' }
+    : { launch: 'Rs. 4,500', boost: 'Rs. 15,600', growth: 'Rs. 27,000', platinum: 'Rs. 55,000' }
+  const planSetup = cur === 'aed'
+    ? { standard: 'AED 300', platinum: 'AED 1,860' }
+    : { standard: 'Rs. 22,500', platinum: 'Rs. 140,000' }
 
   return (
     <SiteChrome active="services">
@@ -286,14 +302,21 @@ export default function DubaiRedesign() {
           <div className={shared.wrap}>
             <div className={s['sec-head']} data-reveal="up"><span className={s.eyebrow}><span className={s.num}>03</span>Pricing</span><h2>What does this cost <em>in Dubai?</em></h2></div>
 
+            <div className={s.ptabCur} data-reveal="up">
+              <span className={s.cur}>
+                <button type="button" data-on={cur === 'aed'} aria-pressed={cur === 'aed'} onClick={() => setCur('aed')}>AED</button>
+                <button type="button" data-on={cur === 'pkr'} aria-pressed={cur === 'pkr'} onClick={() => setCur('pkr')}>PKR</button>
+              </span>
+            </div>
+
             <div className={s.ptab} data-reveal="up">
               <table>
                 <thead>
                   <tr><th scope="col">Plan</th><th scope="col">Launch</th><th scope="col">Boost</th><th scope="col">Growth</th><th scope="col" className={s.pl}>Platinum</th></tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row">Monthly fee</th><td><b>Rs. 4,500</b><small>/ month</small></td><td><b>Rs. 15,600</b><small>/ month</small></td><td><b>Rs. 27,000</b><small>/ month</small></td><td><b>Rs. 55,000</b><small>/ month</small></td></tr>
-                  <tr><th scope="row">One-time setup</th><td>Rs. 22,500</td><td>Rs. 22,500</td><td>Rs. 22,500</td><td>Rs. 140,000</td></tr>
+                  <tr><th scope="row">Monthly fee</th><td><b>{planFee.launch}</b><small>/ month</small></td><td><b>{planFee.boost}</b><small>/ month</small></td><td><b>{planFee.growth}</b><small>/ month</small></td><td><b>{planFee.platinum}</b><small>/ month</small></td></tr>
+                  <tr><th scope="row">One-time setup</th><td>{planSetup.standard}</td><td>{planSetup.standard}</td><td>{planSetup.standard}</td><td>{planSetup.platinum}</td></tr>
                   <tr><th scope="row">Pages</th><td>Up to 10</td><td>Up to 30</td><td>50–100</td><td>Unlimited</td></tr>
                   <tr><th scope="row">Live in</th><td>7 business days</td><td>7 business days</td><td>7 business days</td><td>Up to 10 business days</td></tr>
                 </tbody>
@@ -310,14 +333,14 @@ export default function DubaiRedesign() {
             </div>
 
             <div className={s.pcards}>
-              <div className={s.pc}><h3>Launch</h3><dl><dt>Monthly fee</dt><dd><b>Rs. 4,500</b></dd><dt>One-time setup</dt><dd>Rs. 22,500</dd><dt>Pages</dt><dd>Up to 10</dd><dt>Live in</dt><dd>7 business days</dd></dl><a className={shared.priceBtn} style={{ color: '#003366' }} href="https://app.matjarx.com/signup?plan=launch&amp;source=marketing" target="_blank" rel="noopener">Choose Launch</a></div>
-              <div className={s.pc}><h3>Boost</h3><dl><dt>Monthly fee</dt><dd><b>Rs. 15,600</b></dd><dt>One-time setup</dt><dd>Rs. 22,500</dd><dt>Pages</dt><dd>Up to 30</dd><dt>Live in</dt><dd>7 business days</dd></dl><a className={shared.priceBtn} style={{ color: '#003366' }} href="https://app.matjarx.com/signup?plan=pro&amp;source=marketing" target="_blank" rel="noopener">Choose Boost</a></div>
-              <div className={s.pc}><h3>Growth</h3><dl><dt>Monthly fee</dt><dd><b>Rs. 27,000</b></dd><dt>One-time setup</dt><dd>Rs. 22,500</dd><dt>Pages</dt><dd>50–100</dd><dt>Live in</dt><dd>7 business days</dd></dl><a className={shared.priceBtn} style={{ color: '#003366' }} href="https://app.matjarx.com/signup?plan=growth&amp;source=marketing" target="_blank" rel="noopener">Choose Growth</a></div>
-              <div className={`${s.pc} ${s.pcPlat}`}><h3>Platinum</h3><dl><dt>Monthly fee</dt><dd><b>Rs. 55,000</b></dd><dt>One-time setup</dt><dd>Rs. 140,000</dd><dt>Pages</dt><dd>Unlimited</dd><dt>Live in</dt><dd>Up to 10 business days</dd></dl><a className={shared.priceBtn} style={{ background: 'var(--gold)', color: '#16210b', borderColor: 'transparent' }} href="https://app.matjarx.com/signup?plan=platinum&amp;source=marketing" target="_blank" rel="noopener">Talk to us</a></div>
+              <div className={s.pc}><h3>Launch</h3><dl><dt>Monthly fee</dt><dd><b>{planFee.launch}</b></dd><dt>One-time setup</dt><dd>{planSetup.standard}</dd><dt>Pages</dt><dd>Up to 10</dd><dt>Live in</dt><dd>7 business days</dd></dl><a className={shared.priceBtn} style={{ color: '#003366' }} href="https://app.matjarx.com/signup?plan=launch&amp;source=marketing" target="_blank" rel="noopener">Choose Launch</a></div>
+              <div className={s.pc}><h3>Boost</h3><dl><dt>Monthly fee</dt><dd><b>{planFee.boost}</b></dd><dt>One-time setup</dt><dd>{planSetup.standard}</dd><dt>Pages</dt><dd>Up to 30</dd><dt>Live in</dt><dd>7 business days</dd></dl><a className={shared.priceBtn} style={{ color: '#003366' }} href="https://app.matjarx.com/signup?plan=pro&amp;source=marketing" target="_blank" rel="noopener">Choose Boost</a></div>
+              <div className={s.pc}><h3>Growth</h3><dl><dt>Monthly fee</dt><dd><b>{planFee.growth}</b></dd><dt>One-time setup</dt><dd>{planSetup.standard}</dd><dt>Pages</dt><dd>50–100</dd><dt>Live in</dt><dd>7 business days</dd></dl><a className={shared.priceBtn} style={{ color: '#003366' }} href="https://app.matjarx.com/signup?plan=growth&amp;source=marketing" target="_blank" rel="noopener">Choose Growth</a></div>
+              <div className={`${s.pc} ${s.pcPlat}`}><h3>Platinum</h3><dl><dt>Monthly fee</dt><dd><b>{planFee.platinum}</b></dd><dt>One-time setup</dt><dd>{planSetup.platinum}</dd><dt>Pages</dt><dd>Unlimited</dd><dt>Live in</dt><dd>Up to 10 business days</dd></dl><a className={shared.priceBtn} style={{ background: 'var(--gold)', color: '#16210b', borderColor: 'transparent' }} href="https://app.matjarx.com/signup?plan=platinum&amp;source=marketing" target="_blank" rel="noopener">Talk to us</a></div>
             </div>
 
             <p className={s.kpAsk} data-reveal="up">Not sure which plan fits? <a className={shared.priceNoteAsk} href="https://wa.me/923033720953" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" /></svg>Talk to us on WhatsApp</a></p>
-            <p className={s.dpn} data-reveal="up">(Prices approximate, billed in PKR at the equivalent rate — see <a href="https://matjarx.com/pricing" target="_blank" rel="noopener">website packages</a> for the full PKR pricing and everything each plan includes.)</p>
+            <p className={s.dpn} data-reveal="up">AED prices are converted from our PKR prices at the current rate — see <a href="https://matjarx.com/pricing" target="_blank" rel="noopener">website packages</a> for the full PKR pricing and everything each plan includes.</p>
           </div>
         </section>
 
@@ -418,36 +441,6 @@ export default function DubaiRedesign() {
                     <p>{f.answer}</p>
                   </details>
                 ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section data-tone="#10293D">
-          <div className={shared.wrap}>
-            <div className={s.kcCard}>
-              <div className={s.kcLeft}>
-                <h2>Professional website done for you. 7-day turnaround.</h2>
-                <p>No long-term contract. Cancel with 30 days&apos; notice. Unmatched customer service.</p>
-                <p>Your website is the foundation of your online business. Let us build it for you — right, fast, and affordable.</p>
-                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 16 }}>
-                  <a className={`${shared['cta-orb']} ${shared['is-pale']}`} style={{ color: 'var(--deep)' }} href="https://app.matjarx.com/signup" target="_blank" rel="noopener">
-                    <span className={shared['cta-orb-c']}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
-                    <span className={shared['cta-orb-t']}>Get my website in 7 days</span>
-                  </a>
-                  <a className={shared.btn} style={{ background: '#25D366', color: '#fff' }} href="https://wa.me/923033720953" target="_blank" rel="noopener">Talk to us on WhatsApp</a>
-                </div>
-              </div>
-              <div className={s.kcRight}>
-                <span className={s.exploreLabel}>Explore</span>
-                <div className={s.exploreGrid}>
-                  <a href="https://matjarx.com/pricing" target="_blank" rel="noopener">Pricing</a>
-                  <a href="https://matjarx.com/done-for-you-website" target="_blank" rel="noopener">Done-for-you website</a>
-                  <a href="https://matjarx.com/local-national-and-global-seo" target="_blank" rel="noopener">SEO services</a>
-                  <a href="https://matjarx.com/growth-marketing-service" target="_blank" rel="noopener">Growth marketing</a>
-                  <a href="https://matjarx.com/website-examples" target="_blank" rel="noopener">Website examples</a>
-                  <a href="https://matjarx.com/blogs/local-seo-dubai" target="_blank" rel="noopener">Local SEO in Dubai</a>
-                </div>
               </div>
             </div>
           </div>
