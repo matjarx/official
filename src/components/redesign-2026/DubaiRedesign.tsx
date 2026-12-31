@@ -40,7 +40,7 @@ const Check = () => (
 const ROOT_ID = 'page-dubai-redesign'
 
 const FAQS = [
-  { question: 'How much does a website cost in Dubai?', answer: 'Plans start at Rs. 4,500/month plus a Rs. 22,500 setup fee (Platinum: Rs. 140,000 setup). Higher plans add more pages, deeper SEO and, on Platinum, social media and ads management. See website packages for the full breakdown.' },
+  { question: 'How much does a website cost in Dubai?', answer: 'Plans start at AED 60/month plus AED 300 setup (Platinum: AED 730/month, AED 1,860 setup). Higher plans add more pages, deeper SEO and, on Platinum, social media and ads management. See website packages for the full breakdown.' },
   { question: 'How long does it take?', answer: '7 business days once your details and content are ready (Platinum: up to 10 business days). Custom functionality is scoped and timed separately.' },
   { question: 'Do I need a separate SEO company?', answer: 'Not necessarily. SEO is built in from Boost up, and Growth and Platinum add a dedicated growth team, all from the same team that builds your site.' },
   { question: 'Does MatjarX have an office in Dubai?', answer: 'Not yet — our concierge team works UAE and Gulf business hours and replies within 30 minutes, by WhatsApp, phone or video call.' },
@@ -382,7 +382,7 @@ export default function DubaiRedesign() {
                 <div><span className={s.ml}>UAE client</span><h3>Matbakh Vibes</h3><p>Matbakh Vibes started getting orders within its first three months.</p></div>
                 <div className={s.ord}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" /></svg>
-                  <span><b>Orders coming in</b><small>within the first three months</small></span>
+                  <span><b>Orders within 3 months</b></span>
                 </div>
               </div>
             </div>
@@ -397,8 +397,8 @@ export default function DubaiRedesign() {
               <div className={s.woc} data-reveal="up"><span className={s.wl}>Typical Dubai agency</span><p>Many Dubai web design agencies charge a one-time project fee, then bill hosting and changes separately.</p></div>
               <div className={`${s.woc} ${s.wocUs}`} data-reveal="up">
                 <span className={s.wl}>MatjarX</span>
-                <span className={s.big}>Rs. 22,500<small>setup · Launch, Boost and Growth</small></span>
-                <p>Our setup fee is Rs. 22,500 for Launch, Boost and Growth (Rs. 140,000 for Platinum), with hosting, changes and support included in the monthly fee rather than billed separately — one bill, one team.</p>
+                <span className={s.big}>AED 300<small>setup · Launch, Boost and Growth</small></span>
+                <p>Our setup fee is AED 300 for Launch, Boost and Growth (AED 1,860 for Platinum), with hosting, changes and support included in the monthly fee rather than billed separately — one bill, one team.</p>
               </div>
             </div>
             <div className={s.checklist} data-reveal="up">
