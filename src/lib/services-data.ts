@@ -101,7 +101,7 @@ export const SERVICE_DATA: Record<ServiceKey, ServiceDataEntry> = {
     subtitle: 'Edits done by our team, as agreed in your plan.',
     heroCta: 'See plans',
     pitchTitle: 'Agency-level support, without the agency invoice',
-    pitchBody: "Send a WhatsApp message and consider it done. New photos, a seasonal offer, a price change, a whole new section — your concierge handles it and replies within 30 minutes, Monday to Friday, 10am–8pm.",
+    pitchBody: "Send a WhatsApp message and consider it done. New photos, a seasonal offer, a price change, a whole new section — your concierge handles it and replies within 30 minutes, Monday to Friday, 10am–8pm. We maintain WordPress and Shopify sites too.",
     blocks: [
       { stat: 'Edits done by our team, as agreed in your plan', titleLead: 'Ask for anything, and', titleMark: 'we do it',
         points: ['Change a photo, a price, a phone number, a whole page', 'Add a new section, gallery or form', 'Seasonal campaigns and Ramzan offers set up for you', 'No ticket queues — a named person who knows your business'],
