@@ -6,19 +6,19 @@
 // library (already Google-indexed with real alt text) for 6 of the
 // available niches.
 
-// The real number of templates: one page per template under /templates/<slug>
-// (16 in Oct 2026, the same 16 the /templates grid lists from the themes
-// table). It replaced "100+", which was never true.
-import { THEME_LANDINGS } from './theme-landing-data'
-export const TEMPLATE_COUNT = THEME_LANDINGS.length
+// The number of designs actually available keeps changing as themes are
+// added to the themes table, so this copy stays number-free rather than
+// risking the same drift that "100+", then a hardcoded "16", both hit.
+// The live count is shown on-page instead, in TemplatesContent's hero
+// (computed from the real themes query at request time).
 
 export const META = {
   title: 'Website Templates - Professional Design Templates for Your Business',
-  description: `Explore ${TEMPLATE_COUNT} professional website templates for small business. Industry-specific designs, templates for every business type. Browse in dashboard.`,
+  description: 'Explore our professional website templates for small business. Industry-specific designs, templates for every business type. Browse in dashboard.',
 }
 
 export const HERO = {
-  headline: `${TEMPLATE_COUNT} Professional Website Templates`,
+  headline: 'Professional Website Templates',
   subhead: 'Choose from industry-specific designs, customize, and launch your professional website in days.',
   cta: 'Browse Templates in Dashboard',
 }
