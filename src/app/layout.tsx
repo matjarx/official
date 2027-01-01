@@ -20,6 +20,7 @@ import AnnouncementBar from '@/components/AnnouncementBar'
 import ThemeProvider from '@/components/ThemeProvider'
 import CurrencyProvider from '@/components/CurrencyProvider'
 import SitePopup from '@/components/SitePopup'
+import NewYearSalePopup from '@/components/NewYearSalePopup'
 import FloatingDock from '@/components/FloatingDock'
 import './globals.css'
 
@@ -246,6 +247,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             as "the popup is broken". Checking it here at least keeps the
             two in agreement; the admin now warns about it on the way in. */}
           {isWidgetActive(popupConfig) && !!popupConfig.heading && <SitePopup config={popupConfig} />}
+          <NewYearSalePopup />
           <FloatingDock />
         </ThemeProvider>
         </CurrencyProvider>
