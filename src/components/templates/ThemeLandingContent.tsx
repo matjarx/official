@@ -36,6 +36,8 @@ import { routes, appSignup } from '@/lib/routes'
 import type { ThemeLanding } from '@/lib/theme-landing-data'
 import SiteChrome from '@/components/SiteChrome'
 import BodyLinks from '@/components/BodyLinks'
+import FaqSection from '@/components/FaqSection'
+import { richText } from '@/lib/rich-text'
 
 // Environment-aware so the previews are real in development. Hardcoding
 // production meant every mockup on localhost framed app.matjarx.com, which
@@ -100,11 +102,17 @@ export default function ThemeLandingContent({ landing, minPlan, h1 }: Props) {
                   color: 'var(--ink-1)',
                 }}
               >
-                {h1 || landing.name}
+                {landing.h1 || h1 || landing.name}
               </h1>
-              <p style={{ margin: '0 0 26px', fontSize: 17.5, lineHeight: 1.6, color: 'var(--ink-4)', maxWidth: '34em' }}>
+              <p style={{ margin: '0 0 12px', fontSize: 17.5, lineHeight: 1.6, color: 'var(--ink-4)', maxWidth: '34em' }}>
                 {landing.tagline}
               </p>
+              {landing.openingLine && (
+                <p style={{ margin: '0 0 26px', fontSize: 15.5, lineHeight: 1.6, color: 'var(--ink-4)', maxWidth: '34em' }}>
+                  {richText(landing.openingLine)}
+                </p>
+              )}
+              {!landing.openingLine && <div style={{ marginBottom: 14 }} />}
 
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <a href={appSignup(minPlan, landing.themeKey)} className="btn-primary">
@@ -116,7 +124,7 @@ export default function ThemeLandingContent({ landing, minPlan, h1 }: Props) {
               </div>
 
               <p style={{ margin: '20px 0 0', fontSize: 13.5, color: 'var(--ink-muted)' }}>
-                Live in seven days · Every page editable · No commission on sales
+                Live in 7 business days · Every page editable · No commission on sales
               </p>
             </div>
 
@@ -181,32 +189,51 @@ export default function ThemeLandingContent({ landing, minPlan, h1 }: Props) {
         </div>
       </section>
 
-      {/* ── Pages included ─────────────────────────────────────────── */}
+      {/* ── Who this fits ──────────────────────────────────────────── */}
+      {landing.whoThisFits && (
+        <section style={{ background: 'var(--cream)', padding: '72px 24px 0' }}>
+          <div style={{ maxWidth: 1180, margin: '0 auto' }}>
+            <h2 style={sectionHeading}>Who this fits in Pakistan</h2>
+            <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.66, color: 'var(--ink-4)', maxWidth: '62em' }}>
+              {richText(landing.whoThisFits)}
+            </p>
+          </div>
+        </section>
+      )}
+
+      {/* ── What we build ──────────────────────────────────────────── */}
       <section style={{ background: 'var(--cream)', padding: '72px 24px 0' }}>
         <div style={{ maxWidth: 1180, margin: '0 auto' }}>
-          <h2 style={sectionHeading}>Every page, ready on day one</h2>
-          <p style={{ margin: '0 0 26px', fontSize: 15.5, lineHeight: 1.62, color: 'var(--ink-4)', maxWidth: '46em' }}>
-            Written, laid out and filled in before you see it. You edit anything you want to change — our team does it for
-            you if you would rather not.
+          <h2 style={sectionHeading}>What we build from this design</h2>
+          <p style={{ margin: landing.pages.length ? '0 0 26px' : 0, fontSize: 15.5, lineHeight: 1.62, color: 'var(--ink-4)', maxWidth: '46em' }}>
+            {landing.whatWeBuildLine ||
+              'Written, laid out and filled in before you see it. You edit anything you want to change — our team does it for you if you would rather not.'}
           </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            {landing.pages.map((p) => (
-              <span
-                key={p}
-                style={{
-                  padding: '10px 18px',
-                  borderRadius: 999,
-                  fontSize: 14,
-                  fontWeight: 600,
-                  color: 'var(--ink-2)',
-                  background: 'var(--surface)',
-                  border: '1px solid rgba(var(--ink-1-rgb), 0.1)',
-                }}
-              >
-                {p}
-              </span>
-            ))}
-          </div>
+          {landing.pages.length > 0 && (
+            <>
+              <p style={{ margin: '0 0 12px', fontSize: 13, fontWeight: 700, letterSpacing: '0.3px', color: 'var(--ink-muted)' }}>
+                Pages we usually build for this trade
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                {landing.pages.map((p) => (
+                  <span
+                    key={p}
+                    style={{
+                      padding: '10px 18px',
+                      borderRadius: 999,
+                      fontSize: 14,
+                      fontWeight: 600,
+                      color: 'var(--ink-2)',
+                      background: 'var(--surface)',
+                      border: '1px solid rgba(var(--ink-1-rgb), 0.1)',
+                    }}
+                  >
+                    {p}
+                  </span>
+                ))}
+              </div>
+            </>
+          )}
         </div>
       </section>
 
@@ -215,8 +242,8 @@ export default function ThemeLandingContent({ landing, minPlan, h1 }: Props) {
         <div style={{ maxWidth: 1180, margin: '0 auto' }}>
           <h2 style={sectionHeading}>Built for businesses across Pakistan</h2>
           <p style={{ margin: '0 0 24px', fontSize: 15.5, lineHeight: 1.62, color: 'var(--ink-4)', maxWidth: '46em' }}>
-            We build, host and look after the site wherever you are. Delivery, payments and support all work the same in
-            every city.
+            {landing.builtForPakistanLine ||
+              'We build, host and look after the site wherever you are. Delivery, payments and support all work the same in every city.'}
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             {landing.cities
@@ -241,8 +268,8 @@ export default function ThemeLandingContent({ landing, minPlan, h1 }: Props) {
         </div>
       </section>
 
-      {/* ── Industry cross-link, where one exists ──────────────────── */}
-      {landing.industryHref && (
+      {/* ── Guide / industry cross-link, where one exists ───────────── */}
+      {(landing.industryHref || landing.guideHref) && (
         <section style={{ padding: '72px 24px 0' }}>
           <div
             style={{
@@ -255,14 +282,28 @@ export default function ThemeLandingContent({ landing, minPlan, h1 }: Props) {
             }}
           >
             <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.62, color: 'var(--ink-3)' }}>
-              Want the full case first — what it costs, what is included, how long it takes?{' '}
-              <Link href={landing.industryHref} style={{ color: 'var(--olive)', fontWeight: 700 }}>
-                Read about websites for {landing.industryLabel}
+              {!landing.guideNoLeadIn && (
+                <>
+                  {landing.guideLeadIn || 'Want the full case first — what it costs, what is included, how long it takes?'}{' '}
+                </>
+              )}
+              <Link href={(landing.guideHref || landing.industryHref)!} style={{ color: 'var(--olive)', fontWeight: 700 }}>
+                {landing.guideLinkText || `Read about websites for ${landing.industryLabel}`}
               </Link>
               .
             </p>
           </div>
         </section>
+      )}
+
+      {/* ── FAQ, where the content chat has written one ─────────────── */}
+      {landing.faqs && landing.faqs.length > 0 && (
+        <FaqSection
+          faqs={landing.faqs}
+          title="Questions about"
+          titleMark={landing.name}
+          intro="Everything you need to know before you start."
+        />
       )}
 
       <BodyLinks path={`${routes.templates}/${landing.slug}`} />
@@ -291,8 +332,8 @@ export default function ThemeLandingContent({ landing, minPlan, h1 }: Props) {
             Start with {landing.name}
           </h2>
           <p style={{ margin: '0 auto 26px', maxWidth: '38em', fontSize: 16, lineHeight: 1.6, color: 'rgba(var(--ink-inverse-rgb), 0.84)' }}>
-            Tell us about your business and we build this out with your products, your photos and your words. Online in
-            seven days.
+            {landing.startWithLine ||
+              'Tell us about your business and we build this out with your products, your photos and your words. Online in 7 business days.'}
           </p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
             <a href={appSignup(minPlan, landing.themeKey)} className="btn-primary">
